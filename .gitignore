@@ -1,1 +1,17 @@
 Data/DatasetLocal/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Сводная таблица экспериментов собирается заново скриптом scripts/collect_runs.py
+experiments/results.md
+experiments/results.csv
+
+# Секреты и локальные настройки
+.env
