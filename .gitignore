@@ -15,3 +15,6 @@ experiments/results.csv
 
 # Секреты и локальные настройки
 .env
+
+# Сохранённые модели
+models/
