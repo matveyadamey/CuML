@@ -1,34 +1,19 @@
 #!/usr/bin/env python3
-"""
-Expert Baseline & Feature Set Ablation Experiments:
-Tests whether:
-1. Feature Set B (Cross-bank peer momentum + Time-of-day volume)
-2. Feature Set C (+ OFZ Zero-Coupon Yield Curve & Rates)
-beat Feature Set A (Price & tech indicators alone) and the Zero-Return / Base-Rate Benchmarks.
+"""Offline Ridge/LightGBM ablation example using externally labeled Parquets.
 
-Evaluates on:
-- 1D Horizon (Target: end of next trading day)
-- 1W Horizon (Target: end of next calendar week)
-
-Metrics (as required by expert):
-- Return Regression: MAE in basis points (bps), RMSE in bps, Gain over Zero-Return Benchmark (%)
-- Direction Classification: Accuracy (%), Brier Score, Log Loss, Gain over Base Rate
-- Confidence Score: Mean confidence (%) and calibration across predicted deciles
+This example assumes externally prepared 1d = next trading-day close and
+1w = end of next calendar week labels. Their construction is NOT verified or
+performed here. The collected label-free hourly dataset is not training input.
+Classifier probabilities are raw, not calibrated or production-certified.
 """
 
-import time
+import argparse
 import numpy as np
 import pandas as pd
 from pathlib import Path
-from sklearn.linear_model import Ridge, LogisticRegression
-from sklearn.preprocessing import StandardScaler
-from sklearn.pipeline import Pipeline
-from sklearn.metrics import mean_absolute_error, mean_squared_error, accuracy_score, brier_score_loss, log_loss
-import lightgbm as lgb
-import warnings
-warnings.filterwarnings("ignore")
 
-FS_DIR = Path("moex_banking_dataset") / "feature_store_v2"
+HORIZONS = ("1d", "1w")
+INDEX_TICKERS = {"IMOEX", "MOEXFN"}
 
 # Feature Sets definition
 FEATURES_A = [
@@ -48,27 +33,106 @@ FEATURES_C = FEATURES_B + [
     "ofz_slope_change_5d", "ofz_yield_1y_change_5d", "key_rate_pct"
 ]
 
-def load_data():
-    print("Loading Train (< 2023) and Validation (2023-2024) splits...", flush=True)
-    train_df = pd.read_parquet(FS_DIR / "train.parquet")
-    val_df = pd.read_parquet(FS_DIR / "val.parquet")
-    
-    # Fill NAs in feature columns with median from train
-    all_feats = list(set(FEATURES_C))
-    for f in all_feats:
-        if f in train_df.columns:
-            med = train_df[f].median()
-            train_df[f] = train_df[f].fillna(med)
-            val_df[f] = val_df[f].fillna(med)
-            
-    print(f"Train size: {len(train_df):,} rows | Validation size: {len(val_df):,} rows", flush=True)
+def bank_rows(frame):
+    """Exclude market-index context rows, retaining all bank instruments."""
+    if "ticker" not in frame:
+        raise ValueError("Labeled data must include ticker to distinguish banks from index context.")
+    mask = ~frame["ticker"].isin(INDEX_TICKERS)
+    if "share_class" in frame:
+        mask &= ~frame["share_class"].eq("INDEX").fillna(False)
+    if "issuer" in frame:
+        mask &= ~frame["issuer"].eq("INDEX").fillna(False)
+    return frame.loc[mask].copy()
+
+
+def validate_labeled_frame(frame, split, horizons=HORIZONS, require_usable_targets=True):
+    """Validate externally supplied targets before importing optional ML packages."""
+    required = [f"target_{kind}_{horizon}" for horizon in horizons for kind in ("return", "dir")]
+    missing = [column for column in required if column not in frame]
+    if missing:
+        raise ValueError(
+            f"{split}: missing externally supplied target columns: {', '.join(missing)}. "
+            "Use --labeled-dir with separately labeled train/val/test Parquets; "
+            "the collected hourly feature store is intentionally label-free. No labels are generated here."
+        )
+    frame = bank_rows(frame)
+    if frame.empty:
+        raise ValueError(f"{split}: no bank rows remain after excluding index context.")
+    for column in required:
+        converted = pd.to_numeric(frame[column], errors="coerce")
+        invalid = frame[column].notna() & (converted.isna() | ~np.isfinite(converted))
+        if invalid.any():
+            raise ValueError(f"{split}: {column} must contain finite numeric labels or missing values.")
+        if column.startswith("target_dir_") and not converted.dropna().isin([0, 1]).all():
+            raise ValueError(f"{split}: {column} must contain binary 0/1 labels.")
+        frame[column] = converted
+    for horizon in horizons:
+        usable = frame[f"target_return_{horizon}"].notna() & frame[f"target_dir_{horizon}"].notna()
+        if require_usable_targets and not usable.any():
+            raise ValueError(f"{split}: no usable externally labeled bank rows for horizon {horizon}.")
+        if split == "train" and require_usable_targets and frame.loc[usable, f"target_dir_{horizon}"].nunique() < 2:
+            raise ValueError(f"{split}: target_dir_{horizon} needs both 0 and 1 classes for this classifier example.")
+    return frame
+
+
+def validate_features(frame, split, features=FEATURES_C):
+    missing = [column for column in features if column not in frame]
+    if missing:
+        raise ValueError(f"{split}: missing model-example features: {', '.join(missing)}")
+    for column in features:
+        converted = pd.to_numeric(frame[column], errors="coerce")
+        if (frame[column].notna() & (converted.isna() | ~np.isfinite(converted))).any():
+            raise ValueError(f"{split}: feature {column} contains nonnumeric or nonfinite values.")
+        frame[column] = converted
+    return frame
+
+
+def load_labeled_split(labeled_dir, split, require_usable_targets=True):
+    if labeled_dir is None:
+        raise ValueError("An explicit --labeled-dir containing externally labeled Parquets is required.")
+    path = Path(labeled_dir) / f"{split}.parquet"
+    if not path.is_file():
+        raise ValueError(f"Externally labeled split does not exist: {path}")
+    frame = validate_labeled_frame(pd.read_parquet(path), split, require_usable_targets=require_usable_targets)
+    return validate_features(frame, split)
+
+
+def training_medians(frame, features=FEATURES_C):
+    medians = frame[list(features)].median()
+    missing = medians.index[medians.isna()].tolist()
+    if missing:
+        raise ValueError(f"Training features have no observed values for median imputation: {', '.join(missing)}")
+    return medians
+
+
+def load_data(labeled_dir):
+    """Read explicit offline splits; impute features only using training medians."""
+    train_df = load_labeled_split(labeled_dir, "train")
+    val_df = load_labeled_split(labeled_dir, "val")
+    medians = training_medians(train_df)
+    train_df[FEATURES_C] = train_df[FEATURES_C].fillna(medians)
+    val_df[FEATURES_C] = val_df[FEATURES_C].fillna(medians)
+    print(f"Offline train: {len(train_df):,} bank rows | validation: {len(val_df):,} bank rows", flush=True)
     return train_df, val_df
 
 def run_experiment_for_horizon(horizon="1d", train_df=None, val_df=None):
+    if horizon not in HORIZONS:
+        raise ValueError(f"Unsupported example horizon: {horizon}")
+    train_df = validate_labeled_frame(train_df, "train", (horizon,))
+    val_df = validate_labeled_frame(val_df, "val", (horizon,))
+    validate_features(train_df, "train")
+    validate_features(val_df, "val")
+    try:
+        from sklearn.linear_model import Ridge
+        from sklearn.preprocessing import StandardScaler
+        from sklearn.pipeline import Pipeline
+        from sklearn.metrics import mean_absolute_error, mean_squared_error, accuracy_score, brier_score_loss, log_loss
+        import lightgbm as lgb
+    except ImportError as exc:
+        raise RuntimeError("Offline fitting requires optional scikit-learn and lightgbm packages; use --validate-only to check labeled inputs without them.") from exc
     print("\n" + "=" * 75)
-    print(f"EVALUATING HORIZON: {horizon.upper()} ({'End of Next Trading Day' if horizon == '1d' else 'End of Next Calendar Week'})")
+    print(f"OFFLINE EXAMPLE: {horizon.upper()} externally supplied labels (assumed {'next trading-day close' if horizon == '1d' else 'end of next calendar week'})")
     print("=" * 75, flush=True)
-
     target_ret_col = f"target_return_{horizon}"
     target_dir_col = f"target_dir_{horizon}"
 
@@ -92,7 +156,7 @@ def run_experiment_for_horizon(horizon="1d", train_df=None, val_df=None):
     base_preds_dir = np.full_like(y_val_dir, 1.0 if base_prob > 0.5 else 0.0)
     base_acc = accuracy_score(y_val_dir, base_preds_dir) * 100
     base_brier = brier_score_loss(y_val_dir, base_preds_prob)
-    base_logloss = log_loss(y_val_dir, base_preds_prob)
+    base_logloss = log_loss(y_val_dir, base_preds_prob, labels=[0, 1])
     base_conf = max(base_prob, 1 - base_prob) * 100
 
     results = []
@@ -105,7 +169,7 @@ def run_experiment_for_horizon(horizon="1d", train_df=None, val_df=None):
         "Accuracy (%)": round(base_acc, 2),
         "Brier Score": round(base_brier, 4),
         "Log Loss": round(base_logloss, 4),
-        "Mean Conf (%)": round(base_conf, 1)
+        "Mean raw max probability (%)": round(base_conf, 1)
     })
 
     feature_sets = [
@@ -125,9 +189,9 @@ def run_experiment_for_horizon(horizon="1d", train_df=None, val_df=None):
 
         mae_bps = mean_absolute_error(y_val_ret, pred_ret) * 10000
         rmse_bps = np.sqrt(mean_squared_error(y_val_ret, pred_ret)) * 10000
-        mae_gain = ((zero_mae_bps - mae_bps) / zero_mae_bps) * 100
+        mae_gain = ((zero_mae_bps - mae_bps) / zero_mae_bps) * 100 if zero_mae_bps else np.nan
 
-        # B. Classification (LightGBM calibrated)
+        # B. Classification (raw, uncalibrated LightGBM probabilities)
         clf = lgb.LGBMClassifier(
             n_estimators=100,
             learning_rate=0.03,
@@ -144,8 +208,8 @@ def run_experiment_for_horizon(horizon="1d", train_df=None, val_df=None):
 
         acc = accuracy_score(y_val_dir, pred_dir) * 100
         brier = brier_score_loss(y_val_dir, pred_prob)
-        ll = log_loss(y_val_dir, pred_prob)
-        # Confidence = max(p_up, 1 - p_up)
+        ll = log_loss(y_val_dir, pred_prob, labels=[0, 1])
+        # Raw max-class probability is not calibrated confidence.
         conf = np.maximum(pred_prob, 1.0 - pred_prob) * 100
         mean_conf = np.mean(conf)
 
@@ -158,29 +222,40 @@ def run_experiment_for_horizon(horizon="1d", train_df=None, val_df=None):
             "Accuracy (%)": round(acc, 2),
             "Brier Score": round(brier, 4),
             "Log Loss": round(ll, 4),
-            "Mean Conf (%)": round(mean_conf, 1)
+            "Mean raw max probability (%)": round(mean_conf, 1)
         })
 
     res_df = pd.DataFrame(results)
     print(res_df.to_string(index=False))
     return res_df
 
-def main():
-    train_df, val_df = load_data()
-    res_1d = run_experiment_for_horizon("1d", train_df, val_df)
-    res_1w = run_experiment_for_horizon("1w", train_df, val_df)
-    
-    # Save results to markdown table
-    out_path = Path("moex_banking_dataset") / "EXPERT_ABLATION_EXPERIMENT_RESULTS.md"
-    with open(out_path, "w", encoding="utf-8") as f:
-        f.write("# Результаты абляционного эксперимента по рекомендациям эксперта\n\n")
-        f.write("Сравнение моделей на валидационной выборке 2023–2024 гг. (70 553 часовых прогноза):\n\n")
-        f.write("### 1. Горизонт 1D (Закрытие следующего торгового дня)\n\n")
-        f.write(res_1d.to_markdown(index=False))
-        f.write("\n\n### 2. Горизонт 1W (Закрытие конца следующей календарной недели)\n\n")
-        f.write(res_1w.to_markdown(index=False))
-        f.write("\n\n---\n*Эксперимент выполнен в полном соответствии со спецификацией эксперта: календарные таргеты, нулевой бенчмарк, MAE в bps, Brier Score, калиброванная уверенность.*")
-    print(f"\nSaved experimental audit report to {out_path}")
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--labeled-dir", type=Path, required=True, help="Explicit directory of externally labeled train.parquet and val.parquet.")
+    parser.add_argument("--output-dir", type=Path, help="Default: LABELED_DIR/offline_baseline_results")
+    parser.add_argument("--validate-only", action="store_true", help="Validate labels/features without importing ML packages or fitting models.")
+    args = parser.parse_args(argv)
+    train_df, val_df = load_data(args.labeled_dir)
+    if args.validate_only:
+        return 0
+    results = {horizon: run_experiment_for_horizon(horizon, train_df, val_df) for horizon in HORIZONS}
+    output_dir = args.output_dir or args.labeled_dir / "offline_baseline_results"
+    output_dir.mkdir(parents=True, exist_ok=True)
+    lines = [
+        "# Offline externally labeled ablation example", "",
+        f"Input directory: `{args.labeled_dir.resolve()}`.",
+        f"Train bank rows: {len(train_df):,}; validation bank rows: {len(val_df):,}.",
+        "Assumptions: 1d labels represent next trading-day close; 1w labels represent end of next calendar week. Label provenance and horizons must be checked by the data supplier.",
+        "Raw classifier probabilities are not calibrated confidence. This is not an online collection or production model.", "",
+    ]
+    for horizon, result in results.items():
+        result.to_csv(output_dir / f"{horizon}_metrics.csv", index=False)
+        lines.extend([f"## {horizon}", "", "```text", result.to_string(index=False), "```", ""])
+    out_path = output_dir / "EXPERT_ABLATION_EXPERIMENT_RESULTS.md"
+    out_path.write_text("\n".join(lines), encoding="utf-8")
+    print(f"Saved offline experimental report to {out_path}")
+    return 0
+
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
