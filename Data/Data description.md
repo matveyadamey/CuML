@@ -12,7 +12,7 @@ data = pd.read_parquet("CuML_hourly_2026-11-28_prefixfix_72cab430.parquet")
 train_for_eda = data.loc[data["year"] < 2023]
 ```
 
-Полный комплект со сборочным кодом, исходными рядами, состоянием и обновлёнными отчётами: `CuML_hourly_2026-11-28_prefixfix_72cab430.zip` в [папке Google Drive](https://drive.google.com/drive/folders/1u1oEe29qyO12G8J669YQMaRvBOhMUXM7); SHA256-манифест в той же папке содержит сумму ZIP и Parquet. Предыдущий рабочий снимок до исправления ранних префиксов (`1TM-1wfmsOdO8RRQGpDzkqlM7QbaT6ZcL`) и исходный архив с 404 209 строками и 86 колонками (`1RHKga_xNoBGSbx63mB4MqJnbJprjk_YC`) сохранены отдельно. Для работы используйте текущий Parquet; подробные счётчики и остаточные пропуски — в [статистике Python](https://drive.google.com/file/d/1D_71_Ykdo-EhT0FZIQISLRlgmQDNbNoU/view?usp=sharing).
+Обновлённый комплект `CuML_hourly_2026-11-28_prefixfix_72cab430.zip` собран локально, но пока не опубликован. В папке Google Drive доступны текущий Parquet, SHA-256 и статистика Python. Прежний облачный ZIP — архив предыдущей версии до исправления ранних префиксов. Предыдущий рабочий Parquet (`1TM-1wfmsOdO8RRQGpDzkqlM7QbaT6ZcL`) и исходный архив с 404 209 строками и 86 колонками (`1RHKga_xNoBGSbx63mB4MqJnbJprjk_YC`) сохранены отдельно; для работы используйте текущий Parquet.
 
 ## Назначение и контракт
 

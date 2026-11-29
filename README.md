@@ -42,7 +42,7 @@ data = pd.read_parquet("CuML_hourly_2026-11-28_prefixfix_72cab430.parquet")
 train_for_eda = data.loc[data["year"] < 2023].copy()
 ```
 
-Полный комплект сборки: `CuML_hourly_2026-11-28_prefixfix_72cab430.zip` в [папке Google Drive](https://drive.google.com/drive/folders/1u1oEe29qyO12G8J669YQMaRvBOhMUXM7). SHA256-манифест рядом содержит контрольные суммы Parquet и ZIP.
+Обновлённый полный ZIP пока не опубликован. В папке Google Drive доступны текущий Parquet, его SHA-256 и статистика Python; прежний ZIP в папке — архив предыдущей версии до исправления ранних префиксов.
 
 Код сборщика находится в ветке [`fix/dataset-v2`](https://github.com/matveyadamey/CuML/tree/fix/dataset-v2). Актуальные документы этого набора: [паспорт](https://github.com/matveyadamey/CuML/blob/fix/dataset-v2/Data/Data%20description.md) и [статус исправлений](https://github.com/matveyadamey/CuML/blob/fix/dataset-v2/Data/CODE_FIXES.md). Старые копии документов в `main` не обновлены и являются архивными; используйте ссылки на ветку выше. Предыдущий набор и исходный архив сохранены отдельно по ссылкам выше.
 
