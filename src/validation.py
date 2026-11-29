@@ -1,3 +1,6 @@
+import pickle
+from pathlib import Path
+
 import pandas as pd
 
 from .data import CANDLE, Horizon, evaluable_mask, prepare, target_column, trainable_mask
@@ -54,3 +57,35 @@ def validate(
     metrics = compute_metrics(preds.loc[ok, "target"].to_numpy(float), preds.loc[ok, "p_up"].to_numpy(float))
 
     return preds.sort_values(["begin", "ticker"], kind="stable").reset_index(drop=True), metrics
+
+
+def inference(model, df: pd.DataFrame, last: pd.Timestamp, now: pd.Timestamp, horizon: Horizon) -> pd.DataFrame:
+    """
+    Вход: model - OnlineModel или DyadicEnsemble, df - полный датасет со свежими свечами, last - время прошлого вызова, now - текущее время, horizon
+    Выход: прогнозы (ticker, begin, p_up) для свечей, закрывшихся в (last, now]; перед прогнозом модель дообучается на таргетах, ставших известными в (last, now]
+    """
+    df = prepare(df)
+    model.update(df[trainable_mask(df, now, horizon) & ~trainable_mask(df, last, horizon)])
+
+    close = df["begin"] + CANDLE
+    new = df[(close > last) & (close <= now)]
+    return pd.DataFrame({"ticker": new["ticker"], "begin": new["begin"], "p_up": model.predict_proba(new)}).reset_index(drop=True)
+
+
+def save_model(model, path: str | Path) -> Path:
+    """
+    Вход: model - OnlineModel или DyadicEnsemble вместе с буфером, path
+    Выход: path; модель целиком в pickle
+    """
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(pickle.dumps(model))
+    return path
+
+
+def load_model(path: str | Path):
+    """
+    Вход: path из save_model() - только свой файл, pickle исполняет код при загрузке
+    Выход: модель
+    """
+    return pickle.loads(Path(path).read_bytes())
