@@ -19,9 +19,9 @@ def pretrain(
     n_trials: int = 30,
 ) -> Path:
     """
-    Вход: train_df — уже отфильтрован через trainable_mask, horizon, params — фиксированные гиперпараметры (Optuna их не перебирает),
-          model_dir (иначе MODELS_DIR), n_trials — число попыток Optuna
-    Выход: путь к lgbm_{horizon}.txt; рядом .json с horizon, features, params, train_start, train_end, n_rows — формат читает OnlineModel
+    Вход: train_df - уже отфильтрован через trainable_mask, horizon, params - фиксированные гиперпараметры (Optuna их не перебирает),
+          model_dir (иначе MODELS_DIR), n_trials - число попыток Optuna
+    Выход: путь к lgbm_{horizon}.txt; рядом .json с horizon, features, params, train_start, train_end, n_rows - формат читает OnlineModel
     """
     df = train_df.sort_values("begin").reset_index(drop=True)
     features = feature_columns(df)

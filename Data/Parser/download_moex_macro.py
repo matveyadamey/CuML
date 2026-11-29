@@ -9,14 +9,13 @@ Saves to moex_banking_dataset/macro/
 
 import time
 import sys
-import calendar
 from pathlib import Path
 from datetime import datetime
 import pandas as pd
-import requests
+from build_moex_banks_dataset import create_moex_session, fetch_month_candles
+from dataset_io import atomic_parquet, normalize_msk, closed_candles
 
-MACRO_DIR = Path("moex_banking_dataset") / "macro"
-MACRO_DIR.mkdir(parents=True, exist_ok=True)
+MACRO_DIR = Path(__file__).resolve().parents[1] / "DatasetLocal" / "macro"
 
 INSTRUMENTS = [
     {"secid": "GLDRUB_TOM", "name": "Золото за рубли (MOEX Gold)", "engine": "currency", "market": "selt", "start_year": 2014},
@@ -25,37 +24,24 @@ INSTRUMENTS = [
 ]
 
 def fetch_month(session, inst, year, month):
-    secid = inst["secid"]
-    engine = inst["engine"]
-    market = inst["market"]
-    _, last_day = calendar.monthrange(year, month)
-    url = f"http://iss.moex.com/iss/engines/{engine}/markets/{market}/securities/{secid}/candles.json"
-    params = {
-        "iss.meta": "off",
-        "interval": 60,
-        "from": f"{year}-{month:02d}-01",
-        "till": f"{year}-{month:02d}-{last_day:02d}",
-        "start": 0
+    """Fetch every ISS page; preserve the macro downloader's secid schema."""
+    security = {
+        "ticker": inst["secid"],
+        "name": inst["name"],
+        "engine": inst["engine"],
+        "market": inst["market"],
     }
-    for attempt in range(3):
-        try:
-            r = session.get(url, params=params, timeout=(6, 12))
-            if r.status_code == 200:
-                data = r.json()
-                block = data.get("candles", {})
-                cols = [c.lower() for c in block.get("columns", [])]
-                rows = block.get("data", [])
-                if rows and cols:
-                    df = pd.DataFrame(rows, columns=cols)
-                    df["secid"] = secid
-                    return df
-            time.sleep(1.0)
-        except Exception:
-            time.sleep(1.0)
-    return pd.DataFrame()
+    frame = fetch_month_candles(session, security, year, month, interval=60)
+    if frame.empty:
+        return frame
+    return frame.drop(columns="sec_name").rename(columns={"ticker": "secid"})
 
-def download_all(current_year=2026, current_month=11):
-    session = requests.Session()
+def download_all(current_year=None, current_month=None):
+    now = normalize_msk()
+    current_year = now.year if current_year is None else current_year
+    current_month = now.month if current_month is None else current_month
+    MACRO_DIR.mkdir(parents=True, exist_ok=True)
+    session = create_moex_session()
     session.headers.update({"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) MOEX-Macro/1.0"})
     
     for inst in INSTRUMENTS:
@@ -84,7 +70,8 @@ def download_all(current_year=2026, current_month=11):
                     df[c] = pd.to_numeric(df[c], errors="coerce")
             df["begin"] = pd.to_datetime(df["begin"])
             df = df.sort_values("begin").drop_duplicates(subset=["begin"]).reset_index(drop=True)
-            df.to_parquet(cache_path, index=False)
+            df = closed_candles(df, now)
+            atomic_parquet(df, cache_path)
             df.to_csv(MACRO_DIR / f"{secid}_hourly.csv.gz", index=False, compression="gzip")
             print(f"\n[{secid}] SUCCESS! Saved {len(df):,} hourly candles to {cache_path}", flush=True)
 

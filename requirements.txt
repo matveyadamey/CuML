@@ -1,0 +1,15 @@
+numpy>=2.0,<2.4
+pandas>=2.2,<3
+pyarrow>=18
+requests>=2.32
+lxml>=5
+beautifulsoup4>=4.12
+Markdown>=3.7
+pytest>=8
+scikit-learn>=1.5
+lightgbm>=4.5
+optuna>=4.0
+matplotlib>=3.9
+statsmodels>=0.14
+pmdarima>=2.0
+arch>=7.0

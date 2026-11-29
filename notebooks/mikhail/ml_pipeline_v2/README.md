@@ -24,8 +24,6 @@ python demo.py
 | `ensemble.py` | Необязательный логарифмический ансамбль и prequential stacking |
 | `demo.py` | Пример полной интеграции |
 | `test_pipeline.py`, `test_extended.py`, `test_boosting.py` | Регрессионные, пограничные и интеграционные тесты |
-| `AUDIT.md` | Аудит первой версии и ограничения новой |
-| `test_results.txt`, `demo_results.txt` | Фактический вывод тестов и демонстрации |
 
 ## 3. Минимальный интерфейс команды
 
@@ -183,4 +181,4 @@ runner = Validation.load('checkpoints/state.pkl')
 
 ## 10. Миграция с v1
 
-Сохранены `Validation`, `ModelHooks(pretrain,predict,update)`, `Scheduler`, `TradingPolicy`, `ProfitMetric`, `bootstrap`, `run`, `inference`, `report`, `export`. Для текущих hooks на X/y/weights изменения не нужны. Изменения: фильтр периода по умолчанию использует `exit_time`, для прежней семантики укажите `time_basis='entry_time'`; `profit_per_turnover` теперь действительно использует входной и выходной оборот, старый смысл доступен как `profit_per_entry_notional`; `pending` поддерживает несколько прогнозов на тикер; внутреннее состояние v1 несовместимо с v2 и не переносится через старые checkpoint. `forecast_id` уникален по запуску, задайте `run_id` для идентичных экспериментальных логов. Результаты и новые тесты — в `AUDIT.md`.
+Сохранены `Validation`, `ModelHooks(pretrain,predict,update)`, `Scheduler`, `TradingPolicy`, `ProfitMetric`, `bootstrap`, `run`, `inference`, `report`, `export`. Для текущих hooks на X/y/weights изменения не нужны. Изменения: фильтр периода по умолчанию использует `exit_time`, для прежней семантики укажите `time_basis='entry_time'`; `profit_per_turnover` теперь действительно использует входной и выходной оборот, старый смысл доступен как `profit_per_entry_notional`; `pending` поддерживает несколько прогнозов на тикер; внутреннее состояние v1 несовместимо с v2 и не переносится через старые checkpoint. `forecast_id` уникален по запуску, задайте `run_id` для идентичных экспериментальных логов.

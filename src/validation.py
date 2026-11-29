@@ -18,7 +18,7 @@ def validate(
     params: dict | None = None,
 ) -> tuple[pd.DataFrame, dict[str, float]]:
     """
-    Вход: df — полный датасет с историей до start, [start, end), horizon, scheduler, pretrain_fn, model_cls, params
+    Вход: df - полный датасет с историей до start, [start, end), horizon, scheduler, pretrain_fn, model_cls, params
     Шаг pretrain: model = model_cls(pretrain_fn(df[trainable_mask(t) & begin >= train_start], horizon, params))
     Шаг update: model.update(df[trainable_mask(t) & ~trainable_mask(t_prev)])
     После шага: predict_proba для свечей, закрывающихся в (t, t_next]
