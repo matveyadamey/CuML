@@ -186,7 +186,7 @@ def test_successful_orchestrator_passes_explicit_moscow_cutoff_to_v2(tmp_path, m
     monkeypatch.setattr(updater, "MACRO_SECURITIES", [])
     monkeypatch.setattr(updater, "fetch_source_range", lambda *args: pd.DataFrame([candle("2023-01-03 11:00")]))
     calls = []
-    monkeypatch.setattr(updater, "restore_cbr", lambda path, cutoff: calls.append(("cbr", cutoff)))
+    monkeypatch.setattr(updater, "restore_cbr", lambda path, cutoff, **kwargs: calls.append(("cbr", cutoff)))
     monkeypatch.setattr(updater, "refresh_fundamentals", lambda path, cutoff: calls.append(("fund", cutoff)))
     def build(**kwargs):
         calls.append(("v2", kwargs["as_of"]))
@@ -273,7 +273,7 @@ def test_orchestrator_preserves_repaired_master_hours_when_raw_cache_exists(tmp_
     monkeypatch.setattr(updater, "SECURITIES_TO_DOWNLOAD", [dict(ticker="SBER", start_year=2023)])
     monkeypatch.setattr(updater, "MACRO_SECURITIES", [])
     monkeypatch.setattr(updater, "fetch_source_range", lambda *args: complete.iloc[-1:])
-    monkeypatch.setattr(updater, "restore_cbr", lambda *args: None)
+    monkeypatch.setattr(updater, "restore_cbr", lambda *args, **kwargs: None)
     monkeypatch.setattr(updater, "refresh_fundamentals", lambda *args: None)
     monkeypatch.setattr(v2, "build_v2_feature_store", lambda **kwargs: pd.read_parquet(
         kwargs["dataset_dir"] / "moex_banks_hourly_master.parquet"))
@@ -310,3 +310,168 @@ def test_revision_recovery_preserves_version_after_current_file_write_failure(tm
     assert versions.rate.tolist() == [1., 2., 3.]
     assert versions.revision_count.tolist() == [0, 1, 2]
     assert pd.read_parquet(path).iloc[0].rate == 3.
+
+
+class PrefixSession:
+    """Only external HTTP is replaced; caches, versions and joins stay real."""
+    def __enter__(self): return self
+    def __exit__(self, *args): pass
+    def get(self, url, **kwargs):
+        class Response:
+            def raise_for_status(self): pass
+            def json(self):
+                return {"borders": {"columns": ["begin", "end", "interval"],
+                                    "data": [["2013-10-21 16:00:00", "2026-11-27 18:59:59", 60]]}}
+        return Response()
+
+
+@pytest.mark.parametrize("cold", [False, True])
+def test_current_checkpoint_repairs_hourly_prefix_and_reuses_complete_months(tmp_path, monkeypatch, cold):
+    import build_v2_expert_feature_store as v2
+    path = tmp_path / "macro/GLDRUB_TOM_hourly.parquet"
+    sec = dict(ticker="GLDRUB_TOM", engine="currency", market="selt")
+    if not cold:
+        restore.persist_hourly_source(pd.DataFrame([candle("2014-01-09 11:00", 1400)]).assign(
+            ticker="GLDRUB_TOM"), path, "2014-01-10")
+    monkeypatch.setattr(restore, "create_moex_session", PrefixSession)
+    calls = []
+    def fetch(session, security, year, month):
+        calls.append((year, month))
+        if (year, month) == (2013, 10):
+            return pd.DataFrame([candle("2013-10-21 16:00", 1350.75),
+                                 candle("2013-10-21 17:00", 1352.10)]).assign(ticker="GLDRUB_TOM")
+        if (year, month) == (2014, 1):
+            return pd.DataFrame([candle("2014-01-09 11:00", 1400)]).assign(ticker="GLDRUB_TOM")
+        return pd.DataFrame()
+    monkeypatch.setattr(restore, "fetch_month_candles", fetch)
+    def unexpected(*args): raise AssertionError("newer source range must not be refetched")
+    monkeypatch.setattr(updater, "fetch_source_range", unexpected)
+    state = {"GLDRUB_TOM": "2014-02-01T00:00:00"}
+    result = updater.update_hourly_source(sec, path, state, "2014-02-01", 0, history_start="2011-11-17")
+    assert result.close.tolist() == [1350.75, 1352.10, 1400]
+    versions = pd.read_parquet(path.with_name("GLDRUB_TOM_hourly_revisions.parquet"))
+    assert versions.revision_count.tolist() == [0, 0, 0]
+    grid = pd.DataFrame({"begin": pd.to_datetime(["2013-10-21 15:00", "2013-10-21 16:00",
+                                                  "2013-10-21 17:00", "2013-10-21 18:00"])})
+    joined = v2.merge_hourly_macro(grid, path, "gold")
+    assert pd.isna(joined.iloc[0].gold_close)
+    assert joined.gold_close.iloc[1:].tolist() == [1350.75, 1352.10, 1352.10]
+    assert joined.iloc[2].gold_return_1h == pytest.approx(1352.10 / 1350.75 - 1)
+    assert pd.isna(joined.iloc[3].gold_return_1h)
+    assert joined.iloc[1].gold_available_from == pd.Timestamp("2013-10-21 17:00")
+    first_calls = list(calls)
+    repeat = updater.update_hourly_source(sec, path, state, "2014-02-01", 0, history_start="2011-11-17")
+    pd.testing.assert_frame_equal(result, repeat)
+    pd.testing.assert_frame_equal(versions, pd.read_parquet(path.with_name("GLDRUB_TOM_hourly_revisions.parquet")))
+    assert calls == first_calls
+    assert all(year < 2014 or month == 1 for year, month in calls)
+
+
+def test_hourly_prefix_failure_does_not_mark_coverage_complete(tmp_path, monkeypatch):
+    path = tmp_path / "macro/GLDRUB_TOM_hourly.parquet"
+    old = pd.DataFrame([candle("2014-01-09 11:00", 1400)]).assign(ticker="GLDRUB_TOM")
+    restore.persist_hourly_source(old, path, "2014-01-10")
+    monkeypatch.setattr(restore, "create_moex_session", PrefixSession)
+    calls = []
+    broken = [True]
+    def fetch(session, sec, year, month):
+        calls.append((year, month))
+        if month == 11 and broken[0]:
+            raise requests.ConnectionError("prefix second month interrupted")
+        return pd.DataFrame([candle(f"{year}-{month:02d}-22 16:00", 1350)]).assign(ticker="GLDRUB_TOM")
+    monkeypatch.setattr(restore, "fetch_month_candles", fetch)
+    sec = dict(ticker="GLDRUB_TOM", engine="currency", market="selt")
+    state = {"GLDRUB_TOM": "2014-02-01"}
+    with pytest.raises(requests.ConnectionError):
+        updater.update_hourly_source(sec, path, state, "2014-02-01", 0, history_start="2011-11-17")
+    assert pd.read_parquet(path).close.tolist() == [1400]
+    broken[0] = False
+    result = updater.update_hourly_source(sec, path, state, "2014-02-01", 0, history_start="2011-11-17")
+    assert result.begin.min() == pd.Timestamp("2013-10-22 16:00")
+    assert calls.count((2013, 10)) == 1
+    assert calls.count((2013, 11)) == 2
+    assert not result.duplicated(["ticker", "begin"]).any()
+
+
+def test_ofz_prefix_repairs_first_master_derivatives_without_backdating_revised_yields(tmp_path, monkeypatch):
+    import build_v2_expert_feature_store as v2
+    path = tmp_path / "cbr_ofz_zcyc_daily.parquet"
+    later = pd.DataFrame({"date": pd.to_datetime(["2014-01-06", "2014-01-07"]),
+                          "ofz_yield_1y": [7., 8.], "ofz_yield_5y": [8., 9.], "ofz_yield_10y": [9., 10.]})
+    later["source_url"] = "https://www.cbr.ru/hd_base/zcyc_params/"
+    # Legacy caches contain truncated derived warmup, not revised source yields.
+    later["ofz_yield_1y_change_5d"] = float("nan")
+    restore.persist_daily_source(later, path, "2014-01-08")
+    restore.persist_daily_source(later.iloc[:1].assign(ofz_yield_1y=70.), path, "2026-11-29")
+    revisions_before = pd.read_parquet(tmp_path / "cbr_ofz_zcyc_daily_revisions.parquet")
+    io.atomic_json({name: "2026-11-28" for name in ("KeyRate", "bliquidity", "zcyc_params")},
+                   tmp_path / "cbr_source_state.json")
+    for name in ("cbr_key_rate_daily.parquet", "cbr_banking_liquidity_daily.parquet"):
+        io.atomic_parquet(pd.DataFrame({"date": [pd.Timestamp("2014-01-01")]}), tmp_path / name)
+    interrupted = [True]
+    dates = list(pd.bdate_range("2011-10-01", "2011-11-16")) + [pd.Timestamp("2013-12-30")]
+    calls = []
+    class Session(PrefixSession):
+        def get(self, url, params, **kwargs):
+            lower = pd.to_datetime(params["UniDbQuery.From"], format="%d.%m.%Y")
+            upper = pd.to_datetime(params["UniDbQuery.To"], format="%d.%m.%Y")
+            calls.append((lower, upper))
+            if lower.year == 2012 and interrupted[0]:
+                raise requests.ConnectionError("OFZ prefix interrupted before final chunk")
+            rows = "".join(f"<tr><td>{d:%d.%m.%Y}</td><td>{i + 1}</td><td>{i + 2}</td><td>{i + 3}</td></tr>"
+                           for i, d in enumerate(dates) if lower <= d <= upper)
+            class Response:
+                text = '<table class="data"><tr><th>Дата</th><th>1</th><th>5</th><th>10</th></tr>' + rows + '</table>'
+                def raise_for_status(self): pass
+            return Response()
+    monkeypatch.setattr(restore, "create_moex_session", Session)
+    with pytest.raises(requests.ConnectionError):
+        restore.restore_cbr(tmp_path, "2026-11-28", history_start="2011-11-17", observed_at="2026-11-29")
+    assert "ofz_history_start" not in json.loads((tmp_path / "cbr_source_state.json").read_text())
+    pd.testing.assert_frame_equal(revisions_before, pd.read_parquet(tmp_path / "cbr_ofz_zcyc_daily_revisions.parquet"))
+    interrupted[0] = False
+    restore.restore_cbr(tmp_path, "2012-01-01", history_start="2011-11-17", observed_at="2026-11-29")
+    restore.restore_cbr(tmp_path, "2026-11-28", history_start="2011-11-17", observed_at="2026-11-29")
+    assert pd.Timestamp("2013-12-30") in pd.read_parquet(path).date.tolist()
+    grid = pd.DataFrame({"observation_time": pd.to_datetime(["2011-11-16 23:00", "2011-11-17 10:00",
+                                                            "2014-01-07 10:00", "2026-11-29 12:00"])})
+    result = v2.merge_daily_macro(grid, path, v2.ZCYC_COLS, "zcyc", 1)
+    assert result.iloc[1].ofz_yield_1y == dates.index(pd.Timestamp("2011-11-16")) + 1
+    assert result.iloc[1].ofz_yield_1y_change_5d == 5.
+    assert result.iloc[1].zcyc_source_date == pd.Timestamp("2011-11-16")
+    assert result.iloc[0].zcyc_source_date < pd.Timestamp("2011-11-16")
+    assert result.iloc[2].ofz_yield_1y == 7.
+    assert pd.notna(result.iloc[2].ofz_yield_1y_change_5d)
+    assert result.iloc[3].ofz_yield_1y == 8.
+    assert result.iloc[3].ofz_slope_change_1d == 63.
+    versions = pd.read_parquet(tmp_path / "cbr_ofz_zcyc_daily_revisions.parquet")
+    pd.testing.assert_frame_equal(revisions_before, versions[versions.date.ge(pd.Timestamp("2014-01-01"))].reset_index(drop=True))
+    first_calls = list(calls)
+    restore.restore_cbr(tmp_path, "2026-11-28", history_start="2011-11-17", observed_at="2026-11-30")
+    assert calls == first_calls
+    pd.testing.assert_frame_equal(versions, pd.read_parquet(tmp_path / "cbr_ofz_zcyc_daily_revisions.parquet"))
+
+
+def test_hourly_prefix_resumes_after_increasing_historical_cutoff(tmp_path, monkeypatch):
+    path = tmp_path / "macro/GLDRUB_TOM_hourly.parquet"
+    restore.persist_hourly_source(pd.DataFrame([candle("2014-01-09 11:00", 1400)]).assign(
+        ticker="GLDRUB_TOM"), path, "2014-01-10")
+    monkeypatch.setattr(restore, "create_moex_session", PrefixSession)
+    def fetch(session, sec, year, month):
+        return pd.DataFrame([candle(f"{year}-{month:02d}-22 16:00", month)]).assign(ticker="GLDRUB_TOM")
+    monkeypatch.setattr(restore, "fetch_month_candles", fetch)
+    sec = dict(ticker="GLDRUB_TOM", engine="currency", market="selt")
+    restore.restore_hourly_prefix(sec, path, tmp_path / "collection_cache", "2011-11-17", "2013-11-01")
+    result = restore.restore_hourly_prefix(sec, path, tmp_path / "collection_cache", "2011-11-17", "2014-02-01")
+    assert result.close.tolist() == [10, 11, 12, 1400]
+
+
+def test_current_metadata_is_not_erased_by_equal_revision_snapshot(tmp_path):
+    path = tmp_path / "macro.parquet"
+    restore.persist_daily_source(pd.DataFrame({"date": [pd.Timestamp("2023-01-01")], "rate": [1.]}),
+                                 path, "2023-01-02")
+    current = pd.read_parquet(path)
+    current["source_url"] = "https://source.example/history"
+    io.atomic_parquet(current, path)
+    result = restore.persist_versioned_source(pd.DataFrame(), path, ["date"], "2023-01-03")
+    assert result.iloc[0].source_url == "https://source.example/history"

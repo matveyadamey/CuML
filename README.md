@@ -28,21 +28,24 @@
 
 ## Данные
 
-**Скачать проверенный датасет: [Google Drive](https://drive.google.com/drive/folders/1u1oEe29qyO12G8J669YQMaRvBOhMUXM7).**
+**Текущий проверенный снимок (срез 28.11.2026 15:00 МСК): [CuML_hourly_2026-11-28_prefixfix_72cab430.parquet](https://drive.google.com/file/d/1fe0y-_rO9INamcEAKvGpjKrx1K7sKdfD/view?usp=sharing).** SHA-256: `72cab430f29f84957faeec038c6138891a07eb30b11443437608cc7c74269534`. Размер 110 226 867 байт, 402 297 строк × 122 столбца. В таблице нет `target_*` и числовых финансовых колонок `net_profit_bln`, `roe_pct`, `pe_ratio`, `pb_ratio`.
 
-На диске: **`moex_banks_v2_feature_store.parquet` для EDA**, полный комплект `CuML_dataset_ready.zip` с кодом/сырьём/состоянием сборщика, паспорт PDF, SHA256 и отчёт повторной проверки. Контрольный срез содержит **все 402 297 часовых строк и 122 колонки**, без таргетов. Отдельный Parquet сжат без потерь; его точное равенство основному файлу проверено.
+Новый снимок устраняет подтверждённые ранние пропуски данных. В девяти полях кривой OFZ теперь нет пропусков (раньше: 23 358 по уровням и 23 596 по изменению за пять наблюдений); восстановлены 8 696 ранних уровней юаня и 2 411 уровней золота. **Пропуски остаются**: 14 709 значений `cny_close` и 20 999 `gold_close` лежат до начала сохранённой истории этих источников. [Статистика Python по файлу](https://drive.google.com/file/d/1D_71_Ykdo-EhT0FZIQISLRlgmQDNbNoU/view?usp=sharing), [SHA-256](https://drive.google.com/file/d/1PmlhaHnst9AaNhIJaEEOA4zYYNpMlEI8/view?usp=sharing).
 
-Скачайте один Parquet и загрузите:
+Этот снимок заменяет только предыдущий рабочий Parquet до исправления ранних префиксов ([предыдущая версия](https://drive.google.com/file/d/1TM-1wfmsOdO8RRQGpDzkqlM7QbaT6ZcL/view)). Исходный архив с 404 209 строками и 86 колонками также сохранён ([исходный архив](https://drive.google.com/file/d/1RHKga_xNoBGSbx63mB4MqJnbJprjk_YC/view)); эти две более ранние версии не являются текущим снимком. Имена Parquet внутри набора оставлены каноническими для путей загрузчиков.
+
+Для EDA скачайте файл по ссылке выше и загрузите:
 
 ```python
 import pandas as pd
-data = pd.read_parquet("moex_banks_v2_feature_store.parquet")
+data = pd.read_parquet("CuML_hourly_2026-11-28_prefixfix_72cab430.parquet")
 train_for_eda = data.loc[data["year"] < 2023].copy()
 ```
 
-Для EDA не нужен запуск сборщика или наличие будущих таргетов. Отложенные периоды не используйте для подбора признаков. Для продолжения сбора скачайте полный ZIP и используйте исходные каталоги/состояние из `Data/DatasetLocal/`.
+Полный комплект сборки: `CuML_hourly_2026-11-28_prefixfix_72cab430.zip` в [папке Google Drive](https://drive.google.com/drive/folders/1u1oEe29qyO12G8J669YQMaRvBOhMUXM7). SHA256-манифест рядом содержит контрольные суммы Parquet и ZIP.
 
-Код сборщика для этого набора находится в ветке [`fix/dataset-v2`](https://github.com/matveyadamey/CuML/tree/fix/dataset-v2). Подробности качества и ограничений находятся в паспорте. [Прежний архив](https://drive.google.com/file/d/1RHKga_xNoBGSbx63mB4MqJnbJprjk_YC/view) сохранён как источник: его 404 209 наблюдений полностью присутствуют в исходных данных нового набора; 3 191 двойной час TCSG/T объединён только в основной таблице.
+Код сборщика находится в ветке [`fix/dataset-v2`](https://github.com/matveyadamey/CuML/tree/fix/dataset-v2). Актуальные документы этого набора: [паспорт](https://github.com/matveyadamey/CuML/blob/fix/dataset-v2/Data/Data%20description.md) и [статус исправлений](https://github.com/matveyadamey/CuML/blob/fix/dataset-v2/Data/CODE_FIXES.md). Старые копии документов в `main` не обновлены и являются архивными; используйте ссылки на ветку выше. Предыдущий набор и исходный архив сохранены отдельно по ссылкам выше.
+
 
 Датасет собираем сами парсерами из `Data/Parser/`:
 
@@ -52,7 +55,7 @@ train_for_eda = data.loc[data["year"] < 2023].copy()
 
 Фактические объём, покрытие, пропуски и проверенные ограничения каждой сборки находятся в `Data/DatasetLocal/feature_store_v2/build_audit.json` и `Data/DatasetLocal/DATA_COVERAGE_AUDIT.json`. История начинается в ноябре 2011 года; новые завершённые часы догружаются без повторного скачивания всей истории.
 
-Подробное описание колонок и файлов - в [`Data/Data description.md`](Data/Data%20description.md). Статус всех исправлений - в [`Data/CODE_FIXES.md`](Data/CODE_FIXES.md).
+Актуальные описание колонок и статус исправлений опубликованы в [паспорте](https://github.com/matveyadamey/CuML/blob/fix/dataset-v2/Data/Data%20description.md) и [CODE_FIXES](https://github.com/matveyadamey/CuML/blob/fix/dataset-v2/Data/CODE_FIXES.md) ветки `fix/dataset-v2`; копии этих файлов в `main` являются архивными.
 
 ### Признаки
 

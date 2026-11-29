@@ -18,7 +18,7 @@ from build_moex_banks_dataset import SECURITIES_TO_DOWNLOAD, create_moex_session
 from dataset_io import atomic_json, atomic_parquet, closed_candles, normalize_msk, upsert_observations
 from restore_dataset_inputs import (
     DEFAULT_DIR, RAW_COLS, MACRO_SECURITIES, refresh_fundamentals, restore_cbr,
-    restore_inputs, fetch_cached_month, persist_hourly_source,
+    restore_inputs, fetch_cached_month, persist_hourly_source, restore_hourly_prefix,
 )
 
 
@@ -61,7 +61,7 @@ def fetch_source_range(sec, start, stop):
     return frame
 
 
-def update_hourly_source(sec, path, state, cutoff, overlap_hours=48):
+def update_hourly_source(sec, path, state, cutoff, overlap_hours=48, *, history_start=None):
     """Persist a ticker before mutating its checkpoint; safe to replay after failure."""
     path = Path(path)
     cutoff = min(normalize_msk(cutoff), normalize_msk())
@@ -71,6 +71,10 @@ def update_hourly_source(sec, path, state, cutoff, overlap_hours=48):
         existing = existing[[c for c in existing if c in RAW_COLS or c in {
             "available_from", "revision_count"} or c.startswith(("source_", "provenance_", "retrieval_")) or c.endswith("_at")]]
         existing = closed_candles(existing, normalize_msk())
+    if path.parent.name == "macro" and sec["ticker"] in {"CNYRUB_TOM", "GLDRUB_TOM"}:
+        requested = history_start if history_start is not None else pd.Timestamp(
+            min(s.get("start_year", 2011) for s in SECURITIES_TO_DOWNLOAD), 1, 1)
+        existing = restore_hourly_prefix(sec, path, path.parent.parent / "collection_cache", requested, cutoff)
     if existing.empty:
         directory = path.parent.parent
         cache = directory / "collection_cache"
@@ -182,9 +186,12 @@ def update_dataset(dataset_dir=DEFAULT_DIR, until=None, workers=4, overlap_hours
     for sec in MACRO_SECURITIES:
         jobs.append((sec, directory / "macro" / f"{sec['ticker']}_hourly.parquet"))
     results = {}
+    history_start = pd.to_datetime(master.begin).min() if not master.empty else pd.Timestamp(
+        min(s.get("start_year", 2011) for s in SECURITIES_TO_DOWNLOAD), 1, 1)
     def run(sec, path):
         local_state = dict(checkpoints)
-        frame = update_hourly_source(sec, path, local_state, cutoff, overlap_hours)
+        frame = update_hourly_source(sec, path, local_state, cutoff, overlap_hours,
+                                     history_start=history_start)
         return frame, local_state.get(sec["ticker"])
     with ThreadPoolExecutor(max_workers=workers) as executor:
         futures = {executor.submit(run, sec, path): sec for sec, path in jobs}
@@ -208,7 +215,7 @@ def update_dataset(dataset_dir=DEFAULT_DIR, until=None, workers=4, overlap_hours
             combined = pd.concat([combined, untouched], ignore_index=True)
     combined = combined.sort_values(["ticker", "begin"]).drop_duplicates(["ticker", "begin"], keep="last")
     atomic_parquet(combined, master_path)
-    restore_cbr(directory / "macro", cutoff)
+    restore_cbr(directory / "macro", cutoff, history_start=pd.to_datetime(combined.begin).min())
     refresh_fundamentals(directory / "smartlab", cutoff)
     # Import late: a source failure must never trigger output-building side effects.
     from build_v2_expert_feature_store import build_v2_feature_store
