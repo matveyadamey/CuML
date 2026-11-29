@@ -9,7 +9,7 @@ Offset = pd.DateOffset | pd.Timedelta
 @dataclass(frozen=True)
 class Step:
     """
-    time — момент шага, action — pretrain | update, train_start — начало окна для pretrain
+    time - момент шага, action - pretrain | update, train_start - начало окна для pretrain
     """
 
     time: pd.Timestamp
@@ -20,7 +20,7 @@ class Step:
 @dataclass
 class Scheduler:
     """
-    Вход: retrain_every, pretrain_window, update_every; None — без переобучений / окно без ограничения / без дообучений
+    Вход: retrain_every, pretrain_window, update_every; None - без переобучений / окно без ограничения / без дообучений
     Выход: шаги переобучения и дообучения по времени истории
     """
 
@@ -31,7 +31,7 @@ class Scheduler:
     def steps(self, start: pd.Timestamp, end: pd.Timestamp) -> Iterator[Step]:
         """
         Вход: [start, end)
-        Выход: шаги по возрастанию времени, первый — pretrain
+        Выход: шаги по возрастанию времени, первый - pretrain
         """
         t, end = pd.Timestamp(start), pd.Timestamp(end)
         if pd.isna(t) or pd.isna(end) or t >= end:

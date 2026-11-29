@@ -1,0 +1,11 @@
+{
+  "TCSG": {
+    "canonical_ticker": "T",
+    "price_factor": 0.1,
+    "volume_factor": 1.0,
+    "switch_time": "2024-01-03 09:00:00",
+    "preferred_source": "T",
+    "basis": "Published source archive: 3191 overlapping hours from 2024-01-03 09:00 to 2024-11-27 23:00. All OHLC TCSG/T ratios are exactly 10; volume and monetary value ratios are exactly 1. This is archive normalization, not a claimed corporate-action date.",
+    "source": "https://drive.google.com/file/d/1RHKga_xNoBGSbx63mB4MqJnbJprjk_YC/view"
+  }
+}

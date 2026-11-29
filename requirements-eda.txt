@@ -1,0 +1,4 @@
+-r requirements.txt
+statsmodels>=0.14
+pmdarima>=2.0
+arch>=7.0

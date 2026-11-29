@@ -5,9 +5,11 @@ from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[1]
-ROOT_FILES = ('README.md', 'requirements.txt', 'baseline.json', 'pytest.ini', 'conftest.py', '.gitignore')
-SOURCE_DIRS = ('src', 'scripts', 'tests', 'notebooks', 'docs', 'plans')
-EXTENSIONS = {'.py', '.ps1', '.md', '.ipynb', '.png'}
+ROOT_FILES = ('README.md', 'requirements.txt', 'requirements-eda.txt', 'baseline.json', 'pytest.ini',
+              'conftest.py', '.gitignore', 'Data/Data description.md', 'experiments/README.md')
+SOURCE_DIRS = ('src', 'scripts', 'tests', 'notebooks', 'docs', 'plans',
+               'Data/Parser', 'Data/tests', 'experiments/baseline-val')
+EXTENSIONS = {'.py', '.ps1', '.md', '.ipynb', '.png', '.json', '.pem'}
 
 
 def main(argv=None):

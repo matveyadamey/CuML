@@ -35,9 +35,9 @@ def log_run(
     runs_dir: str | Path | None = None,
 ) -> Path:
     """
-    Вход: model, horizon — 1d | 1w, split — cv | val | test, metrics — {имя: число}, params,
+    Вход: model, horizon - 1d | 1w, split - cv | val | test, metrics - {имя: число}, params,
           data_version (иначе DATA_VERSION), author (иначе PROJECT_AUTHOR → git user.name → пользователь ОС),
-          features — группа или список колонок, notes, tags, extra, duration_sec, runs_dir
+          features - группа или список колонок, notes, tags, extra, duration_sec, runs_dir
     Выход: путь к JSON запуска в experiments/runs/
     """
     if horizon not in HORIZONS:
@@ -45,13 +45,13 @@ def log_run(
     if split not in SPLITS:
         raise ValueError(f"split={split!r}, ожидается один из {sorted(SPLITS)}")
     if not metrics:
-        raise ValueError("metrics пустой — нечего логировать")
+        raise ValueError("metrics пустой - нечего логировать")
     if split == "test":
-        warnings.warn("Логируете метрики на test. По договорённости test используется один раз — для финальной оценки уже выбранной модели.", stacklevel=2)
+        warnings.warn("Логируете метрики на test. По договорённости test используется один раз - для финальной оценки уже выбранной модели.", stacklevel=2)
 
     data_version = data_version or os.environ.get("DATA_VERSION")
     if not data_version:
-        warnings.warn("data_version не указан (ни аргументом, ни через DATA_VERSION) — результат нельзя будет привязать к версии датасета.", stacklevel=2)
+        warnings.warn("data_version не указан (ни аргументом, ни через DATA_VERSION) - результат нельзя будет привязать к версии датасета.", stacklevel=2)
         data_version = "unknown"
 
     now = _dt.datetime.now().astimezone()
@@ -143,7 +143,7 @@ def _to_float(name: str, value: Any) -> float | None:
 
 def _jsonable(obj: Any) -> Any:
     """
-    Вход: obj — словари, списки, numpy-типы, пути и т.п.
+    Вход: obj - словари, списки, numpy-типы, пути и т.п.
     Выход: то же, приведённое к JSON-совместимым типам
     """
     if isinstance(obj, Mapping):
