@@ -4,8 +4,8 @@ from typing import Callable
 import numpy as np
 import pandas as pd
 
-from scheduler import positive_int
-from validation import ModelHooks, NO_CHANGE
+from .scheduler import positive_int
+from .validation import ModelHooks, NO_CHANGE
 
 
 @dataclass(frozen=True)

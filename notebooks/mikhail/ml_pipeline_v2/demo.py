@@ -2,10 +2,10 @@ import numpy as np
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
 
-from ensemble import DyadicEnsemble, PrequentialStacker
-from metrics import ProfitMetric, TradingPolicy
-from scheduler import Scheduler
-from validation import Horizon, Validation
+from .ensemble import DyadicEnsemble, PrequentialStacker
+from .metrics import ProfitMetric, TradingPolicy
+from .scheduler import Scheduler
+from .validation import Horizon, Validation
 
 
 def fit_member(context):

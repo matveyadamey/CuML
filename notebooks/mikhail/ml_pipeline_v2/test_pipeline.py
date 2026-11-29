@@ -1,9 +1,9 @@
 import unittest
 import numpy as np
 import pandas as pd
-from scheduler import Scheduler, Action
-from metrics import ProfitMetric, TradingPolicy
-from validation import Validation, ModelHooks
+from .scheduler import Scheduler, Action
+from .metrics import ProfitMetric, TradingPolicy
+from .validation import Validation, ModelHooks
 
 class TestPipeline(unittest.TestCase):
     def test_profit(self):

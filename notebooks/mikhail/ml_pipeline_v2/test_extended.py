@@ -6,10 +6,10 @@ import unittest
 import numpy as np
 import pandas as pd
 
-from ensemble import DyadicEnsemble, PrequentialStacker
-from metrics import ProfitMetric, TradingPolicy
-from scheduler import Action, Scheduler
-from validation import DataSchema, Horizon, ModelHooks, Validation, NO_CHANGE
+from .ensemble import DyadicEnsemble, PrequentialStacker
+from .metrics import ProfitMetric, TradingPolicy
+from .scheduler import Action, Scheduler
+from .validation import DataSchema, Horizon, ModelHooks, Validation, NO_CHANGE
 
 
 def bars(prices, start='2025-01-01', freq='h', ticker='A'):

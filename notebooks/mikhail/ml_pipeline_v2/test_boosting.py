@@ -4,8 +4,8 @@ import unittest
 import numpy as np
 import pandas as pd
 
-from scheduler import Scheduler
-from validation import ModelHooks, Validation
+from .scheduler import Scheduler
+from .validation import ModelHooks, Validation
 
 
 def sample_data():

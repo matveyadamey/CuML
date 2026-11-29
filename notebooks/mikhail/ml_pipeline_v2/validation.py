@@ -11,8 +11,8 @@ import uuid
 import numpy as np
 import pandas as pd
 
-from metrics import ProfitMetric
-from scheduler import Action, Scheduler, positive_int, utc_time
+from .metrics import ProfitMetric
+from .scheduler import Action, Scheduler, positive_int, utc_time
 
 
 @dataclass(frozen=True)

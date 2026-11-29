@@ -7,17 +7,8 @@ from typing import Optional, Sequence
 
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
-import seaborn as sns
-
-from sklearn.preprocessing import OneHotEncoder
 from numpy.lib.stride_tricks import sliding_window_view
 
-from statsmodels.tsa.stattools import adfuller, kpss, acf
-from statsmodels.tsa.arima.model import ARIMA
-from statsmodels.tsa.seasonal import STL
-import pmdarima as pm
-from arch import arch_model
 
 
 class DatasetEDA:
@@ -46,7 +37,7 @@ class DatasetEDA:
             "source_ticker", "instrument_switch",
         ]
         self.df["begin"] = pd.to_datetime(self.df["begin"], errors="coerce")
-        self.df = self.df.sort_values([ticker_col, "begin"]).reset_index(drop=True)
+        self.df = self.df.sort_values([ticker_col, "begin"], kind="stable").reset_index(drop=True)
         self.arima_orders: dict[str, tuple[int, int]] = {}
 
     def basic_info(self) -> None:
@@ -65,6 +56,9 @@ class DatasetEDA:
 
     def plot_missing_heatmap(self, top_n: int = 40) -> None:
         """Строит heatmap пропусков по топ-N колонкам."""
+        import matplotlib.pyplot as plt
+        import seaborn as sns
+
         top_cols = self.df.isna().mean().sort_values(ascending=False).head(top_n).index
         plt.figure(figsize=(14, 6))
         sns.heatmap(self.df[top_cols].isna(), cbar=False, yticklabels=False)
@@ -80,6 +74,8 @@ class DatasetEDA:
 
     def plot_ticker_distribution(self) -> None:
         """Строит bar chart распределения строк по тикерам."""
+        import matplotlib.pyplot as plt
+
         counts = self.df[self.ticker_col].value_counts()
         plt.figure(figsize=(12, 4))
         counts.plot(kind="bar")
@@ -106,6 +102,8 @@ class DatasetEDA:
         drop_first: bool = True,
     ) -> pd.DataFrame:
         """One-Hot Encoding для низкокардинальных колонок."""
+        from sklearn.preprocessing import OneHotEncoder
+
         if ohe_cols is None:
             ohe_cols = ["share_class", "instrument_switch"]
         ohe_cols = [c for c in ohe_cols if c in self.df.columns]
@@ -139,6 +137,8 @@ class DatasetEDA:
         max_q: int = 3,
     ) -> None:
         """Подбирает ARMA(p,q) по AIC для каждого тикера, сохраняет в self.arima_orders."""
+        import pmdarima as pm
+
         for tic, g in self.df.groupby(self.ticker_col):
             y = g[ret_col].replace([np.inf, -np.inf], np.nan).dropna().values
             if len(y) < 200:
@@ -185,6 +185,11 @@ class DatasetEDA:
         season_period: int = 9,
     ) -> pd.DataFrame:
         """Добавляет ARMA, SARIMAX(beta), GARCH, диагностику на refit-точках."""
+        from arch import arch_model
+        from statsmodels.tsa.arima.model import ARIMA
+        from statsmodels.tsa.seasonal import STL
+        from statsmodels.tsa.stattools import acf, adfuller, kpss
+
         if not self.arima_orders:
             self.select_arima_orders(ret_col=ret_col)
 
@@ -320,32 +325,72 @@ class DatasetEDA:
 
     @staticmethod
     def _aroon(h: np.ndarray, l: np.ndarray, n: int) -> tuple[np.ndarray, np.ndarray]:
-        """Считает Aroon Up и Aroon Down по окну n."""
+        """Считает Aroon: свежий экстремум = 100, старый = 0; ничья — последний."""
+        if n < 2:
+            raise ValueError("Aroon window must be at least 2")
+        if len(h) < n:
+            return np.full(len(h), np.nan), np.full(len(h), np.nan)
         hw = sliding_window_view(h, n)
         lw = sliding_window_view(l, n)
-        up = 100 * (n - 1 - np.argmax(hw, axis=1)) / (n - 1)
-        dn = 100 * (n - 1 - np.argmin(lw, axis=1)) / (n - 1)
+        valid = (
+            np.isfinite(hw).all(axis=1) & np.isfinite(lw).all(axis=1)
+            & (hw > 0).all(axis=1) & (lw > 0).all(axis=1)
+            & (hw >= lw).all(axis=1)
+        )
+        up = 100 * (n - 1 - np.argmax(hw[:, ::-1], axis=1)) / (n - 1)
+        dn = 100 * (n - 1 - np.argmin(lw[:, ::-1], axis=1)) / (n - 1)
         pad = np.full(n - 1, np.nan)
-        return np.concatenate([pad, up]), np.concatenate([pad, dn])
+        return (
+            np.concatenate([pad, np.where(valid, up, np.nan)]),
+            np.concatenate([pad, np.where(valid, dn, np.nan)]),
+        )
 
     @staticmethod
     def _supertrend(c: pd.Series, upper: pd.Series, lower: pd.Series) -> pd.Series:
-        """Направление Supertrend (+1/-1) по последовательности close и полос."""
-        direction = pd.Series(1, index=c.index)
-        for i in range(1, len(c)):
-            if c.iloc[i] > upper.iloc[i - 1]:
-                direction.iloc[i] = 1
-            elif c.iloc[i] < lower.iloc[i - 1]:
-                direction.iloc[i] = -1
+        """Направление Supertrend с trailing-полосами; без ATR направление неизвестно."""
+        close = c.to_numpy(dtype=float)
+        upper_values = upper.to_numpy(dtype=float)
+        lower_values = lower.to_numpy(dtype=float)
+        direction = np.full(len(c), np.nan)
+        final_upper = final_lower = previous_close = previous_direction = np.nan
+        for i, price in enumerate(close):
+            hi, lo = upper_values[i], lower_values[i]
+            if not (np.isfinite(price) and np.isfinite(hi) and np.isfinite(lo)):
+                previous_direction = np.nan
+                continue
+            if np.isnan(previous_direction):
+                final_upper, final_lower = hi, lo
+                current_direction = 1.0
             else:
-                direction.iloc[i] = direction.iloc[i - 1]
-        return direction
+                if hi < final_upper or previous_close > final_upper:
+                    final_upper = hi
+                if lo > final_lower or previous_close < final_lower:
+                    final_lower = lo
+                current_direction = previous_direction
+                if previous_direction < 0 and price > final_upper:
+                    current_direction = 1.0
+                elif previous_direction > 0 and price < final_lower:
+                    current_direction = -1.0
+            direction[i] = current_direction
+            previous_close, previous_direction = price, current_direction
+        return pd.Series(direction, index=c.index)
 
     def _tech_per_ticker(self, g: pd.DataFrame) -> pd.DataFrame:
         """Считает технические индикаторы для одного тикера."""
-        g = g.sort_values("begin").copy()
-        o, h, l, c, v = g["open"], g["high"], g["low"], g["close"], g["volume"]
-        eps = 1e-12
+        g = g.sort_values("begin", kind="stable").copy()
+        input_cols = set(g.columns)
+        prices = g[["open", "high", "low", "close"]].astype(float).replace([np.inf, -np.inf], np.nan)
+        valid = (
+            prices.gt(0).all(axis=1)
+            & prices["high"].ge(prices[["open", "close", "low"]].max(axis=1))
+            & prices["low"].le(prices[["open", "close", "high"]].min(axis=1))
+        )
+        if "ohlc_is_valid" in g.columns:
+            valid &= g["ohlc_is_valid"].eq(True)
+        prices = prices.where(valid, axis=0)
+        o, h, l, c = (prices[column] for column in ["open", "high", "low", "close"])
+        v = g["volume"].astype(float)
+        v = v.where(np.isfinite(v) & v.ge(0) & valid)
 
         ema12 = c.ewm(span=12, adjust=False).mean()
         ema26 = c.ewm(span=26, adjust=False).mean()
@@ -354,52 +399,56 @@ class DatasetEDA:
         g["macd_signal"] = macd.ewm(span=9, adjust=False).mean()
         g["macd_hist"] = g["macd"] - g["macd_signal"]
         ema20 = c.ewm(span=20, adjust=False).mean()
-        g["ema_slope"] = ema20.diff(3) / (ema20.shift(3).abs() + eps)
+        g["ema_slope"] = ema20.diff(3) / ema20.shift(3).abs().replace(0, np.nan)
 
-        aroon_up, aroon_dn = self._aroon(h.values.astype(float), l.values.astype(float), 25)
+        aroon_up, aroon_dn = self._aroon(h.to_numpy(dtype=float), l.to_numpy(dtype=float), 25)
         g["aroon_up"], g["aroon_down"] = aroon_up, aroon_dn
         g["aroon_osc"] = aroon_up - aroon_dn
 
-        tr = pd.concat([h - l, (h - c.shift(1)).abs(), (l - c.shift(1)).abs()], axis=1).max(axis=1)
-        g["vortex_plus"] = (h - l.shift(1)).abs().rolling(14).sum() / (tr.rolling(14).sum() + eps)
-        g["vortex_minus"] = (l - h.shift(1)).abs().rolling(14).sum() / (tr.rolling(14).sum() + eps)
+        tr = pd.concat([h - l, (h - c.shift(1)).abs(), (l - c.shift(1)).abs()], axis=1).max(axis=1).where(valid)
+        tr14 = tr.rolling(14).sum().replace(0, np.nan)
+        g["vortex_plus"] = (h - l.shift(1)).abs().rolling(14).sum() / tr14
+        g["vortex_minus"] = (l - h.shift(1)).abs().rolling(14).sum() / tr14
 
         ema1 = c.ewm(span=15, adjust=False).mean()
         ema2 = ema1.ewm(span=15, adjust=False).mean()
         ema3 = ema2.ewm(span=15, adjust=False).mean()
-        g["trix"] = ema3.pct_change(1) * 100
+        g["trix"] = ema3.pct_change(1, fill_method=None) * 100
 
         low14, high14 = l.rolling(14).min(), h.rolling(14).max()
-        g["stoch_k"] = 100 * (c - low14) / (high14 - low14 + eps)
+        range14 = (high14 - low14).replace(0, np.nan)
+        g["stoch_k"] = 100 * (c - low14) / range14
         g["stoch_d"] = g["stoch_k"].rolling(3).mean()
-        g["williams_r"] = -100 * (high14 - c) / (high14 - low14 + eps)
+        g["williams_r"] = -100 * (high14 - c) / range14
 
         tp = (h + l + c) / 3
         sma_tp = tp.rolling(20).mean()
         mad = tp.rolling(20).apply(lambda x: np.mean(np.abs(x - x.mean())), raw=True)
-        g["cci"] = (tp - sma_tp) / (0.015 * mad + eps)
+        g["cci"] = (tp - sma_tp) / (0.015 * mad).replace(0, np.nan)
 
         mf = tp * v
-        pos = mf.where(tp > tp.shift(1), 0).rolling(14).sum()
-        neg = mf.where(tp < tp.shift(1), 0).rolling(14).sum()
-        g["mfi"] = 100 - 100 / (1 + pos / (neg + eps))
+        money_valid = mf.notna() & tp.shift(1).notna()
+        pos = mf.where(tp > tp.shift(1), 0).where(money_valid).rolling(14).sum()
+        neg = mf.where(tp < tp.shift(1), 0).where(money_valid).rolling(14).sum()
+        g["mfi"] = 100 * pos / (pos + neg).replace(0, np.nan)
 
         diff_c = c.diff()
-        g["tsi"] = 100 * diff_c.ewm(span=25, adjust=False).mean() / (
-            diff_c.abs().ewm(span=25, adjust=False).mean() + eps
-        )
+        tsi_num = diff_c.ewm(span=25, adjust=False).mean().ewm(span=13, adjust=False).mean()
+        tsi_den = diff_c.abs().ewm(span=25, adjust=False).mean().ewm(span=13, adjust=False).mean()
+        g["tsi"] = 100 * tsi_num / tsi_den.replace(0, np.nan)
 
         bp = c - pd.concat([l, c.shift(1)], axis=1).min(axis=1)
         tr_uo = pd.concat([h, c.shift(1)], axis=1).max(axis=1) - pd.concat(
             [l, c.shift(1)], axis=1
         ).min(axis=1)
-        a7 = bp.rolling(7).sum() / (tr_uo.rolling(7).sum() + eps)
-        a14 = bp.rolling(14).sum() / (tr_uo.rolling(14).sum() + eps)
-        a28 = bp.rolling(28).sum() / (tr_uo.rolling(28).sum() + eps)
+        a7 = bp.rolling(7).sum() / tr_uo.rolling(7).sum().replace(0, np.nan)
+        a14 = bp.rolling(14).sum() / tr_uo.rolling(14).sum().replace(0, np.nan)
+        a28 = bp.rolling(28).sum() / tr_uo.rolling(28).sum().replace(0, np.nan)
         g["ultimate_osc"] = 100 * (4 * a7 + 2 * a14 + a28) / 7
 
-        mfm = ((c - l) - (h - c)) / (h - l + eps)
-        g["cmf"] = (mfm * v).rolling(20).sum() / (v.rolling(20).sum() + eps)
+        candle_range = (h - l).replace(0, np.nan)
+        mfm = ((c - l) - (h - c)) / candle_range
+        g["cmf"] = (mfm * v).rolling(20).sum() / v.rolling(20).sum().replace(0, np.nan)
 
         ema13 = c.ewm(span=13, adjust=False).mean()
         g["elder_bull"] = h - ema13
@@ -407,26 +456,27 @@ class DatasetEDA:
 
         mid = (h + l) / 2
         mm, mx = mid.rolling(10).min(), mid.rolling(10).max()
-        x = (2 * ((mid - mm) / (mx - mm + eps) - 0.5)).clip(-0.999, 0.999)
+        x = (2 * ((mid - mm) / (mx - mm).replace(0, np.nan) - 0.5)).clip(-0.999, 0.999)
         g["fisher"] = 0.5 * np.log((1 + x) / (1 - x))
 
-        g["donchian_pos"] = (c - l.rolling(20).min()) / (
-            h.rolling(20).max() - l.rolling(20).min() + eps
-        )
+        donchian_low = l.rolling(20).min()
+        donchian_range = (h.rolling(20).max() - donchian_low).replace(0, np.nan)
+        g["donchian_pos"] = (c - donchian_low) / donchian_range
         kc_mid = c.ewm(span=20, adjust=False).mean()
-        kc_atr = (h - l).rolling(20).mean()
-        g["keltner_pos"] = (c - kc_mid) / (2 * kc_atr + eps)
+        kc_atr = tr.rolling(20).mean()
+        g["keltner_pos"] = (c - kc_mid) / (2 * kc_atr).replace(0, np.nan)
         g["parkinson_vol"] = np.sqrt(
-            (1 / (4 * np.log(2))) * (np.log(h / l + eps) ** 2).rolling(20).mean()
+            (1 / (4 * np.log(2))) * (np.log(h / l) ** 2).rolling(20).mean()
         )
-        log_ho = np.log(h / o + eps)
-        log_lo = np.log(l / o + eps)
-        log_co = np.log(c / o + eps)
-        log_oc_prev = np.log(o / c.shift(1) + eps)
+        log_ho = np.log(h / o)
+        log_lo = np.log(l / o)
+        log_co = np.log(c / o)
+        log_oc_prev = np.log(o / c.shift(1))
         sigma_o = log_oc_prev.rolling(20).var()
         sigma_c = log_co.rolling(20).var()
         sigma_rs = (log_ho * (log_ho - log_co) + log_lo * (log_lo - log_co)).rolling(20).mean()
-        g["yang_zhang_vol"] = np.sqrt(sigma_o + 0.5 * sigma_rs + sigma_c)
+        yz_k = 0.34 / (1.34 + 21 / 19)
+        g["yang_zhang_vol"] = np.sqrt(sigma_o + yz_k * sigma_c + (1 - yz_k) * sigma_rs)
 
         atr14 = tr.rolling(14).mean()
         hl2 = (h + l) / 2
@@ -435,17 +485,23 @@ class DatasetEDA:
         g["supertrend_dir"] = self._supertrend(c, upper, lower)
 
         g["obv"] = (np.sign(c.diff()) * v).cumsum()
-        g["obv_slope"] = g["obv"].diff(5) / (g["obv"].shift(5).abs() + eps)
-        vwap = (tp * v).cumsum() / (v.cumsum() + eps)
-        g["vwap_dist"] = (c - vwap) / (atr14 + eps)
-        g["volume_delta"] = v * (2 * (c - l) / (h - l + eps) - 1)
+        g["obv_slope"] = g["obv"].diff(5) / g["obv"].shift(5).abs().replace(0, np.nan)
+        vwap = (tp * v).cumsum() / v.cumsum().replace(0, np.nan)
+        g["vwap_dist"] = (c - vwap) / atr14.replace(0, np.nan)
+        g["volume_delta"] = v * (2 * (c - l) / candle_range - 1)
         g["force_index"] = c.diff() * v
-        g["emv"] = ((h + l) / 2 - (h.shift(1) + l.shift(1)) / 2) * (h - l) / (v + eps)
+        g["emv"] = ((h + l) / 2 - (h.shift(1) + l.shift(1)) / 2) * (h - l) / v.replace(0, np.nan)
         if "value" in g.columns:
-            g["amihud"] = c.pct_change().abs() / (g["value"] + eps)
-        ret = c.pct_change()
+            value = g["value"].astype(float)
+            value = value.where(np.isfinite(value) & value.gt(0))
+            g["amihud"] = c.pct_change(fill_method=None).abs() / value
+        ret = c.pct_change(fill_method=None)
         cov = ret.rolling(20).cov(ret.shift(1))
         g["roll_spread"] = 2 * np.sqrt((-cov).clip(lower=0))
+
+        generated = [column for column in g.columns if column not in input_cols]
+        g[generated] = g[generated].replace([np.inf, -np.inf], np.nan)
+        g.loc[~valid, generated] = np.nan
 
         return g
 
@@ -453,8 +509,10 @@ class DatasetEDA:
         """Добавляет технические индикаторы по группам ticker."""
         parts = [
             self._tech_per_ticker(g)
-            for _, g in self.df.groupby(self.ticker_col, sort=False)
+            for _, g in self.df.groupby(self.ticker_col, sort=False, dropna=False)
         ]
+        if not parts:
+            parts = [self._tech_per_ticker(self.df)]
         self.df = pd.concat(parts, axis=0).sort_index()
         print("Технические индикаторы добавлены (~34 колонки).")
         return self.df
@@ -524,3 +582,32 @@ class DatasetEDA:
             self.add_statistical_features()
             self.add_rl_features()
         return self.df
+
+
+def prepare_eda_features(df: pd.DataFrame) -> tuple[pd.DataFrame, list[str]]:
+    """Return a copied, stably (ticker, begin)-sorted frame and new numeric names.
+
+    Only DatasetEDA's deterministic cyclical-time and per-ticker technical
+    indicators are used. Each bar uses that bar and earlier bars, so callers
+    must wait until the current candle is closed. Warm-up/undefined values
+    remain NaN; invalid OHLC does not become a fabricated price or indicator.
+    Appending later observations cannot change an earlier feature value.
+
+    Full-data-fitted OHE, RL, auto-selected ARMA, statistical diagnostics and
+    other research features are deliberately excluded: their fit/selection
+    semantics are not validated for causal baseline use. Plotting and their
+    optional dependencies are not imported by this path. Input columns are
+    retained, but service/target/input columns never enter the returned list.
+    """
+    input_cols = set(df.columns)
+    eda = DatasetEDA(df)
+    eda.add_cyclical_time()
+    result = eda.add_technical_indicators()
+    names = [
+        column for column in result.columns
+        if column not in input_cols
+        and column not in DatasetEDA.SERVICE_COLS
+        and not column.startswith("target_")
+        and pd.api.types.is_numeric_dtype(result[column])
+    ]
+    return result, names
