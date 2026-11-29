@@ -7,8 +7,6 @@
 --best оставляет для каждой пары (модель, горизонт, выборка) лучший запуск по --sort.
 Метрики, где меньше — лучше (mae, rmse, brier, log_loss, ece), сортируются по возрастанию.
 """
-from __future__ import annotations
-
 import argparse
 import sys
 from pathlib import Path
@@ -50,7 +48,7 @@ def runs_to_frame(runs: list[dict]) -> pd.DataFrame:
 
 
 def to_markdown(df: pd.DataFrame) -> str:
-    def fmt(v):
+    def fmt(v: object) -> str:
         if v is None or (isinstance(v, float) and pd.isna(v)):
             return ""
         if isinstance(v, float):
@@ -88,9 +86,8 @@ def main() -> None:
         if val:
             df = df[df[col] == val]
 
-    metric_cols = [c for c in df.columns if c not in BASE_COLS + ["notes", "file"]]
     df = df.dropna(axis=1, how="all")
-    metric_cols = [c for c in metric_cols if c in df.columns]
+    metric_cols = [c for c in df.columns if c not in BASE_COLS + ["notes", "file"]]
 
     if args.sort:
         if args.sort not in df.columns:

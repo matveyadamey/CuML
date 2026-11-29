@@ -116,6 +116,7 @@ Data/
   DatasetLocal/         — сам датасет (в git не хранится, ссылка в паспорте)
 docs/
   pipeline.png          — схема пайплайна
+  ONLINE_LEARNING.md    — дизайн онлайн-обучения и план экспериментов
 notebooks/              — ноутбуки, у каждого участника своя папка
   stepan/  mikhail/  matvey/  ruslan/
 src/                    — общий код для всех моделей
