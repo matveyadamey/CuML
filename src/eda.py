@@ -7,6 +7,7 @@ from typing import Optional, Sequence
 
 import numpy as np
 import pandas as pd
+
 from numpy.lib.stride_tricks import sliding_window_view
 
 
@@ -60,10 +61,9 @@ class DatasetEDA:
         import seaborn as sns
 
         top_cols = self.df.isna().mean().sort_values(ascending=False).head(top_n).index
-        plt.figure(figsize=(14, 6))
-        sns.heatmap(self.df[top_cols].isna(), cbar=False, yticklabels=False)
+        plt.imshow(self.df[top_cols].isna(), aspect="auto", interpolation="nearest")
+        plt.xticks(range(len(top_cols)), top_cols, rotation=90)
         plt.title(f"Пропуски: топ-{top_n} колонок")
-        plt.tight_layout()
         plt.show()
 
     def categorical_summary(self) -> None:
@@ -85,7 +85,7 @@ class DatasetEDA:
 
     def check_time_coverage(self, date_col: str = "begin") -> None:
         """Печатает временной диапазон и число дубликатов по (ticker, begin)."""
-        print(f"  диапазон: {self.df[date_col].min()} — {self.df[date_col].max()}")
+        print(f"  диапазон: {self.df[date_col].min()} - {self.df[date_col].max()}")
         print(f"  дубликатов по ({self.ticker_col}, {date_col}): "
               f"{self.df.duplicated(subset=[self.ticker_col, date_col]).sum()}")
 

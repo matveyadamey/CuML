@@ -10,3 +10,7 @@ pytest>=8
 nbformat>=5.10
 nbclient>=0.10
 ipykernel>=6.29
+requests>=2.32
+lxml>=5
+beautifulsoup4>=4.12
+Markdown>=3.7

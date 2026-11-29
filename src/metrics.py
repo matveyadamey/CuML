@@ -4,8 +4,8 @@ from sklearn.metrics import roc_auc_score
 
 def compute_metrics(y_true: np.ndarray, p_up: np.ndarray, n_bins: int = 10) -> dict[str, float | None]:
     """
-    Вход: y_true, p_up, n_bins — число бинов для ece
-    Выход: {roc_auc, accuracy, brier, log_loss, ece} — те же ключи идут в log_run
+    Вход: y_true, p_up, n_bins - число бинов для ece
+    Выход: {roc_auc, accuracy, brier, log_loss, ece} - те же ключи идут в log_run
     """
     y = np.asarray(y_true, dtype=float)
     p = np.asarray(p_up, dtype=float)

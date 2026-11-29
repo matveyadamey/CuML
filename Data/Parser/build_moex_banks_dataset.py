@@ -2,7 +2,7 @@
 """
 MOEX Banking Sector Stock Dataset Builder & Quality Auditor
 Parses all available hourly, daily, and weekly historical data for Russian banking sector stocks
-and benchmarks from the Moscow Exchange (MOEX ISS), validates correctness, and prepares ML targets.
+and benchmarks from the Moscow Exchange (MOEX ISS), retaining past-only indicators.
 """
 
 import os
@@ -19,14 +19,18 @@ import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
-OUTPUT_DIR = Path("moex_banking_dataset")
+from market_time import add_time_returns
+from dataset_io import atomic_parquet, normalize_msk, closed_candles
+
+MOEX_CA_BUNDLE = Path(__file__).resolve().with_name("moex_ca_bundle.pem")
+MOEX_TLS_VERIFY = str(MOEX_CA_BUNDLE) if MOEX_CA_BUNDLE.is_file() else True
+
+OUTPUT_DIR = Path(__file__).resolve().parents[1] / "DatasetLocal"
 RAW_DIR = OUTPUT_DIR / "raw"
 HOURLY_DIR = OUTPUT_DIR / "hourly"
 DAILY_DIR = OUTPUT_DIR / "daily"
 WEEKLY_DIR = OUTPUT_DIR / "weekly"
 
-for d in [OUTPUT_DIR, RAW_DIR, HOURLY_DIR, DAILY_DIR, WEEKLY_DIR]:
-    d.mkdir(parents=True, exist_ok=True)
 
 # Definition of Banking Sector stocks and Benchmarks on MOEX
 SECURITIES_TO_DOWNLOAD = [
@@ -65,6 +69,7 @@ NON_TRADED_BANKS = [
 
 def create_moex_session():
     session = requests.Session()
+    session.verify = MOEX_TLS_VERIFY
     retry_strategy = Retry(
         total=5,
         backoff_factor=1,
@@ -81,10 +86,14 @@ def create_moex_session():
     return session
 
 def fetch_month_candles(session, sec, year, month, interval=60):
-    """Fetches hourly candles for a single month with retry handling."""
+    """Fetch every page in a calendar month; failures never mean completeness."""
     _, last_day = calendar.monthrange(year, month)
-    date_from = f"{year}-{month:02d}-01"
-    date_till = f"{year}-{month:02d}-{last_day:02d}"
+    return fetch_candle_range(session, sec, f"{year}-{month:02d}-01",
+                              f"{year}-{month:02d}-{last_day:02d}", interval)
+
+
+def fetch_candle_range(session, sec, date_from, date_till, interval=60):
+    """Fetch an inclusive ISS time range, advancing until an explicit empty page."""
     
     ticker = sec["ticker"]
     engine = sec["engine"]
@@ -92,9 +101,9 @@ def fetch_month_candles(session, sec, year, month, interval=60):
     board = sec.get("board")
     
     if board:
-        base_url = f"http://iss.moex.com/iss/engines/{engine}/markets/{market}/boards/{board}/securities/{ticker}/candles.json"
+        base_url = f"https://iss.moex.com/iss/engines/{engine}/markets/{market}/boards/{board}/securities/{ticker}/candles.json"
     else:
-        base_url = f"http://iss.moex.com/iss/engines/{engine}/markets/{market}/securities/{ticker}/candles.json"
+        base_url = f"https://iss.moex.com/iss/engines/{engine}/markets/{market}/securities/{ticker}/candles.json"
         
     all_rows = []
     cols = None
@@ -109,44 +118,37 @@ def fetch_month_candles(session, sec, year, month, interval=60):
             "start": offset
         }
         
-        data = None
-        for attempt in range(4):
-            try:
-                # Fast timeout: 7s connect, 14s read for prompt retries
-                r = session.get(base_url, params=params, timeout=(7, 14))
-                if r.status_code == 200:
-                    data = r.json()
-                    break
-                else:
-                    time.sleep(1.0 * (attempt + 1))
-            except Exception as e:
-                time.sleep(1.0 * (attempt + 1))
-                
-        if not data:
-            break
-            
-        candles_block = data.get("candles", {})
-        if not cols:
-            cols = [c.lower() for c in candles_block.get("columns", [])]
-        rows = candles_block.get("data", [])
+        response = session.get(
+            base_url, params=params, timeout=(7, 14), verify=MOEX_TLS_VERIFY
+        )
+        response.raise_for_status()
+        candles_block = response.json()["candles"]
+        page_columns = [c.lower() for c in candles_block["columns"]]
+        if cols is None:
+            cols = page_columns
+        elif page_columns != cols:
+            raise ValueError(f"{ticker}: candle columns changed at {offset}")
+        rows = candles_block["data"]
         if not rows:
             break
+        if not cols:
+            raise ValueError(f"{ticker}: nonempty candles without columns")
             
         all_rows.extend(rows)
         offset += len(rows)
         
-        # If fewer than 500 rows, this month is completely fetched
-        if len(rows) < 500:
-            break
             
-    if all_rows and cols:
+    if cols:
         df = pd.DataFrame(all_rows, columns=cols)
         df["ticker"] = ticker
         df["sec_name"] = sec["name"]
         return df
-    return pd.DataFrame()
+    raise ValueError(f"{ticker}: candle response has no schema")
 
-def download_security_history(session, sec, current_year=2026, current_month=11):
+def download_security_history(session, sec, current_year=None, current_month=None):
+    now = normalize_msk()
+    current_year = now.year if current_year is None else current_year
+    current_month = now.month if current_month is None else current_month
     ticker = sec["ticker"]
     cache_path = RAW_DIR / f"{ticker}_hourly_raw.parquet"
     if cache_path.exists():
@@ -183,7 +185,9 @@ def download_security_history(session, sec, current_year=2026, current_month=11)
         df["begin"] = pd.to_datetime(df["begin"])
         df["end"] = pd.to_datetime(df["end"])
         df = df.sort_values("begin").drop_duplicates(subset=["begin"]).reset_index(drop=True)
-        df.to_parquet(cache_path, index=False)
+        df = closed_candles(df, now)
+        RAW_DIR.mkdir(parents=True, exist_ok=True)
+        atomic_parquet(df, cache_path)
         print(f"[{ticker}] Saved {len(df)} candles to {cache_path}")
         return df
     else:
@@ -197,9 +201,9 @@ def validate_and_audit(df, ticker):
         "total_candles": len(df),
         "date_min": str(df["begin"].min()) if not df.empty else None,
         "date_max": str(df["begin"].max()) if not df.empty else None,
-        "null_count": int(df[["open", "high", "low", "close"]].isna().sum().sum()),
+        "null_count": int(df.reindex(columns=["open", "high", "low", "close"]).isna().sum().sum()),
         "invalid_ohlc_invariants": 0,
-        "duplicate_timestamps": int(df["begin"].duplicated().sum()),
+        "duplicate_timestamps": int(df.get("begin", pd.Series(dtype="datetime64[ns]")).duplicated().sum()),
         "zero_or_negative_prices": 0,
         "negative_volume": 0,
         "large_hourly_jumps_gt30pct": 0,
@@ -210,7 +214,8 @@ def validate_and_audit(df, ticker):
         qa["status"] = "EMPTY"
         return qa
         
-    o, h, l, c = df["open"], df["high"], df["low"], df["close"]
+    prices = df.reindex(columns=["open", "high", "low", "close"])
+    o, h, l, c = (prices[column] for column in ("open", "high", "low", "close"))
     
     # Invariants
     bad_hl = (h < l)
@@ -229,7 +234,7 @@ def validate_and_audit(df, ticker):
         qa["negative_volume"] = int((df["volume"] < 0).sum())
         
     # Jump check
-    returns = c.pct_change().abs()
+    returns = c.pct_change(fill_method=None).abs()
     qa["large_hourly_jumps_gt30pct"] = int((returns > 0.30).sum())
     
     if qa["null_count"] > 0 or qa["invalid_ohlc_invariants"] > 0 or qa["zero_or_negative_prices"] > 0:
@@ -240,38 +245,25 @@ def validate_and_audit(df, ticker):
     return qa
 
 def calculate_ml_features(df):
-    """
-    Computes technical indicators, trend strength (ADX), volatility, and forward prediction targets:
-    - Target 1: Price change % over 1 day (next ~10 trading hours) and 1 week (next ~50 trading hours)
-    - Target 2: Trend direction (Binary: 1 = UP, 0 = DOWN/FLAT)
-    - Target 3: Trend confidence / strength (ADX, RSI, Bollinger Width, ATR)
-    """
-    if df.empty or len(df) < 50:
-        return df
-        
-    df = df.copy()
-    c = df["close"]
-    h = df["high"]
-    l = df["low"]
-    v = df["volume"] if "volume" in df.columns else pd.Series(0, index=df.index)
-    
-    # 1. Rolling Returns & Momentum
-    df["return_1h"] = c.pct_change(1)
-    df["return_4h"] = c.pct_change(4)
-    df["return_1d"] = c.pct_change(10)  # ~1 trading day
-    df["return_1w"] = c.pct_change(50)  # ~1 trading week
-    
-    # 2. Moving Averages & Trend
+    """Stable, label-free past-only indicator schema, including short histories."""
+    df = add_time_returns(df)
+    if "ticker" in df and df.ticker.nunique() > 1:
+        return pd.concat([calculate_ml_features(group) for _, group in df.groupby("ticker", sort=True)],
+                         ignore_index=True)
+    missing = pd.Series(np.nan, index=df.index, dtype=float)
+    c = pd.to_numeric(df.get("close", missing), errors="coerce")
+    h = pd.to_numeric(df.get("high", missing), errors="coerce")
+    l = pd.to_numeric(df.get("low", missing), errors="coerce")
+    v = pd.to_numeric(df.get("volume", missing), errors="coerce")
     df["sma_10"] = c.rolling(10).mean()
     df["sma_20"] = c.rolling(20).mean()
     df["sma_50"] = c.rolling(50).mean()
     df["ema_10"] = c.ewm(span=10, adjust=False).mean()
     df["ema_20"] = c.ewm(span=20, adjust=False).mean()
-    
-    # MA slope and distance
     df["dist_sma_20"] = (c - df["sma_20"]) / df["sma_20"]
     df["dist_sma_50"] = (c - df["sma_50"]) / df["sma_50"]
-    df["ma_trend_cross"] = (df["sma_10"] > df["sma_20"]).astype(int)
+    df["ma_trend_cross"] = (df["sma_10"] > df["sma_20"]).astype(float).where(
+        df["sma_10"].notna() & df["sma_20"].notna())
     
     # 3. Volatility & Bands
     rolling_std = c.rolling(20).std()
@@ -285,7 +277,7 @@ def calculate_ml_features(df):
     tr1 = h - l
     tr2 = (h - c.shift(1)).abs()
     tr3 = (l - c.shift(1)).abs()
-    tr = pd.concat([tr1, tr2, tr3], axis=1).max(axis=1)
+    tr = pd.concat([tr1, tr2, tr3], axis=1).max(axis=1).where(h.notna() & l.notna())
     df["atr_14"] = tr.rolling(14).mean()
     df["natr_14"] = df["atr_14"] / c  # Normalized ATR (%)
     
@@ -301,8 +293,11 @@ def calculate_ml_features(df):
     # 6. ADX (Average Directional Index - Trend Confidence/Strength)
     up_move = h - h.shift(1)
     down_move = l.shift(1) - l
-    plus_dm = np.where((up_move > down_move) & (up_move > 0), up_move, 0.0)
-    minus_dm = np.where((down_move > up_move) & (down_move > 0), down_move, 0.0)
+    known_moves = up_move.notna() & down_move.notna()
+    plus_dm = pd.Series(np.where((up_move > down_move) & (up_move > 0), up_move, 0.0),
+                        index=df.index).where(known_moves)
+    minus_dm = pd.Series(np.where((down_move > up_move) & (down_move > 0), down_move, 0.0),
+                         index=df.index).where(known_moves)
     tr_14 = tr.rolling(14).sum() + 1e-9
     plus_di = 100 * pd.Series(plus_dm, index=df.index).rolling(14).sum() / tr_14
     minus_di = 100 * pd.Series(minus_dm, index=df.index).rolling(14).sum() / tr_14
@@ -310,21 +305,7 @@ def calculate_ml_features(df):
     df["adx_14"] = dx.rolling(14).mean()
     df["trend_strength_confidence"] = np.clip(df["adx_14"] / 50.0, 0.0, 1.0) # 0 to 1 scale
     
-    # 7. Volume Ratio
-    if "volume" in df.columns:
-        vol_ma = v.rolling(20).mean() + 1e-9
-        df["volume_ratio_20"] = v / vol_ma
-        
-    # ==================== FORWARD PREDICTION TARGETS ====================
-    # Target 1 Day (~10 trading hours ahead)
-    df["target_price_1d"] = c.shift(-10)
-    df["target_return_1d"] = (df["target_price_1d"] - c) / c
-    df["target_dir_1d"] = (df["target_return_1d"] > 0).astype(int)
-    
-    # Target 1 Week (~50 trading hours ahead)
-    df["target_price_1w"] = c.shift(-50)
-    df["target_return_1w"] = (df["target_price_1w"] - c) / c
-    df["target_dir_1w"] = (df["target_return_1w"] > 0).astype(int)
+    df["volume_ratio_20"] = v / v.rolling(20).mean().replace(0, np.nan)
     
     return df
 
@@ -334,6 +315,11 @@ def aggregate_daily_and_weekly(df_hourly):
         return pd.DataFrame(), pd.DataFrame()
         
     df = df_hourly.copy()
+    df["begin"] = pd.to_datetime(df["begin"])
+    df = df.sort_values(["ticker", "begin"])
+    for column in ("open", "high", "low", "close", "volume", "value"):
+        if column not in df:
+            df[column] = np.nan
     df["date"] = df["begin"].dt.date
     df["year_week"] = df["begin"].dt.strftime("%Y-W%U")
     
@@ -342,10 +328,10 @@ def aggregate_daily_and_weekly(df_hourly):
         open=("open", "first"),
         high=("high", "max"),
         low=("low", "min"),
-        close=("close", "last"),
-        volume=("volume", "sum") if "volume" in df.columns else ("close", "count"),
-        value=("value", "sum") if "value" in df.columns else ("close", "count"),
-        hourly_bars=("open", "count"),
+        close=("close", lambda values: values.iloc[-1]),
+        volume=("volume", lambda values: values.sum(min_count=1)),
+        value=("value", lambda values: values.sum(min_count=1)),
+        hourly_bars=("begin", "count"),
         day_begin=("begin", "min"),
         day_end=("end", "max")
     ).reset_index()
@@ -357,10 +343,10 @@ def aggregate_daily_and_weekly(df_hourly):
         open=("open", "first"),
         high=("high", "max"),
         low=("low", "min"),
-        close=("close", "last"),
-        volume=("volume", "sum") if "volume" in df.columns else ("close", "count"),
-        value=("value", "sum") if "value" in df.columns else ("close", "count"),
-        hourly_bars=("open", "count"),
+        close=("close", lambda values: values.iloc[-1]),
+        volume=("volume", lambda values: values.sum(min_count=1)),
+        value=("value", lambda values: values.sum(min_count=1)),
+        hourly_bars=("begin", "count"),
         week_begin=("begin", "min"),
         week_end=("end", "max")
     ).reset_index()
@@ -369,8 +355,10 @@ def aggregate_daily_and_weekly(df_hourly):
     return daily, weekly
 
 def main():
+    for directory in (OUTPUT_DIR, RAW_DIR, HOURLY_DIR, DAILY_DIR, WEEKLY_DIR):
+        directory.mkdir(parents=True, exist_ok=True)
     print("=" * 70)
-    print("MOEX Banking Sector Full Historical Dataset Collector (2011 - 2026)")
+    print(f"MOEX Banking Sector Full Historical Dataset Collector (through {normalize_msk():%Y-%m})")
     print("=" * 70)
     
     session = create_moex_session()

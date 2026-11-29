@@ -1,0 +1,100 @@
+{
+  "1d": {
+    "train_rows": 170769,
+    "train_auc": 0.7863682992841797,
+    "train_accuracy": 0.7112590692690125,
+    "train_brier": 0.20806140886620159,
+    "train_log_loss": 0.6055368548352836,
+    "top_importance": [
+      [
+        "ofz_yield_1y_change_5d",
+        7.97882033087974
+      ],
+      [
+        "ofz_slope_change_5d",
+        7.372784623112255
+      ],
+      [
+        "liquidity_deficit_surplus_bln_rub",
+        5.584585299367025
+      ],
+      [
+        "ofz_curve_butterfly_spread",
+        5.127956973879922
+      ],
+      [
+        "dow_sin",
+        5.079777751469932
+      ],
+      [
+        "ofz_curve_slope_10y_1y",
+        4.790668156212009
+      ],
+      [
+        "gold_close",
+        4.359389302549237
+      ],
+      [
+        "ofz_yield_1y",
+        4.313354999461563
+      ],
+      [
+        "cny_close",
+        4.044554346955335
+      ],
+      [
+        "ofz_yield_2y",
+        3.736970128341943
+      ]
+    ]
+  },
+  "1w": {
+    "train_rows": 168279,
+    "train_auc": 0.8739658313893707,
+    "train_accuracy": 0.7880127645160715,
+    "train_brier": 0.16864875746289956,
+    "train_log_loss": 0.5167016552764859,
+    "top_importance": [
+      [
+        "ofz_curve_butterfly_spread",
+        7.29734236040342
+      ],
+      [
+        "gold_close",
+        6.730195224466617
+      ],
+      [
+        "ofz_curve_slope_10y_1y",
+        6.418330144357787
+      ],
+      [
+        "liquidity_deficit_surplus_bln_rub",
+        6.141042802397463
+      ],
+      [
+        "cny_close",
+        5.926581843681289
+      ],
+      [
+        "sber_pref_spread",
+        5.681353457169575
+      ],
+      [
+        "ofz_yield_1y",
+        5.404250440184927
+      ],
+      [
+        "ofz_yield_1y_change_5d",
+        5.294492759878268
+      ],
+      [
+        "obv",
+        5.271642113786978
+      ],
+      [
+        "ofz_yield_5y",
+        5.036554460985543
+      ]
+    ]
+  }
+}

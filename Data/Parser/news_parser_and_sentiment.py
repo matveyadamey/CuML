@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-Financial News & Corporate Disclosure Parser with Sentiment Analysis
-Collects banking news and corporate disclosures from official RSS feeds (Interfax, RBC, Banki.ru),
-computes financial sentiment scores (-1.0 to +1.0) and news intensity indicators.
+Current-only financial RSS collector with lexicon-based sentiment analysis.
+Reads Vedomosti Finance, Kommersant Finance and TASS Economy feeds.
+These feeds expose only currently available items, not a historical archive.
+This standalone collector is excluded from the V2 historical feature store.
 """
 
 from pathlib import Path
 import re
-from datetime import datetime
 import pandas as pd
 import requests
 import xml.etree.ElementTree as ET
@@ -87,10 +87,10 @@ def fetch_rss_news(rss_url, source_name):
 
 def main():
     print("=" * 60)
-    print("Financial News & Corporate Disclosure Sentiment Parser")
+    print("Current-only RSS: Vedomosti Finance / Kommersant Finance / TASS Economy")
     print("=" * 60)
     
-    # Public financial RSS feeds
+    # Live RSS snapshots only: no historical archive or historical V2 coverage.
     feeds = [
         ("https://www.vedomosti.ru/rss/rubric/finance", "Vedomosti Finance"),
         ("https://www.kommersant.ru/RSS/finance.xml", "Kommersant Finance"),
@@ -106,9 +106,11 @@ def main():
         df = pd.DataFrame(all_news)
         df.to_parquet(NEWS_DIR / "latest_financial_news_sentiment.parquet", index=False)
         df.to_csv(NEWS_DIR / "latest_financial_news_sentiment.csv", index=False)
-        print(f"\nSUCCESS! Saved {len(df)} financial news records with NLP sentiment scores to {NEWS_DIR / 'latest_financial_news_sentiment.parquet'}")
+        print(f"\nSaved {len(df)} current RSS records with lexicon sentiment scores to {NEWS_DIR / 'latest_financial_news_sentiment.parquet'}")
+        return 0
     else:
-        print("No live RSS items returned (offline or network restriction). Pipeline template created successfully.")
+        print("No current RSS items collected; no news files were written. Existing files, if any, are unchanged.")
+        return 1
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

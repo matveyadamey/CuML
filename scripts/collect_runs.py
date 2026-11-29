@@ -5,7 +5,7 @@
     python scripts/collect_runs.py --data-version v2.1 --best
 
 --best оставляет для каждой пары (модель, горизонт, выборка) лучший запуск по --sort.
-Метрики, где меньше — лучше (mae, rmse, brier, log_loss, ece), сортируются по возрастанию.
+Метрики, где меньше - лучше (mae, rmse, brier, log_loss, ece), сортируются по возрастанию.
 """
 import argparse
 import sys
