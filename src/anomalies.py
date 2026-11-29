@@ -9,7 +9,7 @@ IF_COLS = COLS + ["return_4h", "natr_14", "peer_relative_lag_1h", "log_gap"]
 def errors(df: pd.DataFrame) -> pd.Series:
     """
     Вход: df со свечами
-    Выход: маска ошибок данных — close вне [low, high], объём <= 0, дубли (ticker, begin)
+    Выход: маска ошибок данных - close вне [low, high], объём <= 0, дубли (ticker, begin)
     """
     return (df["close"] > df["high"] * 1.0001) | (df["close"] < df["low"] * 0.9999) | (df["volume"] <= 0) | df.duplicated(["ticker", "begin"])
 
@@ -17,7 +17,7 @@ def errors(df: pd.DataFrame) -> pd.Series:
 def anomaly_features(df: pd.DataFrame) -> pd.DataFrame:
     """
     Вход: df, отсортированный по (ticker, begin)
-    Выход: копия с gap_hours, ret_n — доходность за час / √разрыва внутри дня, gap_first — гэп первой свечи дня, log_vol, log_gap
+    Выход: копия с gap_hours, ret_n - доходность за час / √разрыва внутри дня, gap_first - гэп первой свечи дня, log_vol, log_gap
     """
     df = df.copy()
     prev = df.groupby("ticker")["begin"].shift()
@@ -34,8 +34,8 @@ def anomaly_features(df: pd.DataFrame) -> pd.DataFrame:
 
 def stat_anomalies(df: pd.DataFrame, thr: float = 3.5) -> pd.Series:
     """
-    Вход: df после anomaly_features, thr — порог робастного z-score
-    Выход: маска — |z| > thr хотя бы по одному из COLS, z через медиану и MAD по тикеру
+    Вход: df после anomaly_features, thr - порог робастного z-score
+    Выход: маска - |z| > thr хотя бы по одному из COLS, z через медиану и MAD по тикеру
     """
     med = df.groupby("ticker")[COLS].transform("median")
     mad = (df[COLS] - med).abs().groupby(df["ticker"]).transform("median").replace(0, np.nan)
@@ -46,7 +46,7 @@ def stat_anomalies(df: pd.DataFrame, thr: float = 3.5) -> pd.Series:
 
 def ml_anomalies(df: pd.DataFrame, contamination: float, seed: int = 0) -> pd.Series:
     """
-    Вход: df после anomaly_features, contamination — доля аномалий, seed
+    Вход: df после anomaly_features, contamination - доля аномалий, seed
     Выход: маска аномалий IsolationForest на IF_COLS, отмасштабированных медианой и IQR по тикеру
     """
     g = df[IF_COLS].groupby(df["ticker"])
@@ -58,8 +58,8 @@ def ml_anomalies(df: pd.DataFrame, contamination: float, seed: int = 0) -> pd.Se
 
 def anomaly_type(df: pd.DataFrame, anom: pd.Series) -> pd.Series:
     """
-    Вход: df с gap_hours, anom — маска аномалий
-    Выход: normal | market_shock — в этот час аномальны >= 3 и >= половины бумаг | illiquid_gap — разрыв > 24 ч | single_stock
+    Вход: df с gap_hours, anom - маска аномалий
+    Выход: normal | market_shock - в этот час аномальны >= 3 и >= половины бумаг | illiquid_gap - разрыв > 24 ч | single_stock
     """
     n_anom = anom.groupby(df["begin"]).transform("sum")
     n_act = df.groupby("begin")["ticker"].transform("count")
@@ -70,8 +70,8 @@ def anomaly_type(df: pd.DataFrame, anom: pd.Series) -> pd.Series:
 
 def fit_clip(df: pd.DataFrame, cols: list[str], q: tuple[float, float] = (0.005, 0.995)) -> dict[str, pd.DataFrame]:
     """
-    Вход: df — обучающая часть, cols, q — квантили
-    Выход: {lo, hi} — квантили cols по тикеру, без ошибок данных
+    Вход: df - обучающая часть, cols, q - квантили
+    Выход: {lo, hi} - квантили cols по тикеру, без ошибок данных
     """
     g = df[~errors(df)].groupby("ticker")[cols]
     return {"lo": g.quantile(q[0]), "hi": g.quantile(q[1])}
@@ -79,8 +79,8 @@ def fit_clip(df: pd.DataFrame, cols: list[str], q: tuple[float, float] = (0.005,
 
 def clip(df: pd.DataFrame, bounds: dict[str, pd.DataFrame], drop_errors: bool = False) -> pd.DataFrame:
     """
-    Вход: df, bounds из fit_clip, drop_errors — убрать ошибки данных
-    Выход: копия с колонками bounds, обрезанными по квантилям тикера; для нового тикера — медиана границ
+    Вход: df, bounds из fit_clip, drop_errors - убрать ошибки данных
+    Выход: копия с колонками bounds, обрезанными по квантилям тикера; для нового тикера - медиана границ
     """
     df = df[~errors(df)].copy() if drop_errors else df.copy()
     cols = list(bounds["lo"].columns)

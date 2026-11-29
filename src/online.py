@@ -17,7 +17,7 @@ def sigmoid(x: np.ndarray) -> np.ndarray:
 
 class OnlineModel:
     """
-    Вход: model_path — модель из pretrain(), mode — append | refit | recalibrate, параметры обновления
+    Вход: model_path - модель из pretrain(), mode - append | refit | recalibrate, параметры обновления
     Выход: модель с update, predict_proba, save
     """
 
@@ -56,7 +56,7 @@ class OnlineModel:
 
     def update(self, new_df: pd.DataFrame) -> None:
         """
-        Вход: new_df — новые строки с наступившим таргетом
+        Вход: new_df - новые строки с наступившим таргетом
         Выход: None; раз в fit_every модель обновляется на буфере за buffer_window
         """
         if new_df.empty:
@@ -85,7 +85,7 @@ class OnlineModel:
 
     def calibrate(self, raw: np.ndarray, y: np.ndarray, w: np.ndarray) -> tuple[float, float]:
         """
-        Вход: raw — logit бустинга, y — таргет, w — веса
+        Вход: raw - logit бустинга, y - таргет, w - веса
         Выход: a, b для σ(a · raw + b), L2-штраф к (1, 0)
         """
         Z = np.column_stack([raw, np.ones_like(raw)])
@@ -120,7 +120,7 @@ class OnlineModel:
 
     def save(self, model_path: str | Path) -> Path:
         """
-        Вход: model_path — путь к .txt
+        Вход: model_path - путь к .txt
         Выход: model_path; рядом .json с метаданными претрейна и блоком online
         """
         model_path = Path(model_path)

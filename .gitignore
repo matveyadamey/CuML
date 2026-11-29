@@ -1,10 +1,12 @@
 Data/DatasetLocal/
+moex_banking_dataset/
 
 # Python
 __pycache__/
 *.py[cod]
 .venv/
 venv/
+.pytest_cache/
 
 # Jupyter
 .ipynb_checkpoints/

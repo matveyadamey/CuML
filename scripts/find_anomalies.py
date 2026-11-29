@@ -13,8 +13,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.anomalies import anomaly_features, anomaly_type, errors, ml_anomalies, stat_anomalies  # noqa: E402
 from src.data import load_dataset  # noqa: E402
 
-INDICES = ["IMOEX", "MOEXFN"]
-
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -24,7 +22,7 @@ def main() -> None:
     args = ap.parse_args()
 
     df = load_dataset(args.split)
-    df = anomaly_features(df[~df["ticker"].isin(INDICES)])
+    df = anomaly_features(df)
     print("Ошибок данных:", int(errors(df).sum()))
 
     df["stat"] = stat_anomalies(df, args.thr)
