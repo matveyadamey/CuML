@@ -50,22 +50,23 @@
 
 ### Готовый исправленный датасет для EDA
 
-**[Скачать один Parquet-файл](https://drive.google.com/file/d/1TM-1wfmsOdO8RRQGpDzkqlM7QbaT6ZcL/view)** · **[Google Drive: полный комплект, паспорт PDF и отчёты проверки](https://drive.google.com/drive/folders/1u1oEe29qyO12G8J669YQMaRvBOhMUXM7)**.
+**Текущий проверенный снимок (срез 28.11.2026, 15:00 МСК): [CuML_hourly_2026-11-28_prefixfix_72cab430.parquet](https://drive.google.com/file/d/1fe0y-_rO9INamcEAKvGpjKrx1K7sKdfD/view?usp=sharing)** · [статистика Python](https://drive.google.com/file/d/1D_71_Ykdo-EhT0FZIQISLRlgmQDNbNoU/view?usp=sharing) · [SHA-256](https://drive.google.com/file/d/1PmlhaHnst9AaNhIJaEEOA4zYYNpMlEI8/view?usp=sharing).
 
-Проверенный срез: **402 297 часовых строк × 122 колонки**, 17.11.2011 - 27.11.2026. Это цены и доступный рыночный контекст, **без `target_*` и заранее выбранного горизонта**. Все исходные наблюдения сохранены в сырье; двойные часы TCSG/T объединены только в основной таблице.
+SHA-256 Parquet: `72cab430f29f84957faeec038c6138891a07eb30b11443437608cc7c74269534`. Размер 110 226 867 байт; **402 297 строк × 122 колонки**. В таблице нет `target_*` и непроверенных числовых финансовых колонок. Восстановлены ранние данные: все 9 полей OFZ без пропусков (ранее: 23 358 пропусков по уровням и 23 596 по изменению за пять наблюдений), 8 696 уровней CNY и 2 411 уровней золота. Пропуски остаются: 14 709 `cny_close` и 20 999 `gold_close` до начала истории источников; остальные пропуски доходностей и метаданных также не заполнялись искусственно.
 
-Для EDA скачайте `moex_banks_v2_feature_store.parquet`:
+Для EDA скачайте Parquet по ссылке выше:
 
 ```python
 import pandas as pd
-
-data = pd.read_parquet("moex_banks_v2_feature_store.parquet")
+data = pd.read_parquet("CuML_hourly_2026-11-28_prefixfix_72cab430.parquet")
 train_for_eda = data.loc[data["year"] < 2023].copy()
 ```
 
-Отложенные периоды не используйте для подбора признаков. Горизонт и метки формируются отдельным этапом; текущие модельные обёртки нельзя считать автоматически совместимыми с файлом без таргетов. Непроверенные числовые финансовые показатели сохранены отдельно в `fundamentals_unverified.parquet`, не в основных входах модели.
+Отложенные периоды не используйте для подбора признаков. Горизонт и метки формируются отдельным этапом; текущие модельные обёртки нельзя считать автоматически совместимыми с файлом без таргетов. Непроверенные числовые финансовые показатели сохранены отдельно в `fundamentals_unverified.parquet`, не в основных входах модели. Актуальные паспорт и статус исправлений: [паспорт ветки `fix/dataset-v2`](https://github.com/matveyadamey/CuML/blob/fix/dataset-v2/Data/Data%20description.md), [CODE_FIXES ветки `fix/dataset-v2`](https://github.com/matveyadamey/CuML/blob/fix/dataset-v2/Data/CODE_FIXES.md); одноимённые документы в `main` остаются архивными.
 
-**[Актуальный паспорт и ограничения](https://github.com/matveyadamey/CuML/blob/fix/dataset-v2/Data/Data%20description.md)**. Исправленный код сборщика пока находится в ветке **[`fix/dataset-v2`](https://github.com/matveyadamey/CuML/tree/fix/dataset-v2)**; его интеграция выполняется отдельно от публикации ссылки на данные.
+### Более ранние публикации
+
+Предыдущий рабочий снимок **до исправления ранних префиксов** (402 297 × 122) сохранён отдельно: [старый Parquet](https://drive.google.com/file/d/1TM-1wfmsOdO8RRQGpDzkqlM7QbaT6ZcL/view). Отдельно сохранён **исходный архив** с 404 209 строками и 86 колонками: [исходный архив](https://drive.google.com/file/d/1RHKga_xNoBGSbx63mB4MqJnbJprjk_YC/view). Оба файла - исторические версии; для текущей работы используйте новый Parquet по ссылке выше.
 
 ### Исходная версия V2 до исправлений
 
@@ -79,7 +80,7 @@ train_for_eda = data.loc[data["year"] < 2023].copy()
 
 Итог: **~404 тыс. часовых свечей × 86 колонок, ноябрь 2011 — ноябрь 2026**. Периоды включают кризис 2014 года, COVID-2020, остановку торгов в 2022 году и цикл высокой ставки 2024–2025.
 
-Подробное описание колонок, таргетов и разбиения — в [`Data/Data description.md`](Data/Data%20description.md). Найденные ошибки в сборке и план исправлений — в [`Data/CODE_FIXES.md`](Data/CODE_FIXES.md).
+Подробное описание полей актуального датасета и статус исправлений размещены только в [паспорте](https://github.com/matveyadamey/CuML/blob/fix/dataset-v2/Data/Data%20description.md) и [CODE_FIXES](https://github.com/matveyadamey/CuML/blob/fix/dataset-v2/Data/CODE_FIXES.md) ветки `fix/dataset-v2`; файлы с теми же именами в `main` устарели и не описывают текущий снимок.
 
 ### Признаки
 
