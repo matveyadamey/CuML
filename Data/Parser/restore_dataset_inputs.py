@@ -21,8 +21,8 @@ from parse_smartlab_fundamentals import TARGET_BANKS, parse_bank_fundamentals
 DEFAULT_DIR = Path(__file__).resolve().parents[1] / "DatasetLocal"
 RAW_COLS = ["open", "close", "high", "low", "value", "volume", "begin", "end", "ticker", "sec_name"]
 MACRO_SECURITIES = [
-    dict(ticker="GLDRUB_TOM", name="MOEX Gold", engine="currency", market="selt", start_year=2014),
-    dict(ticker="CNYRUB_TOM", name="CNY/RUB", engine="currency", market="selt", start_year=2014),
+    dict(ticker="GLDRUB_TOM", name="MOEX Gold", engine="currency", market="selt"),
+    dict(ticker="CNYRUB_TOM", name="CNY/RUB", engine="currency", market="selt"),
     dict(ticker="RGBI", name="Government bond index", engine="stock", market="index", start_year=2011),
 ]
 
@@ -95,7 +95,7 @@ def persist_versioned_source(incoming, path, keys, observed_at, *, existing=None
                 frame["revision_count"] = 0
             frame["revision_count"] = frame.revision_count.fillna(0).astype("int64")
         latest = snapshots.sort_values("revision_count", kind="stable").drop_duplicates(keys, keep="last")
-        old = pd.concat([old, latest], ignore_index=True) if not old.empty else latest.copy()
+        old = pd.concat([latest, old], ignore_index=True) if not old.empty else latest.copy()
         old = old.sort_values("revision_count", kind="stable").drop_duplicates(keys, keep="last")
     merged = upsert_observations(old, incoming, keys, observed_at)
     if merged.empty:
@@ -164,18 +164,10 @@ def persist_hourly_source(incoming, path, observed_at, *, existing=None):
     return persist_versioned_source(incoming, path, ["ticker", "begin"], observed_at, existing=old)
 
 
-def _curve_features(frame):
-    frame = frame.sort_values("date").reset_index(drop=True)
-    frame["ofz_curve_slope_10y_1y"] = frame.ofz_yield_10y - frame.ofz_yield_1y
-    frame["ofz_slope_change_1d"] = frame.ofz_curve_slope_10y_1y.diff()
-    frame["ofz_slope_change_5d"] = frame.ofz_curve_slope_10y_1y.diff(5)
-    frame["ofz_curve_butterfly_spread"] = 2 * frame.ofz_yield_5y - frame.ofz_yield_1y - frame.ofz_yield_10y
-    frame["ofz_yield_1y_change_5d"] = frame.ofz_yield_1y.diff(5)
-    return frame
 
 
-def restore_cbr(macro, cutoff, *, observed_at=None):
-    """Refresh bounded daily ranges; source-specific state advances after writes."""
+def restore_cbr(macro, cutoff, *, history_start=None, observed_at=None):
+    """Repair requested OFZ prefix before bounded refresh/checkpoint shortcuts."""
     macro = Path(macro)
     macro.mkdir(parents=True, exist_ok=True)
     cutoff = min(normalize_msk(cutoff), normalize_msk()).normalize()
@@ -183,16 +175,49 @@ def restore_cbr(macro, cutoff, *, observed_at=None):
     state_path = macro / "cbr_source_state.json"
     state = _read_state(state_path)
     manifest = []
+    history_start = normalize_msk(history_start if history_start is not None else
+                                  pd.Timestamp(min(s.get("start_year", 2011) for s in SECURITIES_TO_DOWNLOAD), 1, 1)).normalize()
     specs = [
         ("KeyRate", "2013-01-01", "cbr_key_rate_daily.parquet", "key_rate_pct"),
         ("bliquidity", "2014-01-01", "cbr_banking_liquidity_daily.parquet", "liquidity_deficit_surplus_bln_rub"),
-        ("zcyc_params", "2014-01-01", "cbr_ofz_zcyc_daily.parquet", None),
+        ("zcyc_params", history_start - pd.Timedelta(days=35), "cbr_ofz_zcyc_daily.parquet", None),
     ]
     with create_moex_session() as session:
         for slug, first, filename, value_col in specs:
             path = macro / filename
             old = _load(path)
             checkpoint = state.get(slug)
+            target = normalize_msk(state.get("ofz_prefix_target_until",
+                                    pd.to_datetime(old.date).min() if not old.empty else cutoff))
+            checked = normalize_msk(state.get("ofz_prefix_checked_until",
+                                      target if state.get("ofz_history_start") else history_start - pd.Timedelta(days=35)))
+            required_stop = min(cutoff, target)
+            prefix = value_col is None and (old.empty or not state.get("ofz_history_start") or
+                                            normalize_msk(state["ofz_history_start"]) > history_start or checked < required_stop)
+            if prefix:
+                # Retain the original upper gap boundary across partial-cutoff
+                # runs: min(old.date) moves earlier as observations are added.
+                state["ofz_prefix_target_until"] = target.isoformat()
+                atomic_json(state, state_path)
+                prefix_stop = required_stop
+                lower = history_start - pd.Timedelta(days=35)
+                parts = []
+                while True:
+                    parts.extend(_fetch_cbr_range(session, slug, None, lower, prefix_stop))
+                    incoming = pd.concat(parts, ignore_index=True).drop_duplicates("date", keep="last")
+                    prior = incoming.loc[incoming.date < history_start]
+                    if len(prior) >= 6 or lower <= pd.Timestamp("2003-01-01"):
+                        break
+                    prefix_stop = lower - pd.Timedelta(days=1)
+                    lower = max(pd.Timestamp("2003-01-01"), lower - pd.Timedelta(days=35))
+                if incoming.empty:
+                    raise ValueError("No OFZ observations returned for requested history")
+                if not old.empty:
+                    incoming = incoming.loc[~incoming.date.isin(old.date)]
+                old = persist_daily_source(incoming, path, observed_at)
+                state["ofz_history_start"] = history_start.isoformat()
+                state["ofz_prefix_checked_until"] = required_stop.isoformat()
+                atomic_json(state, state_path)
             if checkpoint and normalize_msk(checkpoint) >= cutoff and path.exists():
                 continue
             start = normalize_msk(first)
@@ -202,48 +227,46 @@ def restore_cbr(macro, cutoff, *, observed_at=None):
                 start = max(start, pd.to_datetime(old.date).max() - pd.Timedelta(days=35))
             if start > cutoff:
                 continue
-            parts = []
-            url = f"https://www.cbr.ru/hd_base/{slug}/"
-            # Year chunks avoid server truncation while preserving completed history.
-            for year in range(start.year, cutoff.year + 1):
-                lower = max(start, pd.Timestamp(year, 1, 1))
-                upper = min(cutoff, pd.Timestamp(year, 12, 31))
-                params = {"UniDbQuery.Posted": "True", "UniDbQuery.From": lower.strftime("%d.%m.%Y"),
-                          "UniDbQuery.To": upper.strftime("%d.%m.%Y")}
-                response = session.get(url, params=params, timeout=40)
-                response.raise_for_status()
-                if value_col is None:
-                    frame = parse_curve_html(response.text)
-                else:
-                    table = BeautifulSoup(response.text, "html.parser").find("table", class_="data")
-                    header = table.get_text(" ", strip=True) if table is not None else ""
-                    expected = "ставк" if slug == "KeyRate" else "ликвидност"
-                    if "Дата" not in header or expected not in header.lower():
-                        raise ValueError(f"Unexpected CBR source table for {slug}")
-                    rows = list(dated_rows(response.text))
-                    if any(len(row) < 2 for row in rows):
-                        raise ValueError(f"Unexpected CBR schema: {url}")
-                    frame = pd.DataFrame([{"date": pd.to_datetime(row[0], format="%d.%m.%Y"),
-                                           value_col: numeric(row[1])} for row in rows], columns=["date", value_col])
-                frame = frame.loc[(frame.date >= lower) & (frame.date <= upper)]
-                frame["source_url"] = response.url
-                parts.append(frame)
+            parts = _fetch_cbr_range(session, slug, value_col, start, cutoff)
             incoming = pd.concat(parts, ignore_index=True).drop_duplicates("date", keep="last")
             if incoming.empty and old.empty:
-                raise ValueError(f"No CBR observations returned for initial source {url}")
-            # Request URLs contain changing ranges: retain a stable source identity.
-            incoming["source_url"] = url
-            if value_col is None:
-                # Recompute causal changes from all retained observations, not just the overlap.
-                base = pd.concat([old.drop(columns=[c for c in old if c.startswith("ofz_slope_change") or
-                                        c == "ofz_yield_1y_change_5d"], errors="ignore"), incoming], ignore_index=True)
-                base = base.sort_values("date").drop_duplicates("date", keep="last")
-                incoming = _curve_features(base)
+                raise ValueError(f"No CBR observations returned for initial source {slug}")
             result = persist_daily_source(incoming, path, observed_at)
             state[slug] = cutoff.isoformat()
             atomic_json(state, state_path)
-            manifest.append(dict(url=url, file=filename, rows=len(result), checked_until=cutoff.isoformat()))
+            manifest.append(dict(url=f"https://www.cbr.ru/hd_base/{slug}/", file=filename,
+                                 rows=len(result), checked_until=cutoff.isoformat()))
     return manifest
+
+
+def _fetch_cbr_range(session, slug, value_col, start, stop):
+    """Fetch complete year-sized CBR tables; callers commit only on success."""
+    parts = []
+    url = f"https://www.cbr.ru/hd_base/{slug}/"
+    for year in range(start.year, stop.year + 1):
+        lower = max(start, pd.Timestamp(year, 1, 1))
+        upper = min(stop, pd.Timestamp(year, 12, 31))
+        params = {"UniDbQuery.Posted": "True", "UniDbQuery.From": lower.strftime("%d.%m.%Y"),
+                  "UniDbQuery.To": upper.strftime("%d.%m.%Y")}
+        response = session.get(url, params=params, timeout=40)
+        response.raise_for_status()
+        if value_col is None:
+            frame = parse_curve_html(response.text)
+        else:
+            table = BeautifulSoup(response.text, "html.parser").find("table", class_="data")
+            header = table.get_text(" ", strip=True) if table is not None else ""
+            expected = "ставк" if slug == "KeyRate" else "ликвидност"
+            if "Дата" not in header or expected not in header.lower():
+                raise ValueError(f"Unexpected CBR source table for {slug}")
+            rows = list(dated_rows(response.text))
+            if any(len(row) < 2 for row in rows):
+                raise ValueError(f"Unexpected CBR schema: {url}")
+            frame = pd.DataFrame([{"date": pd.to_datetime(row[0], format="%d.%m.%Y"),
+                                   value_col: numeric(row[1])} for row in rows], columns=["date", value_col])
+        frame = frame.loc[(frame.date >= lower) & (frame.date <= upper)].copy()
+        frame["source_url"] = url
+        parts.append(frame)
+    return parts
 
 
 def refresh_fundamentals(smartlab, cutoff, *, observed_at=None):
@@ -296,6 +319,63 @@ def fetch_cached_month(root, sec, year, month, as_of=None):
     return frame
 
 
+def restore_hourly_prefix(sec, path, cache, history_start, cutoff):
+    """Fill a known source's omitted lower prefix, not arbitrary trading gaps.
+
+    First discoveries use nominal hour-close availability, not historical-vintage
+    claims. Existing keys and their revision timestamps are never overwritten.
+    Each source owns its own coverage file; monthly cache commits survive failure.
+    """
+    path, cache = Path(path), Path(cache)
+    old = _load(path)
+    state_path = path.with_name(path.stem + "_coverage.json")
+    state = _read_state(state_path)
+    requested = normalize_msk(history_start)
+    cutoff = normalize_msk(cutoff)
+    target = normalize_msk(state.get("prefix_target_until", state.get("prefix_checked_until",
+                               pd.to_datetime(old.begin).min() if not old.empty else cutoff)))
+    stop = min(cutoff, target)
+    if (not old.empty and state.get("history_start") and normalize_msk(state["history_start"]) <= requested
+            and normalize_msk(state["prefix_checked_until"]) >= stop):
+        return old
+    state["prefix_target_until"] = target.isoformat()
+    if "source_start" not in state:
+        url = (f"https://iss.moex.com/iss/engines/{sec['engine']}/markets/"
+               f"{sec['market']}/securities/{sec['ticker']}/candleborders.json")
+        with create_moex_session() as session:
+            response = session.get(url, params={"iss.meta": "off"}, timeout=40)
+            response.raise_for_status()
+            block = response.json()["borders"]
+        borders = pd.DataFrame(block["data"], columns=block["columns"])
+        hourly = borders.loc[pd.to_numeric(borders.interval).eq(60)]
+        if hourly.empty:
+            raise ValueError(f"No verified hourly source boundary for {sec['ticker']}")
+        state["source_start"] = pd.to_datetime(hourly.begin).min().isoformat()
+        state["source_url"] = url
+        atomic_json(state, state_path)
+    atomic_json(state, state_path)
+    lower = max(requested, normalize_msk(state["source_start"]))
+    if state.get("history_start") and normalize_msk(state["history_start"]) <= requested:
+        lower = max(lower, normalize_msk(state["prefix_checked_until"]))
+    parts = []
+    if lower < stop:
+        for month in pd.period_range(lower.to_period("M"), (stop - pd.Timedelta(nanoseconds=1)).to_period("M"), freq="M"):
+            frame = fetch_cached_month(cache, sec, month.year, month.month, cutoff)
+            if not frame.empty:
+                frame = frame.loc[(pd.to_datetime(frame.begin) >= lower) & (pd.to_datetime(frame.begin) < stop)]
+                if not frame.empty:
+                    parts.append(frame)
+    if parts:
+        old = persist_hourly_source(pd.concat(parts, ignore_index=True), path, normalize_msk(), existing=old)
+    if old.empty and lower < cutoff:
+        raise ValueError(f"No actual hourly source data for {sec['ticker']}")
+    if not old.empty:
+        state["history_start"] = requested.isoformat()
+        state["prefix_checked_until"] = stop.isoformat()
+        atomic_json(state, state_path)
+    return old
+
+
 def restore_inputs(source, dataset_dir, workers=4, until=None):
     dataset_dir = Path(dataset_dir)
     source = Path(source)
@@ -328,7 +408,13 @@ def restore_inputs(source, dataset_dir, workers=4, until=None):
         jobs.add((row.ticker, row.begin.year, row.begin.month))
     for sec in MACRO_SECURITIES:
         specs[sec["ticker"]] = sec
-        first = max(original.begin.min().normalize(), pd.Timestamp(sec["start_year"], 1, 1)).to_period("M")
+        if sec["ticker"] != "RGBI":
+            restore_hourly_prefix(sec, macro / f"{sec['ticker']}_hourly.parquet",
+                                  cache, original.begin.min(), cutoff)
+        first = max(original.begin.min().normalize(), pd.Timestamp(sec.get("start_year", 2011), 1, 1)).to_period("M")
+        existing_macro = _load(macro / f"{sec['ticker']}_hourly.parquet")
+        if not existing_macro.empty:
+            first = pd.to_datetime(existing_macro.begin).min().to_period("M")
         for month in pd.period_range(first, cutoff.to_period("M"), freq="M"):
             jobs.add((sec["ticker"], month.year, month.month))
     result = {}
@@ -349,7 +435,7 @@ def restore_inputs(source, dataset_dir, workers=4, until=None):
             raise ValueError(f"No actual hourly source data for {sec['ticker']}")
         path = macro / f"{sec['ticker']}_hourly.parquet"
         persist_hourly_source(pd.concat(frames, ignore_index=True), path, normalize_msk())
-    cbr_sources = restore_cbr(macro, cutoff)
+    cbr_sources = restore_cbr(macro, cutoff, history_start=original.begin.min())
     fundamentals = refresh_fundamentals(smartlab, cutoff)
     manifest = dict(source_feature_store=str(source.resolve()), cutoff=cutoff.isoformat(),
                     source_rows=len(original), restored_hourly_rows=len(repaired),

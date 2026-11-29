@@ -1,7 +1,7 @@
 """Ищет аномалии в акциях: робастный z-score по тикеру + IsolationForest, раскладывает их по типам.
 
-    python scripts/find_anomalies.py                            # train: доли аномалий и типы
-    python scripts/find_anomalies.py --out anomalies.parquet    # + флаги stat, ml, type по свечам
+    python scripts/find_anomalies.py --data dataset.parquet --allow-training
+    python scripts/find_anomalies.py --data dataset.parquet --allow-training --out anomalies.parquet
 """
 import argparse
 import sys
@@ -13,15 +13,20 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.anomalies import anomaly_features, anomaly_type, errors, ml_anomalies, stat_anomalies  # noqa: E402
 from src.data import load_dataset  # noqa: E402
 
+INDICES = ["IMOEX", "MOEXFN"]
+
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--split", default="train", choices=["train", "val", "test", "full"])
+    ap.add_argument("--data", type=Path, required=True, help="master Parquet; this diagnostic fits only rows before 2023")
+    ap.add_argument("--allow-training", action="store_true", help="Run only on the remote training laptop")
     ap.add_argument("--thr", type=float, default=3.5, help="порог робастного z-score")
     ap.add_argument("--out", help="parquet с флагами stat, ml, type")
     args = ap.parse_args()
-
-    df = load_dataset(args.split)
+    if not args.allow_training:
+        ap.error("IsolationForest fitting requires --allow-training on the remote laptop")
+    df = load_dataset("full", data_path=args.data)
+    df = df.loc[(df["observation_time"] < pd.Timestamp("2023-01-01")) & ~df["ticker"].isin(INDICES)]
     df = anomaly_features(df)
     print("Ошибок данных:", int(errors(df).sum()))
 
