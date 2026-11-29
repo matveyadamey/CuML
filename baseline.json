@@ -1,0 +1,31 @@
+{
+  "horizons": ["1d", "1w"],
+  "start": "2023-01-01",
+  "end": "2025-01-01",
+  "split": "val",
+  "mode": "frozen",
+  "train_window_months": null,
+  "feature_sets": ["base", "base+eda"],
+  "anomaly_methods": ["keep", "winsorized"],
+  "anomaly_threshold": 3.5,
+  "model_params": {
+    "iterations": 300,
+    "depth": 6,
+    "learning_rate": 0.05,
+    "loss_function": "Logloss",
+    "random_seed": 42,
+    "thread_count": 4,
+    "task_type": "CPU"
+  },
+  "online_mode": "recalibrate",
+  "trading_policy": {
+    "threshold": 0.6,
+    "max_shares": 100.0,
+    "sizing": "confidence",
+    "allow_short": true,
+    "commission_bps": 0.0,
+    "slippage_bps": 0.0,
+    "max_notional": null
+  },
+  "notes": "Baseline protocol. Zero costs = gross virtual profit only, not portfolio return. Run training only on the SSH laptop after final dataset handoff."
+}

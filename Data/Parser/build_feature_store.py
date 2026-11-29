@@ -133,12 +133,45 @@ def _source_versions(path):
     return pd.read_parquet(revisions if revisions.exists() else path).copy()
 
 
+def _point_in_time_curve(source, available):
+    """Derive curves from published levels known at each availability event.
+
+    Derived changes are not source revisions. A newly discovered baseline can
+    repair its old lookbacks; a genuinely revised yield enters only at its own
+    recorded availability, including when it revises an older reference date.
+    """
+    from bisect import insort
+    dates, known, events = [], {}, []
+    for stamp, group in source.sort_values([available, "date"]).groupby(available, sort=True):
+        for row in group.to_dict("records"):
+            date = row["date"]
+            if date not in known:
+                insort(dates, date)
+            known[date] = row
+        latest = known[dates[-1]].copy()
+        one, five, ten = (latest.get(f"ofz_yield_{n}y", np.nan) for n in (1, 5, 10))
+        slope = ten - one
+        latest["ofz_curve_slope_10y_1y"] = slope
+        latest["ofz_curve_butterfly_spread"] = 2 * five - one - ten
+        for count, column in [(1, "ofz_slope_change_1d"), (5, "ofz_slope_change_5d")]:
+            previous = known[dates[-count - 1]] if len(dates) > count else {}
+            latest[column] = slope - (previous.get("ofz_yield_10y", np.nan) -
+                                      previous.get("ofz_yield_1y", np.nan))
+        previous = known[dates[-6]] if len(dates) > 5 else {}
+        latest["ofz_yield_1y_change_5d"] = one - previous.get("ofz_yield_1y", np.nan)
+        latest[available] = stamp
+        events.append(latest)
+    return pd.DataFrame(events) if events else source
+
+
 def merge_daily_macro(df, path, columns, prefix, publication_lag):
     source = _source_versions(path)
     source["date"] = pd.to_datetime(source.date)
     available = f"{prefix}_available_from"
     fallback = source.date + pd.Timedelta(days=publication_lag)
     source[available] = pd.to_datetime(source["available_from"]).fillna(fallback) if "available_from" in source else fallback
+    if prefix == "zcyc":
+        source = _point_in_time_curve(source, available)
     # A later revision of an OLD date cannot replace a newer day's known level.
     source = source.sort_values([available, "date"])
     source = source[source.date.eq(source.date.cummax())]

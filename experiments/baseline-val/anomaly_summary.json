@@ -1,0 +1,82 @@
+{
+  "comparisons": [
+    {
+      "horizon": "1d",
+      "split": "train",
+      "rows": 170769,
+      "statistical": 11281,
+      "isolation_forest": 11282,
+      "both": 5790,
+      "jaccard": 0.34519763906277945
+    },
+    {
+      "horizon": "1d",
+      "split": "evaluation",
+      "rows": 67431,
+      "statistical": 2904,
+      "isolation_forest": 2075,
+      "both": 1248,
+      "jaccard": 0.3344947735191638
+    },
+    {
+      "horizon": "1w",
+      "split": "train",
+      "rows": 168279,
+      "statistical": 10898,
+      "isolation_forest": 10898,
+      "both": 5106,
+      "jaccard": 0.30593169562612343
+    },
+    {
+      "horizon": "1w",
+      "split": "evaluation",
+      "rows": 67431,
+      "statistical": 2903,
+      "isolation_forest": 2058,
+      "both": 1141,
+      "jaccard": 0.2986910994764398
+    }
+  ],
+  "types": [
+    {
+      "horizon": "1d",
+      "type": "normal",
+      "train_rows": 153996
+    },
+    {
+      "horizon": "1d",
+      "type": "single_stock",
+      "train_rows": 10761
+    },
+    {
+      "horizon": "1d",
+      "type": "market_shock",
+      "train_rows": 5249
+    },
+    {
+      "horizon": "1d",
+      "type": "illiquid_gap",
+      "train_rows": 763
+    },
+    {
+      "horizon": "1w",
+      "type": "normal",
+      "train_rows": 151589
+    },
+    {
+      "horizon": "1w",
+      "type": "single_stock",
+      "train_rows": 10708
+    },
+    {
+      "horizon": "1w",
+      "type": "market_shock",
+      "train_rows": 5124
+    },
+    {
+      "horizon": "1w",
+      "type": "illiquid_gap",
+      "train_rows": 858
+    }
+  ]
+}
