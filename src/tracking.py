@@ -129,6 +129,8 @@ def _git_info() -> dict:
 
 
 def _to_float(name: str, value: Any) -> float | None:
+    if value is None:
+        return None
     try:
         x = float(value)
     except (TypeError, ValueError):

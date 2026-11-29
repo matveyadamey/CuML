@@ -18,3 +18,9 @@ experiments/results.csv
 
 # Сохранённые модели
 models/
+
+# Локальные результаты обучения и проверок
+artifacts/
+.pytest_cache/
+catboost_info/
+*.cbm

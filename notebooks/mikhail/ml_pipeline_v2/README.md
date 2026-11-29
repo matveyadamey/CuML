@@ -4,15 +4,20 @@
 
 ## 1. Установка и запуск
 
-Python 3.10+, pandas 2.0+. Из каталога проекта:
+Python 3.10+, pandas 2.0+. Все команды ниже выполняются **из корня репозитория**. Модули используют относительные импорты; прямой запуск `python demo.py` и добавление каталогов в `sys.path` не поддерживаются.
 
 ```bash
-pip install -r requirements.txt
-python -m unittest -v
-python demo.py
+pip install -r notebooks/mikhail/ml_pipeline_v2/requirements.txt
+python -m unittest -v notebooks.mikhail.ml_pipeline_v2.test_pipeline notebooks.mikhail.ml_pipeline_v2.test_extended notebooks.mikhail.ml_pipeline_v2.test_boosting
+python -m pytest tests/test_profit.py notebooks/mikhail/ml_pipeline_v2
+python -m notebooks.mikhail.ml_pipeline_v2.demo
 ```
 
-Для опциональных интеграционных тестов бустингов: `pip install catboost lightgbm`. Без этих библиотек два соответствующих теста пропускаются. В проверенной среде оба теста выполнены. `demo.py` создаёт искусственные данные, обучает четыре модели и логистическую метамодель, выгружает CSV и checkpoint. Это проверка кода, а не исследование доходности.
+Отдельный тестовый модуль также запускается через `python -m notebooks.mikhail.ml_pipeline_v2.test_pipeline`. `pytest` требует установленного pytest. Полный сбор тестов из корня: `python -m pytest`.
+
+**Текущий режим работы: обучение и проверки моделей на локальной машине запрещены.** Демо, полный pytest/unittest и интеграционные тесты с обучением запускаются только на удалённой SSH-машине после готовности данных и среды. Для локальной проверки одной арифметики без обучения предназначен `python -m pytest tests/test_profit.py`.
+
+CatBoost и LightGBM используются только соответствующими опциональными интеграционными тестами: без установленной библиотеки её тест пропускается. LightGBM не нужен для импорта пакета, метрики, демо или CatBoost baseline; устанавливать его для них не требуется. Демо создаёт искусственные данные, обучает четыре модели и логистическую метамодель, выгружает CSV и checkpoint. Это проверка кода, а не исследование доходности. Сохранённые `test_results.txt` и `demo_results.txt` — исторические результаты, не свидетельство текущего запуска.
 
 ## 2. Структура
 
@@ -32,9 +37,9 @@ python demo.py
 Входной DataFrame содержит `timestamp`, `ticker`, `price` и выбранные признаки. Одна строка соответствует одной акции на одном наблюдаемом торговом баре. Все акции одного timestamp подаются одним батчем. Время по умолчанию UTC; для локальных неразмеченных дат задайте `DataSchema(naive_timezone='Europe/Moscow')`. Названия исходных столбцов можно изменить через `DataSchema(timestamp='time', ticker='symbol', price='close')`. В списке признаков используются канонические названия после переименования.
 
 ```python
-from scheduler import Scheduler
-from metrics import ProfitMetric, TradingPolicy
-from validation import ModelHooks, Validation, Horizon
+from notebooks.mikhail.ml_pipeline_v2.scheduler import Scheduler
+from notebooks.mikhail.ml_pipeline_v2.metrics import ProfitMetric, TradingPolicy
+from notebooks.mikhail.ml_pipeline_v2.validation import ModelHooks, Validation, Horizon
 
 runner = Validation(
     hooks=ModelHooks(pretrain, predict, online_update),
@@ -90,7 +95,7 @@ runner.export('results')
 Пример событийного переобучения по фактическому результату (иллюстрация интерфейса, не рекомендуемая торговая стратегия):
 
 ```python
-from scheduler import Action
+from notebooks.mikhail.ml_pipeline_v2.scheduler import Action
 
 def schedule(ctx):
     """Trigger an illustrative full refit after an observed loss."""
@@ -127,8 +132,8 @@ calendar_hour = Horizon(bars=None, elapsed='1h', max_delay='0s')
 Для временных моделей используется контекстный API (`contextual=True`). Вместо только X/y модель получает `TrainingContext`: `frame`, `X`, `y`, `weights`, `now`, `action`, `horizon`, `new_labels` и опционально `forecast_history`. Доступны дата входа, дата созревания, тикер, цена и признаки. `subset(mask)` синхронно фильтрует данные, веса и флаг новых labels; `forecast_history` остаётся общим доступным истории. PredictionContext содержит только текущие строки и время.
 
 ```python
-from ensemble import DyadicEnsemble, PrequentialStacker
-from demo import fit_member, predict_member, fit_meta, predict_meta
+from notebooks.mikhail.ml_pipeline_v2.ensemble import DyadicEnsemble, PrequentialStacker
+from notebooks.mikhail.ml_pipeline_v2.demo import fit_member, predict_member, fit_meta, predict_meta
 
 ensemble = DyadicEnsemble(
     fit_member=fit_member,
@@ -164,6 +169,10 @@ runner = Validation(
 Метрики: `cem`, `cumulative_profit`, `n_trades`, `n_signals`, `win_rate`, `brier`, `mean_profit_per_signal`, `profit_per_entry_notional`, `profit_per_turnover` (на сумму номиналов входа и выхода). Комиссия фиксируется на входе для встроенной политики. Можно изменить `TradingPolicy.open(prediction,row)` и `cost(forecast,exit_price)`, реализовать кастомный размер позиции, например на основе волатильности или прогнозной доходности. Внешняя метрика должна реализовать `open`, чистый `evaluate`, атомарный `record`, `frame`, `summary` с фильтрами версий. Пользовательские выходы модели и поля позиции не должны перезаписывать системные поля прогноза.
 
 При текущем подходе позиции независимы; открытие/закрытие на соседних барах считается отдельной виртуальной сделкой с издержками. Это не реальный симулятор портфеля и не netting: нет общего бюджета, заёмной платы, лотов, ликвидности, книги заявок, дивидендов и корпоративных действий. Стратегию с удержанием, усреднением, выходом по будущему сигналу или общим риск-бюджетом следует реализовать отдельным портфельным симулятором. Для этого доступен `iter_run`, не требуется переделывать обучающую обвязку.
+
+Адаптер baseline `from src.profit import evaluate_profit, TradingPolicy` вызывает именно эту метрику без дублирования формул: `trades, summary = evaluate_profit(predictions, policy=TradingPolicy(commission_bps=10, slippage_bps=5))`. Схема входа: `ticker`, `begin`, `observation_time`, `p_up`, `target`, `target_known_at`, `entry_price`, `exit_price`, `eligible` (bool). `observation_time` — вход, `target_known_at` — момент расчёта результата. Наивные даты адаптер явно локализует в `Europe/Moscow`, затем передаёт метрике в UTC; aware-даты сохраняют свой момент времени. Вызывающий код выставляет `eligible` с учётом конца отчётного периода. Незавершённые ответы, нечисловые/бесконечные метки, отсутствующие или неположительные цены и неизвестные либо не следующие за входом времена выхода исключаются; подстановки последней цены нет. Нулевые позиции остаются в `n_signals`, но не в `n_trades`; пустая выборка и отсутствие сделок дают исходное `summary['cem'] = None`.
+
+По умолчанию адаптер сохраняет `threshold=0.6`, `max_shares=100`, `sizing='confidence'` и одну политику для всех тикеров, без скрытого выравнивания номиналов. Для сравнения публикуются исходные `profit_per_entry_notional` и `profit_per_turnover`. Идентификатор прогноза детерминирован по позиции строки во входе, даже при повторяющемся pandas-индексе. Перекрывающиеся позиции независимы и не образуют реальный портфель. Нулевые комиссии и проскальзывание означают **только gross paper scenario**, не реалистичную чистую прибыль. Внешняя торговля и отправка заявок отсутствуют.
 
 ## 9. Мониторинг, потоковая обработка и восстановление
 

@@ -3,7 +3,7 @@ import math
 
 import pandas as pd
 
-from scheduler import positive_int, utc_time
+from .scheduler import positive_int, utc_time
 
 
 @dataclass(frozen=True)
