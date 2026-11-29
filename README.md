@@ -60,6 +60,8 @@ data = pd.read_parquet("CuML_hourly_2026-11-28_prefixfix_72cab430.parquet")
 train_for_eda = data.loc[data["year"] < 2023].copy()
 ```
 
+Для текущего `src.data.load_dataset(split="full")` сохраните этот же файл как `Data/DatasetLocal/feature_store_v2/moex_banks_v2_feature_store.parquet`. Отдельные `train.parquet`, `val.parquet`, `test.parquet` в скачанный одиночный Parquet не входят.
+
 Отложенные периоды не используйте для подбора признаков. Таргеты в файле не хранятся: их добавляет `src.data.load_dataset`. Непроверенные числовые финансовые показатели сохранены отдельно в `fundamentals_unverified.parquet`, не в основных входах модели. Паспорт с решениями и ограничениями: [`Data/Data description.md`](Data/Data%20description.md).
 
 ### Более ранние публикации
@@ -68,7 +70,7 @@ train_for_eda = data.loc[data["year"] < 2023].copy()
 
 ### Исходная версия V2 до исправлений
 
-Ниже описана первоначальная версия; для нового набора используйте паспорт по ссылке выше.
+Ниже описана первоначальная версия; актуальный паспорт находится в `main` по ссылке выше. Последние исправления сборщика доступны отдельно в ветке [`fix/dataset-v2`](https://github.com/matveyadamey/CuML/tree/fix/dataset-v2); эта публикация ссылок не переносит их код в `main`.
 
 Датасет собираем сами парсерами из `Data/Parser/`:
 
