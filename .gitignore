@@ -1,1 +1,5 @@
 Data/DatasetLocal/
+.venv/
+__pycache__/
+.pytest_cache/
+moex_banking_dataset/
