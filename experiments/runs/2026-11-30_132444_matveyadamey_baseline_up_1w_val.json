@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "timestamp": "2026-11-30T13:24:44+03:00",
+  "author": "matveyadamey",
+  "model": "baseline_up",
+  "horizon": "1w",
+  "split": "val",
+  "data_version": "72cab430f29f84957faeec038c6138891a07eb30b11443437608cc7c74269534",
+  "features": "constant",
+  "metrics": {
+    "roc_auc": 0.5,
+    "accuracy": 0.5043704050361558,
+    "brier": 0.4956295949638441,
+    "log_loss": 17.118836059306826,
+    "ece": 0.4956295949638442,
+    "n_signals": 66241.0,
+    "n_trades": 66241.0,
+    "cumulative_profit": -242928.37999999523,
+    "cem": -3.667341676605052,
+    "enough_trades": 1.0,
+    "mean_profit_per_signal": -3.667341676605052,
+    "profit_per_entry_notional": -0.00016888524863871624,
+    "profit_per_turnover": -8.444975547833384e-05,
+    "win_rate": 0.5043704050361558
+  },
+  "params": {},
+  "notes": "Веса по общей метке, глубина 3, l2 10, ранняя остановка по одной отложенной доле 20% train; заменено выбором по 4 фолдам",
+  "tags": [
+    "catboost-baseline",
+    "single-holdout"
+  ],
+  "extra": {
+    "anomaly_method": "keep",
+    "mode": "frozen"
+  },
+  "duration_sec": null,
+  "git": {
+    "commit": "ab4ee856b284c25ec0bfe0bb3e91bfb21e936673",
+    "branch": "main",
+    "dirty": false
+  },
+  "env": {
+    "python": "3.12.3",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "packages": {}
+  }
+}

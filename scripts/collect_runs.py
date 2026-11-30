@@ -17,14 +17,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.tracking import REPO_ROOT, load_runs  # noqa: E402
 
 LOWER_IS_BETTER = ("mae", "rmse", "mse", "brier", "log_loss", "logloss", "ece")
-BASE_COLS = ["date", "author", "model", "horizon", "split", "data_version", "features", "commit"]
+BASE_COLS = ["date", "author", "model", "horizon", "split", "data_version", "features", "variant", "tags", "commit"]
 FILTERS = ["split", "horizon", "model", "author", "data_version"]
 
 
 def runs_to_frame(runs: list[dict]) -> pd.DataFrame:
     """
     Вход: runs из load_runs()
-    Выход: строка на запуск - BASE_COLS, метрики, notes, file; коммит с * - запуск с незакоммиченным кодом
+    Выход: строка на запуск - BASE_COLS, метрики, notes, file; variant - обработка аномалий или вариант сетки, коммит с * - запуск с незакоммиченным кодом
     """
     rows = []
     for r in runs:
@@ -38,6 +38,8 @@ def runs_to_frame(runs: list[dict]) -> pd.DataFrame:
             "split": r.get("split"),
             "data_version": r.get("data_version"),
             "features": f"{len(feats)} cols" if isinstance(feats, list) else feats,
+            "variant": (r.get("extra") or {}).get("anomaly_method") or (r.get("extra") or {}).get("variant"),
+            "tags": ",".join(r.get("tags") or []),
             "commit": (git.get("commit") or "")[:7] + ("*" if git.get("dirty") else ""),
             **(r.get("metrics") or {}),
             "notes": r.get("notes", ""),
