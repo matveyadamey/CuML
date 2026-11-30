@@ -45,6 +45,20 @@ py -3.13 -m venv .venv
 
 Test запускается один раз после выбора модели на val: `split: "test"`, даты с 2025 года и `--allow-test`. Отчёт по результатам - ноутбук [`notebooks/stepan/baseline_report.ipynb`](notebooks/stepan/baseline_report.ipynb).
 
+## Walk-forward эксперименты
+
+`scripts/run_experiments.py compare|auc|optuna` использует актуальные общие модули Матвея, отдельный calendar-block protocol и presets в `experiments/`. По умолчанию это **preflight без обучения**, fit только с `--train` на удалённом ноутбуке. Пути, horizon, threads и runs-dir задаются аргументами; output всегда новый.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/run_experiments.py compare --data dataset.parquet --output artifacts/walkforward-preflight-new
+```
+
+Compare: frozen один раз + refit/continue по 6/12 blocks (5 cases/horizon, 10 всего). AUC sweep: шесть complexity configs и реализованный tolerance .001. Optuna: persisted SQLite, 20 trials/horizon, objective `average_precision` (AP, не trapezoidal PR AUC), одна и та же selection/final trajectory. Native checkpoints всех режимов содержат final weights, feature schema, cleaner/cutoffs и total trees. Запуск и Windows scheduling через существующий wrapper: [`experiments/README.md`](experiments/README.md#calendar-block-experiments).
+
+Исправленный protocol fit cleaner только на mature past (continue фиксирует его на первом блоке), одинаково transform fit/predict и использует новые team label weights. Historical sources/results сохранены byte-exact в [`experiments/walkforward-history/`](experiments/walkforward-history/INDEX.md), с явными leakage/mismatch/trajectory ограничениями. Их metrics не являются чистой оценкой нового protocol; полного исправленного rerun пока нет. 6/12 CV имеют разные scored intervals (2013/2012-2023), val использовался неоднократно, test для selection не используется. Полный pytest с fits запускается только remote, локально только явно выбранные no-fit tests.
+
+Проверка интеграции: локально 30 no-fit tests passed; удалённо полная suite **273 passed**. Короткий real-data CPU/GPU smoke проверил все режимы/горизонты/block grids, AUC и Optuna по 2 trials; все 28 final checkpoints восстановили сохранённые predictions, включая GPU initial -> CPU append. Это проверка исполнения и artifacts, **не** полный quality rerun; подробности и сохранённые ограничения в [`experiments/README.md`](experiments/README.md#проверка-интеграции-2026-11-30).
+
 ## Инструменты
 
 В исходниках 12 тикеров акций и 2 индекса. После нормализации TCSG/T в основной таблице 11 рядов акций и 2 индекса; исходные тикеры и все первоначальные наблюдения сохраняются отдельно:

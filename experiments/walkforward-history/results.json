@@ -1,0 +1,327 @@
+{
+  "smoke": false,
+  "protocol": {
+    "features": "base+eda/winsorized",
+    "full_trees": 300,
+    "continue_trees": 50,
+    "train_cutoff": "2023-01-01 00:00:00",
+    "val": [
+      "2023-01-01 00:00:00",
+      "2025-01-01 00:00:00"
+    ],
+    "policy": "threshold .6, max_shares 100, confidence, zero costs"
+  },
+  "1d": {
+    "frozen": {
+      "val": {
+        "roc_auc": 0.5221236142836155,
+        "accuracy": 0.5249041006274346,
+        "brier": 0.2681626161515195,
+        "log_loss": 0.7375698399915857,
+        "ece": 0.11301945751654509,
+        "n_signals": 67258,
+        "n_trades": 39080,
+        "cumulative_profit": 81096.27534953976,
+        "cem": 2.075134988473382,
+        "enough_trades": true,
+        "mean_profit_per_signal": 1.205749135411992,
+        "profit_per_entry_notional": 0.0002215696808296856,
+        "profit_per_turnover": 0.00011078365957662778,
+        "win_rate": 0.5235670419651995
+      }
+    },
+    "refit_6": {
+      "cv": {
+        "roc_auc": 0.5204626638833518,
+        "accuracy": 0.5136838412734893,
+        "brier": 0.26840795134934603,
+        "log_loss": 0.7410825804800081,
+        "ece": 0.10404003854604747,
+        "n_signals": 165341,
+        "n_trades": 78373,
+        "cumulative_profit": 484686.4050165161,
+        "cem": 6.1843543697002294,
+        "enough_trades": true,
+        "mean_profit_per_signal": 2.9314350646029483,
+        "profit_per_entry_notional": 0.000995068930463734,
+        "profit_per_turnover": 0.000497624372504712,
+        "win_rate": 0.5110433440087785
+      },
+      "val": {
+        "roc_auc": 0.5221188685641428,
+        "accuracy": 0.5248743643878795,
+        "brier": 0.2681647668840283,
+        "log_loss": 0.737574789614618,
+        "ece": 0.11305515909992829,
+        "n_signals": 67258,
+        "n_trades": 39083,
+        "cumulative_profit": 81129.0929823232,
+        "cem": 2.075815392429527,
+        "enough_trades": true,
+        "mean_profit_per_signal": 1.2062370719070326,
+        "profit_per_entry_notional": 0.00022163360629996788,
+        "profit_per_turnover": 0.00011081563532081993,
+        "win_rate": 0.523578026251823
+      }
+    },
+    "continue_6": {
+      "cv": {
+        "roc_auc": 0.5133111600019312,
+        "accuracy": 0.5102666610217671,
+        "brier": 0.2926557046699772,
+        "log_loss": 0.8085124235107212,
+        "ece": 0.17381019803719464,
+        "n_signals": 165341,
+        "n_trades": 116566,
+        "cumulative_profit": -184758.11279675463,
+        "cem": -1.585008602823762,
+        "enough_trades": true,
+        "mean_profit_per_signal": -1.1174367688398803,
+        "profit_per_entry_notional": -0.00019792342766214465,
+        "profit_per_turnover": -9.895840319731223e-05,
+        "win_rate": 0.49803544772918346
+      },
+      "val": {
+        "roc_auc": 0.5050476575596957,
+        "accuracy": 0.5088911356269886,
+        "brier": 0.29937439324242165,
+        "log_loss": 0.8307430220658255,
+        "ece": 0.18869302213623323,
+        "n_signals": 67258,
+        "n_trades": 49316,
+        "cumulative_profit": 144220.04981487012,
+        "cem": 2.924406882449309,
+        "enough_trades": true,
+        "mean_profit_per_signal": 2.144280974975023,
+        "profit_per_entry_notional": 0.00023810674171862716,
+        "profit_per_turnover": 0.00011904281324284201,
+        "win_rate": 0.5018249655284289
+      }
+    },
+    "refit_12": {
+      "cv": {
+        "roc_auc": 0.5201433753461985,
+        "accuracy": 0.514507796466231,
+        "brier": 0.27435104995841175,
+        "log_loss": 0.7601912978328508,
+        "ece": 0.11677850864279526,
+        "n_signals": 169564,
+        "n_trades": 87432,
+        "cumulative_profit": 62519.52480485989,
+        "cem": 0.7150645622296171,
+        "enough_trades": true,
+        "mean_profit_per_signal": 0.36870753700584963,
+        "profit_per_entry_notional": 0.000113388213060022,
+        "profit_per_turnover": 5.671092937255672e-05,
+        "win_rate": 0.5098362155732455
+      },
+      "val": {
+        "roc_auc": 0.5222639988028619,
+        "accuracy": 0.5253501442207619,
+        "brier": 0.2708208212230035,
+        "log_loss": 0.7449409007933285,
+        "ece": 0.12227475874244897,
+        "n_signals": 67258,
+        "n_trades": 40955,
+        "cumulative_profit": 223442.2584679476,
+        "cem": 5.455799254497561,
+        "enough_trades": true,
+        "mean_profit_per_signal": 3.322166262272854,
+        "profit_per_entry_notional": 0.0005732374750933611,
+        "profit_per_turnover": 0.000286614341640351,
+        "win_rate": 0.5258454401172018
+      }
+    },
+    "continue_12": {
+      "cv": {
+        "roc_auc": 0.5048329197814092,
+        "accuracy": 0.5037331037248473,
+        "brier": 0.30966382853221947,
+        "log_loss": 0.8825277661588042,
+        "ece": 0.20403614274173723,
+        "n_signals": 169564,
+        "n_trades": 124277,
+        "cumulative_profit": -178791.9996380402,
+        "cem": -1.4386571902929761,
+        "enough_trades": true,
+        "mean_profit_per_signal": -1.0544219270484312,
+        "profit_per_entry_notional": -0.00016490818226939948,
+        "profit_per_turnover": -8.247235445317061e-05,
+        "win_rate": 0.49156320155781036
+      },
+      "val": {
+        "roc_auc": 0.5250335092493763,
+        "accuracy": 0.511730946504505,
+        "brier": 0.30856958192499034,
+        "log_loss": 0.8708998497330975,
+        "ece": 0.2115656161160384,
+        "n_signals": 67258,
+        "n_trades": 52161,
+        "cumulative_profit": -47076.69620857772,
+        "cem": -0.9025267193607814,
+        "enough_trades": true,
+        "mean_profit_per_signal": -0.6999419579615469,
+        "profit_per_entry_notional": -7.349430330302858e-05,
+        "profit_per_turnover": -3.674904903801832e-05,
+        "win_rate": 0.5069879795249325
+      }
+    }
+  },
+  "1w": {
+    "frozen": {
+      "val": {
+        "roc_auc": 0.5422192011585257,
+        "accuracy": 0.5312268836521188,
+        "brier": 0.2673216786578582,
+        "log_loss": 0.7365081742153695,
+        "ece": 0.11022919192947161,
+        "n_signals": 66241,
+        "n_trades": 40366,
+        "cumulative_profit": 3412577.230267465,
+        "cem": 84.54088168923018,
+        "enough_trades": true,
+        "mean_profit_per_signal": 51.51759831928058,
+        "profit_per_entry_notional": 0.007789338828801071,
+        "profit_per_turnover": 0.0039011965207152227,
+        "win_rate": 0.5359708665708764
+      }
+    },
+    "refit_6": {
+      "cv": {
+        "roc_auc": 0.4861272263431152,
+        "accuracy": 0.4889502762430939,
+        "brier": 0.32049034786491615,
+        "log_loss": 0.9065216629326605,
+        "ece": 0.22942038410182497,
+        "n_signals": 161090,
+        "n_trades": 124406,
+        "cumulative_profit": -6524761.506558092,
+        "cem": -52.44732172530338,
+        "enough_trades": true,
+        "mean_profit_per_signal": -40.50382709391081,
+        "profit_per_entry_notional": -0.006443632599486043,
+        "profit_per_turnover": -0.003227052107945649,
+        "win_rate": 0.48524990756072856
+      },
+      "val": {
+        "roc_auc": 0.5422256393979996,
+        "accuracy": 0.5312268836521188,
+        "brier": 0.2673205513323794,
+        "log_loss": 0.7365093535971934,
+        "ece": 0.11023588376127315,
+        "n_signals": 66241,
+        "n_trades": 40369,
+        "cumulative_profit": 3412150.752794224,
+        "cem": 84.52403460066446,
+        "enough_trades": true,
+        "mean_profit_per_signal": 51.511160048825104,
+        "profit_per_entry_notional": 0.007788618909496965,
+        "profit_per_turnover": 0.0039008207157371824,
+        "win_rate": 0.5360301221234115
+      }
+    },
+    "continue_6": {
+      "cv": {
+        "roc_auc": 0.4954895308897127,
+        "accuracy": 0.4951704016388354,
+        "brier": 0.3292580935499702,
+        "log_loss": 0.9504817330973073,
+        "ece": 0.24587607121435068,
+        "n_signals": 161090,
+        "n_trades": 127633,
+        "cumulative_profit": -5130003.740283584,
+        "cem": -40.19339622420208,
+        "enough_trades": true,
+        "mean_profit_per_signal": -31.845575394398065,
+        "profit_per_entry_notional": -0.003951813000233791,
+        "profit_per_turnover": -0.001975109625695408,
+        "win_rate": 0.48807910179969133
+      },
+      "val": {
+        "roc_auc": 0.5581253166755481,
+        "accuracy": 0.5283736658564937,
+        "brier": 0.3282573274184823,
+        "log_loss": 0.9729342405260284,
+        "ece": 0.2570048504462045,
+        "n_signals": 66241,
+        "n_trades": 56954,
+        "cumulative_profit": 1748179.9823388094,
+        "cem": 30.694595328489825,
+        "enough_trades": true,
+        "mean_profit_per_signal": 26.391207595579917,
+        "profit_per_entry_notional": 0.002228678611866474,
+        "profit_per_turnover": 0.0011143927292127616,
+        "win_rate": 0.528479123503178
+      }
+    },
+    "refit_12": {
+      "cv": {
+        "roc_auc": 0.49520684617383137,
+        "accuracy": 0.4950542866924243,
+        "brier": 0.3206924406289088,
+        "log_loss": 0.9956973058605122,
+        "ece": 0.22633819404731104,
+        "n_signals": 163576,
+        "n_trades": 126097,
+        "cumulative_profit": -1381351.8460840438,
+        "cem": -10.954676527467297,
+        "enough_trades": true,
+        "mean_profit_per_signal": -8.444709774563774,
+        "profit_per_entry_notional": -0.001400499490492697,
+        "profit_per_turnover": -0.000701344588798602,
+        "win_rate": 0.4916849726797624
+      },
+      "val": {
+        "roc_auc": 0.5541527301011699,
+        "accuracy": 0.5385788258027505,
+        "brier": 0.26367668359959046,
+        "log_loss": 0.7289044600523427,
+        "ece": 0.1027448277841345,
+        "n_signals": 66241,
+        "n_trades": 39833,
+        "cumulative_profit": 3999299.6471452084,
+        "cem": 100.40166814312776,
+        "enough_trades": true,
+        "mean_profit_per_signal": 60.374989012019874,
+        "profit_per_entry_notional": 0.0094363016322286,
+        "profit_per_turnover": 0.004724524809979646,
+        "win_rate": 0.5513769989707027
+      }
+    },
+    "continue_12": {
+      "cv": {
+        "roc_auc": 0.5020618429470767,
+        "accuracy": 0.5053125152834157,
+        "brier": 0.3593191287804442,
+        "log_loss": 1.2413155852107096,
+        "ece": 0.29315883240215723,
+        "n_signals": 163576,
+        "n_trades": 140960,
+        "cumulative_profit": -588900.7305910832,
+        "cem": -4.177786113727889,
+        "enough_trades": true,
+        "mean_profit_per_signal": -3.60016585924025,
+        "profit_per_entry_notional": -0.0003584504472163368,
+        "profit_per_turnover": -0.00017932380078783473,
+        "win_rate": 0.49826191827468785
+      },
+      "val": {
+        "roc_auc": 0.5287221076516853,
+        "accuracy": 0.5066801527754714,
+        "brier": 0.33981350543238636,
+        "log_loss": 1.05010996480608,
+        "ece": 0.27556172693042885,
+        "n_signals": 66241,
+        "n_trades": 56051,
+        "cumulative_profit": 2711648.9482542984,
+        "cem": 48.378243889570186,
+        "enough_trades": true,
+        "mean_profit_per_signal": 40.93611129442941,
+        "profit_per_entry_notional": 0.0033285441616491265,
+        "profit_per_turnover": 0.0016656471621739203,
+        "win_rate": 0.5071631193020641
+      }
+    }
+  },
+  "seconds": 339.6
+}
