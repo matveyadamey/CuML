@@ -15,7 +15,7 @@ from .online import OnlineModel
 from .pretrain import pretrain
 from .profit import evaluate_profit, settle
 from .scheduler import Scheduler
-from .tracking import jsonable, log_run
+from .tracking import RUNS_DIR, jsonable, log_run
 from .validation import validate
 
 INDEX_TICKERS = {"IMOEX", "MOEXFN"}
@@ -156,12 +156,12 @@ def preflight(config: dict, data_path: str | Path, *, allow_test: bool = False) 
     return {**manifest, "status": "preflight_only_no_training", "eda_status": "safe feature API imported; full feature generation occurs in run"}
 
 
-def fit_case(frame: pd.DataFrame, horizon: str, params: dict | None, *, case: Path, features: list[str], cleaner: AnomalyCleaner | None) -> Path:
+def fit_case(frame: pd.DataFrame, horizon: str, params: dict | None, *, case: Path, features: list[str], cleaner: AnomalyCleaner | None, cv: dict) -> Path:
     """
-    Вход: frame - строки обучения, horizon, params, case - папка варианта, features, cleaner - границы обрезки или None
+    Вход: frame - строки обучения, horizon, params, case - папка варианта, features, cleaner - границы обрезки или None, cv - cv_folds / cv_share для pretrain()
     Выход: путь к модели pretrain() в case/models; при cleaner обучение на обрезанных признаках, границы пишутся в метаданные модели
     """
-    path = pretrain(cleaner.transform(frame) if cleaner else frame, horizon, params, model_dir=case / "models" / f"pretrain_{frame['observation_time'].max():%Y%m%dT%H%M%S}", features=features)
+    path = pretrain(cleaner.transform(frame) if cleaner else frame, horizon, params, model_dir=case / "models" / f"pretrain_{frame['observation_time'].max():%Y%m%dT%H%M%S}", features=features, **cv)
     if cleaner:
         meta = json.loads(path.with_suffix(".json").read_text(encoding="utf-8"))
         save_json(path.with_suffix(".json"), {**meta, "preprocessing": cleaner.to_dict()})
@@ -212,10 +212,12 @@ def slices(preds: pd.DataFrame, policy: dict) -> list[dict]:
     return [{"dimension": name, "group": bool(g) if name in FLAGS else g, **evaluate(preds.loc[idx], policy)[1]} for name, key in groups for g, idx in preds.groupby(key).groups.items()]
 
 
-def save_result(directory: Path, preds: pd.DataFrame, policy: dict, descriptor: dict, manifest: dict, started: float) -> dict:
+def save_result(directory: Path, preds: pd.DataFrame, policy: dict, descriptor: dict, manifest: dict, started: float, runs_dir: Path) -> dict:
     """
-    Вход: directory - папка варианта, preds, policy, descriptor - model / horizon / features / anomaly_method, manifest, started - время старта
-    Выход: строка сравнения; в directory - predictions, trades, metrics, training_events, slices; запуск в log_run
+    Вход: directory - папка варианта, preds, policy, descriptor - model / horizon / features / anomaly_method, manifest, started - время старта,
+          runs_dir - куда log_run пишет запуск
+    Выход: строка сравнения; в directory - predictions, trades, metrics, training_events, slices; в log_run - фактические параметры
+           итоговой модели (число деревьев и деревья по фолдам из final.json), у констант параметров нет
     """
     directory.mkdir(parents=True, exist_ok=True)
     events = preds.attrs.pop("training_events", [])
@@ -227,11 +229,12 @@ def save_result(directory: Path, preds: pd.DataFrame, policy: dict, descriptor: 
     save_json(directory / "slices.json", slices(preds, policy))
 
     cfg = manifest["config"]
+    meta = json.loads((directory / "final.json").read_text(encoding="utf-8")) if descriptor["model"] == "catboost" else {}
     log_run(
         model=descriptor["model"], horizon=descriptor["horizon"], split=manifest["period"]["split"], metrics=metrics,
-        params=cfg.get("model_params", {}), data_version=manifest["data_sha256"], features=descriptor["features"], notes=cfg.get("notes", ""), tags=["catboost-baseline"],
-        extra={"anomaly_method": descriptor["anomaly_method"], "policy": policy, "mode": cfg.get("mode", "frozen"), "artifact_dir": str(directory)},
-        duration_sec=time.perf_counter() - started, runs_dir=directory.parent / "runs",
+        params=meta.get("params", {}), data_version=manifest["data_sha256"], features=descriptor["features"], notes=cfg.get("notes", ""), tags=["catboost-baseline"],
+        extra={"anomaly_method": descriptor["anomaly_method"], "policy": policy, "mode": cfg.get("mode", "frozen"), "cv": meta.get("cv"), "artifact_dir": str(directory)},
+        duration_sec=time.perf_counter() - started, runs_dir=runs_dir,
     )
     return {**descriptor, **metrics, "artifact_dir": directory.name}
 
@@ -249,16 +252,16 @@ def run_case(output: Path, data: pd.DataFrame, horizon: str, feature_set: str, m
 
     preds, _ = validate(
         data, pd.Timestamp(manifest["period"]["start"]), pd.Timestamp(manifest["period"]["end"]), horizon, scheduler=scheduler,
-        pretrain_fn=partial(fit_case, case=case, features=features, cleaner=cleaner),
+        pretrain_fn=partial(fit_case, case=case, features=features, cleaner=cleaner, cv={k: cfg[k] for k in ("cv_folds", "cv_share") if k in cfg}),
         model_cls=partial(OnlineModel, mode=cfg.get("online_mode", "recalibrate")), params=cfg.get("model_params"),
         final_model_path=case / "final.cbm", initial_train_cutoff=pd.Timestamp(manifest["initial_train_cutoff"]),
     )
     return case, preds
 
 
-def run(config: dict, data_path: str | Path, output_dir: str | Path, *, allow_test: bool = False) -> Path:
+def run(config: dict, data_path: str | Path, output_dir: str | Path, *, allow_test: bool = False, runs_dir: str | Path = RUNS_DIR) -> Path:
     """
-    Вход: config, data_path, output_dir - новая папка, allow_test
+    Вход: config, data_path, output_dir - новая папка, allow_test, runs_dir - журнал запусков (иначе experiments/runs)
     Выход: output_dir с manifest, comparison.json, report.md, папкой на каждый вариант CatBoost (горизонт x признаки x обработка аномалий)
            и константами baseline_up / baseline_prior; запускать только на удалённом ноутбуке для обучения
     """
@@ -283,10 +286,10 @@ def run(config: dict, data_path: str | Path, output_dir: str | Path, *, allow_te
                 if reference is None:
                     reference = preds.copy()
                     reference.attrs = {}
-                results.append(save_result(case, preds, policy, {"model": "catboost", "horizon": h, "features": feature_set, "anomaly_method": method}, manifest, started))
+                results.append(save_result(case, preds, policy, {"model": "catboost", "horizon": h, "features": feature_set, "anomaly_method": method}, manifest, started, Path(runs_dir)))
 
         for name, p in [("baseline_up", 1.0), ("baseline_prior", float(initial[f"target_dir_{h}"].mean()))]:
-            results.append(save_result(output / f"{name}_{h}", reference.assign(p_up=p), policy, {"model": name, "horizon": h, "features": "constant", "anomaly_method": "keep"}, manifest, time.perf_counter()))
+            results.append(save_result(output / f"{name}_{h}", reference.assign(p_up=p), policy, {"model": name, "horizon": h, "features": "constant", "anomaly_method": "keep"}, manifest, time.perf_counter(), Path(runs_dir)))
 
     save_json(output / "comparison.json", results)
     save_json(output / "manifest.json", {**manifest, "training_performed": True, "status": "completed"})

@@ -20,7 +20,7 @@ def test_experiment_persists_real_comparison_without_overwriting(tmp_path):
     config = dict(horizons=['1d'], start='2023-01-01', end='2023-01-20', split='val', mode='frozen',
                   feature_sets=['base', 'base+eda'], anomaly_methods=['keep'], train_window_months=None,
                   model_params={'iterations': 3, 'depth': 2, 'thread_count': 1}, trading_policy={})
-    output = run(config, source, tmp_path / 'result')
+    output = run(config, source, tmp_path / 'result', runs_dir=tmp_path / 'runs')
     rows = json.loads((output / 'comparison.json').read_text())
     assert {(r['model'], r['features']) for r in rows} == {('catboost', 'base'), ('catboost', 'base+eda'), ('baseline_up', 'constant'), ('baseline_prior', 'constant')}
     assert len({r['n_signals'] for r in rows}) == 1
@@ -28,4 +28,4 @@ def test_experiment_persists_real_comparison_without_overwriting(tmp_path):
     assert (output / 'catboost_1d_base_keep' / 'final.cbm').is_file()
     assert json.loads((output / 'manifest.json').read_text())['training_performed'] is True
     with pytest.raises(FileExistsError):
-        run(config, source, output)
+        run(config, source, output, runs_dir=tmp_path / 'runs')

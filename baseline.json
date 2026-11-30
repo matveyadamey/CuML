@@ -1,22 +1,37 @@
 {
-  "horizons": ["1d", "1w"],
+  "horizons": [
+    "1d",
+    "1w"
+  ],
   "start": "2023-01-01",
   "end": "2025-01-01",
   "split": "val",
   "mode": "frozen",
   "train_window_months": null,
-  "feature_sets": ["base", "base+eda"],
-  "anomaly_methods": ["keep", "winsorized"],
+  "feature_sets": [
+    "base",
+    "base+eda"
+  ],
+  "anomaly_methods": [
+    "keep",
+    "winsorized"
+  ],
   "anomaly_threshold": 3.5,
   "model_params": {
-    "iterations": 300,
-    "depth": 6,
-    "learning_rate": 0.05,
+    "iterations": 2000,
+    "depth": 3,
+    "learning_rate": 0.03,
+    "l2_leaf_reg": 10,
+    "bootstrap_type": "Bernoulli",
+    "subsample": 0.8,
+    "random_strength": 2,
     "loss_function": "Logloss",
     "random_seed": 42,
     "thread_count": 4,
     "task_type": "CPU"
   },
+  "cv_folds": 4,
+  "cv_share": 0.4,
   "online_mode": "recalibrate",
   "trading_policy": {
     "threshold": 0.6,
