@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "timestamp": "2026-11-30T13:25:50+03:00",
+  "author": "matveyadamey",
+  "model": "catboost",
+  "horizon": "1d",
+  "split": "val",
+  "data_version": "72cab430f29f84957faeec038c6138891a07eb30b11443437608cc7c74269534",
+  "features": "base",
+  "metrics": {
+    "roc_auc": 0.5276880705834129,
+    "accuracy": 0.5278331202236165,
+    "brier": 0.24888033153341482,
+    "log_loss": 0.690907893959016,
+    "ece": 0.012280313112898818,
+    "n_signals": 67258.0,
+    "n_trades": 2203.0,
+    "cumulative_profit": -92409.82134289254,
+    "cem": -41.94726343299707,
+    "enough_trades": 1.0,
+    "mean_profit_per_signal": -1.3739602923502414,
+    "profit_per_entry_notional": -0.002039970490989122,
+    "profit_per_turnover": -0.0010189459366899082,
+    "win_rate": 0.5374489332728098
+  },
+  "params": {
+    "iterations": 131,
+    "depth": 3,
+    "learning_rate": 0.03,
+    "l2_leaf_reg": 10,
+    "bootstrap_type": "Bernoulli",
+    "subsample": 0.8,
+    "random_strength": 2,
+    "loss_function": "Logloss",
+    "random_seed": 42,
+    "thread_count": 4,
+    "allow_writing_files": false,
+    "verbose": false,
+    "task_type": "CPU"
+  },
+  "notes": "Baseline: без комиссий CEM - прибыль виртуальных сделок, не доходность портфеля. Обучение только на удалённом ноутбуке.",
+  "tags": [
+    "catboost-baseline"
+  ],
+  "extra": {
+    "anomaly_method": "keep",
+    "policy": {
+      "threshold": 0.6,
+      "max_shares": 100.0,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0.0,
+      "slippage_bps": 0.0,
+      "max_notional": null
+    },
+    "mode": "frozen",
+    "cv": {
+      "folds": 4,
+      "share": 0.4,
+      "fold_iterations": [
+        130,
+        136,
+        80,
+        132
+      ]
+    },
+    "artifact_dir": "C:\\Users\\matve\\AppData\\Local\\Temp\\claude\\C--Users-matve-Documents-GitHub-ProjectML\\2bdb0b1a-be41-4bca-9b0a-c0e5c7d9ead2\\scratchpad\\val_cv2\\catboost_1d_base_keep"
+  },
+  "duration_sec": 25.57,
+  "git": {
+    "commit": "ab4ee856b284c25ec0bfe0bb3e91bfb21e936673",
+    "branch": "main",
+    "dirty": false
+  },
+  "env": {
+    "python": "3.12.3",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "packages": {
+      "numpy": "2.3.5",
+      "pandas": "2.3.3",
+      "sklearn": "1.9.1",
+      "catboost": "1.2.10"
+    }
+  }
+}

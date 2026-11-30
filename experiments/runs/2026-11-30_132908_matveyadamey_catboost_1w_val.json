@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "timestamp": "2026-11-30T13:29:08+03:00",
+  "author": "matveyadamey",
+  "model": "catboost",
+  "horizon": "1w",
+  "split": "val",
+  "data_version": "72cab430f29f84957faeec038c6138891a07eb30b11443437608cc7c74269534",
+  "features": "base+eda",
+  "metrics": {
+    "roc_auc": 0.5164022460503128,
+    "accuracy": 0.48491115774218385,
+    "brier": 0.2500267117863961,
+    "log_loss": 0.693200428145159,
+    "ece": 0.02888492308470297,
+    "n_signals": 66241.0,
+    "n_trades": 0.0,
+    "cumulative_profit": 0.0,
+    "cem": null,
+    "enough_trades": 0.0,
+    "mean_profit_per_signal": 0.0,
+    "profit_per_entry_notional": null,
+    "profit_per_turnover": null,
+    "win_rate": null
+  },
+  "params": {
+    "iterations": 18,
+    "depth": 3,
+    "learning_rate": 0.03,
+    "l2_leaf_reg": 10,
+    "bootstrap_type": "Bernoulli",
+    "subsample": 0.8,
+    "random_strength": 2,
+    "loss_function": "Logloss",
+    "random_seed": 42,
+    "thread_count": 4,
+    "allow_writing_files": false,
+    "verbose": false,
+    "task_type": "CPU"
+  },
+  "notes": "Baseline: без комиссий CEM - прибыль виртуальных сделок, не доходность портфеля. Обучение только на удалённом ноутбуке.",
+  "tags": [
+    "catboost-baseline"
+  ],
+  "extra": {
+    "anomaly_method": "winsorized",
+    "policy": {
+      "threshold": 0.6,
+      "max_shares": 100.0,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0.0,
+      "slippage_bps": 0.0,
+      "max_notional": null
+    },
+    "mode": "frozen",
+    "cv": {
+      "folds": 4,
+      "share": 0.4,
+      "fold_iterations": [
+        10,
+        26,
+        1,
+        48
+      ]
+    },
+    "artifact_dir": "C:\\Users\\matve\\AppData\\Local\\Temp\\claude\\C--Users-matve-Documents-GitHub-ProjectML\\2bdb0b1a-be41-4bca-9b0a-c0e5c7d9ead2\\scratchpad\\val_cv2\\catboost_1w_base_eda_winsorized"
+  },
+  "duration_sec": 23.89,
+  "git": {
+    "commit": "ab4ee856b284c25ec0bfe0bb3e91bfb21e936673",
+    "branch": "main",
+    "dirty": false
+  },
+  "env": {
+    "python": "3.12.3",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "packages": {
+      "numpy": "2.3.5",
+      "pandas": "2.3.3",
+      "sklearn": "1.9.1",
+      "catboost": "1.2.10"
+    }
+  }
+}

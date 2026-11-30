@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "timestamp": "2026-11-30T13:27:34+03:00",
+  "author": "matveyadamey",
+  "model": "baseline_up",
+  "horizon": "1d",
+  "split": "val",
+  "data_version": "72cab430f29f84957faeec038c6138891a07eb30b11443437608cc7c74269534",
+  "features": "constant",
+  "metrics": {
+    "roc_auc": 0.5,
+    "accuracy": 0.47271700020815366,
+    "brier": 0.5272829997918463,
+    "log_loss": 18.212131240779936,
+    "ece": 0.5272829997918463,
+    "n_signals": 67258.0,
+    "n_trades": 67258.0,
+    "cumulative_profit": -311659.2199999998,
+    "cem": -4.63378661274495,
+    "enough_trades": 1.0,
+    "mean_profit_per_signal": -4.63378661274495,
+    "profit_per_entry_notional": -0.00021369743287730846,
+    "profit_per_turnover": -0.00010686013430684339,
+    "win_rate": 0.47271700020815366
+  },
+  "params": {},
+  "notes": "Baseline: без комиссий CEM - прибыль виртуальных сделок, не доходность портфеля. Обучение только на удалённом ноутбуке.",
+  "tags": [
+    "catboost-baseline"
+  ],
+  "extra": {
+    "anomaly_method": "keep",
+    "policy": {
+      "threshold": 0.6,
+      "max_shares": 100.0,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0.0,
+      "slippage_bps": 0.0,
+      "max_notional": null
+    },
+    "mode": "frozen",
+    "cv": null,
+    "artifact_dir": "C:\\Users\\matve\\AppData\\Local\\Temp\\claude\\C--Users-matve-Documents-GitHub-ProjectML\\2bdb0b1a-be41-4bca-9b0a-c0e5c7d9ead2\\scratchpad\\val_cv2\\baseline_up_1d"
+  },
+  "duration_sec": 1.34,
+  "git": {
+    "commit": "ab4ee856b284c25ec0bfe0bb3e91bfb21e936673",
+    "branch": "main",
+    "dirty": false
+  },
+  "env": {
+    "python": "3.12.3",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "packages": {
+      "numpy": "2.3.5",
+      "pandas": "2.3.3",
+      "sklearn": "1.9.1",
+      "catboost": "1.2.10"
+    }
+  }
+}

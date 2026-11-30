@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "timestamp": "2026-11-30T13:24:43+03:00",
+  "author": "matveyadamey",
+  "model": "catboost",
+  "horizon": "1w",
+  "split": "val",
+  "data_version": "72cab430f29f84957faeec038c6138891a07eb30b11443437608cc7c74269534",
+  "features": "base",
+  "metrics": {
+    "roc_auc": 0.5162178805627444,
+    "accuracy": 0.5118129255295059,
+    "brier": 0.2499599478165937,
+    "log_loss": 0.6930670758009528,
+    "ece": 0.010542522008628607,
+    "n_signals": 66241.0,
+    "n_trades": 0.0,
+    "cumulative_profit": 0.0,
+    "cem": null,
+    "enough_trades": 0.0,
+    "mean_profit_per_signal": 0.0,
+    "profit_per_entry_notional": null,
+    "profit_per_turnover": null,
+    "win_rate": null
+  },
+  "params": {
+    "iterations": 1,
+    "depth": 3,
+    "learning_rate": 0.03,
+    "l2_leaf_reg": 10,
+    "bootstrap_type": "Bernoulli",
+    "subsample": 0.8,
+    "random_strength": 2,
+    "loss_function": "Logloss",
+    "random_seed": 42,
+    "thread_count": 4,
+    "allow_writing_files": false,
+    "verbose": false,
+    "task_type": "CPU",
+    "val_share": 0.2
+  },
+  "notes": "Веса по общей метке, глубина 3, l2 10, ранняя остановка по одной отложенной доле 20% train; заменено выбором по 4 фолдам",
+  "tags": [
+    "catboost-baseline",
+    "single-holdout"
+  ],
+  "extra": {
+    "anomaly_method": "keep",
+    "mode": "frozen"
+  },
+  "duration_sec": null,
+  "git": {
+    "commit": "ab4ee856b284c25ec0bfe0bb3e91bfb21e936673",
+    "branch": "main",
+    "dirty": false
+  },
+  "env": {
+    "python": "3.12.3",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "packages": {}
+  }
+}

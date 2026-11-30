@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "timestamp": "2026-11-30T13:24:44+03:00",
+  "author": "matveyadamey",
+  "model": "catboost",
+  "horizon": "1d",
+  "split": "cv",
+  "data_version": "72cab430f29f84957faeec038c6138891a07eb30b11443437608cc7c74269534",
+  "features": "base",
+  "metrics": {
+    "roc_auc": 0.5333,
+    "log_loss": 0.689,
+    "brier": 0.2479
+  },
+  "params": {
+    "depth": 6,
+    "learning_rate": 0.05,
+    "weights": true,
+    "early_stopping": true,
+    "iterations": 12
+  },
+  "notes": "Сетка против переобучения, вариант C +веса+остановка: метрики - внутренняя валидация (последние 20% train), val и train - в extra",
+  "tags": [
+    "overfit-grid"
+  ],
+  "extra": {
+    "variant": "C +веса+остановка",
+    "train": {
+      "auc": 0.5812,
+      "ll": 0.6875,
+      "brier": 0.2472
+    },
+    "val": {
+      "auc": 0.5136,
+      "ll": 0.6923,
+      "brier": 0.2496
+    }
+  },
+  "duration_sec": null,
+  "git": {
+    "commit": "ab4ee856b284c25ec0bfe0bb3e91bfb21e936673",
+    "branch": "main",
+    "dirty": false
+  },
+  "env": {
+    "python": "3.12.3",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "packages": {}
+  }
+}

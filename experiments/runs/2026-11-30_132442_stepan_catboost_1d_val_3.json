@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "timestamp": "2026-11-30T13:24:42+03:00",
+  "author": "stepan",
+  "model": "catboost",
+  "horizon": "1d",
+  "split": "val",
+  "data_version": "72cab430f29f84957faeec038c6138891a07eb30b11443437608cc7c74269534",
+  "features": "base+eda",
+  "metrics": {
+    "roc_auc": 0.5222881628605623,
+    "accuracy": 0.5255285616580927,
+    "brier": 0.27079067661902806,
+    "log_loss": 0.744839520049788,
+    "ece": 0.12205398900091274,
+    "n_signals": 67258.0,
+    "n_trades": 40957.0,
+    "cumulative_profit": 226821.0236198093,
+    "cem": 5.538028264272513,
+    "enough_trades": 1.0,
+    "mean_profit_per_signal": 3.372402147251023,
+    "profit_per_entry_notional": 0.0005820473195429763,
+    "profit_per_turnover": 0.00029102072706293147,
+    "win_rate": 0.5256976829357619
+  },
+  "params": {
+    "iterations": 300,
+    "depth": 6,
+    "learning_rate": 0.05,
+    "loss_function": "Logloss",
+    "random_seed": 42,
+    "thread_count": 4,
+    "task_type": "GPU"
+  },
+  "notes": "Прогон Степана на GPU 29.11.2026: 300 деревьев глубины 6, без весов и ранней остановки; перенесён из experiments/baseline-val",
+  "tags": [
+    "catboost-baseline",
+    "stepan-gpu"
+  ],
+  "extra": {
+    "anomaly_method": "winsorized",
+    "mode": "frozen"
+  },
+  "duration_sec": null,
+  "git": {
+    "commit": "ab4ee856b284c25ec0bfe0bb3e91bfb21e936673",
+    "branch": "main",
+    "dirty": false
+  },
+  "env": {
+    "python": "3.12.3",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "packages": {}
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "timestamp": "2026-11-30T13:24:43+03:00",
+  "author": "matveyadamey",
+  "model": "catboost",
+  "horizon": "1d",
+  "split": "val",
+  "data_version": "72cab430f29f84957faeec038c6138891a07eb30b11443437608cc7c74269534",
+  "features": "base+eda",
+  "metrics": {
+    "roc_auc": 0.532521939289954,
+    "accuracy": 0.5278777245829492,
+    "brier": 0.24873541242514308,
+    "log_loss": 0.6906086529341363,
+    "ece": 0.016759496809444975,
+    "n_signals": 67258.0,
+    "n_trades": 778.0,
+    "cumulative_profit": -32924.75028294771,
+    "cem": -42.31973044080682,
+    "enough_trades": 1.0,
+    "mean_profit_per_signal": -0.4895291308535447,
+    "profit_per_entry_notional": -0.0023538768183447413,
+    "profit_per_turnover": -0.0011755548535131817,
+    "win_rate": 0.5449871465295629
+  },
+  "params": {
+    "iterations": 67,
+    "depth": 3,
+    "learning_rate": 0.03,
+    "l2_leaf_reg": 10,
+    "bootstrap_type": "Bernoulli",
+    "subsample": 0.8,
+    "random_strength": 2,
+    "loss_function": "Logloss",
+    "random_seed": 42,
+    "thread_count": 4,
+    "allow_writing_files": false,
+    "verbose": false,
+    "task_type": "CPU",
+    "val_share": 0.2
+  },
+  "notes": "Веса по общей метке, глубина 3, l2 10, ранняя остановка по одной отложенной доле 20% train; заменено выбором по 4 фолдам",
+  "tags": [
+    "catboost-baseline",
+    "single-holdout"
+  ],
+  "extra": {
+    "anomaly_method": "keep",
+    "mode": "frozen"
+  },
+  "duration_sec": null,
+  "git": {
+    "commit": "ab4ee856b284c25ec0bfe0bb3e91bfb21e936673",
+    "branch": "main",
+    "dirty": false
+  },
+  "env": {
+    "python": "3.12.3",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "packages": {}
+  }
+}
