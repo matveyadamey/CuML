@@ -1,0 +1,43 @@
+{
+  "kind": "verbatim historical native model artifact archive",
+  "source_machine": "DESKTOP-MD09P0K",
+  "source_execution_provenance": {
+    "original_git_commit": "unknown",
+    "original_source_identity": "unverified against executed remote code; see parent manifest.json",
+    "original_environment": "unknown; inspection used existing absolute venv only",
+    "input_sha256": "unknown",
+    "original_fit_timestamps": "unknown in saved files",
+    "inspection": "existing native CatBoost files loaded read-only to inspect native metadata/tree count; no fit, prediction or dataset read",
+    "remote_python_executable": "C:\\ml\\CuML-baseline-20261129\\.venv\\Scripts\\python.exe",
+    "remote_python_guard": "sys.executable matched exact absolute executable and sys.prefix != sys.base_prefix"
+  },
+  "files": [
+    {"file":"compare_1d_frozen.cbm","role":"final frozen model","source":"C:/ml/walkforward-experiment/results/1d/frozen/catboost_1d.cbm","bytes":349776,"sha256":"f0fae95be36d3484e7577e77bead03688b9eec3957c3df4c71609c21e9323fce","horizon":"1d","trees":300,"features":120,"device":"GPU","metadata_file":"compare_1d_frozen.json"},
+    {"file":"compare_1d_frozen.json","role":"verbatim adjacent pretrain sidecar; no preprocessing state","source":"C:/ml/walkforward-experiment/results/1d/frozen/catboost_1d.json","bytes":3003,"sha256":"4b67836288091bfce11bc94d682203a58c1152ca05344dabdec30c38e2e999ca"},
+    {"file":"compare_1d_refit_6_final.cbm","role":"final refit model","source":"C:/ml/walkforward-experiment/results/1d/refit_6/refit_final/catboost_1d.cbm","bytes":349768,"sha256":"4b0b36e90a3d85c9a6a671f1f59e648dc7679606b2b582e71841161c139832bc","horizon":"1d","trees":300,"features":120,"device":"GPU","metadata_file":"compare_1d_refit_6_final.json"},
+    {"file":"compare_1d_refit_6_final.json","role":"verbatim adjacent pretrain sidecar; no preprocessing state","source":"C:/ml/walkforward-experiment/results/1d/refit_6/refit_final/catboost_1d.json","bytes":3003,"sha256":"4b67836288091bfce11bc94d682203a58c1152ca05344dabdec30c38e2e999ca"},
+    {"file":"compare_1d_refit_12_final.cbm","role":"final refit model","source":"C:/ml/walkforward-experiment/results/1d/refit_12/refit_final/catboost_1d.cbm","bytes":349776,"sha256":"c865925f5c31893fb3b67dda80ea169522241b74a78ecda8b63148908d4fb182","horizon":"1d","trees":300,"features":120,"device":"GPU","metadata_file":"compare_1d_refit_12_final.json"},
+    {"file":"compare_1d_refit_12_final.json","role":"verbatim adjacent pretrain sidecar; no preprocessing state","source":"C:/ml/walkforward-experiment/results/1d/refit_12/refit_final/catboost_1d.json","bytes":3003,"sha256":"4b67836288091bfce11bc94d682203a58c1152ca05344dabdec30c38e2e999ca"},
+    {"file":"auc_1d_winner_final.cbm","role":"winner final refit","source":"C:/ml/walkforward-auc-experiment/results/1d/winner_final/catboost_1d.cbm","bytes":40688,"sha256":"48c1b8f932da4cea93179510a7805ab5e23a80905207712d2c3fbc1b42cc8c59","horizon":"1d","trees":25,"features":120,"depth":6,"learning_rate":0.05,"device":"CPU","metadata_file":"auc_1d_winner_final.json"},
+    {"file":"auc_1d_winner_final.json","role":"verbatim adjacent pretrain sidecar; no preprocessing state","source":"C:/ml/walkforward-auc-experiment/results/1d/winner_final/catboost_1d.json","bytes":2981,"sha256":"d1a894d14d208c5e538af4236a4afe0043e3654fc9adbf1b899c59222922447f"},
+    {"file":"optuna_1d_winner_final.cbm","role":"final 12-block continuation model; no adjacent JSON sidecar existed","source":"C:/ml/walkforward-optuna-experiment/results/1d/winner_final.cbm","bytes":397472,"sha256":"81dff13b7d4f0d401cd1d52c8923b993c5a9d8b10dbbee09697a6a80bbc013d8","horizon":"1d","total_trees":916,"native_final_update_iterations":76,"depth":4,"learning_rate":0.09819988906,"features":120,"device":"CPU","metadata_file":null},
+    {"file":"compare_1w_frozen.cbm","role":"final frozen model","source":"C:/ml/walkforward-experiment/results/1w/frozen/catboost_1w.cbm","bytes":349600,"sha256":"08513c8bf6c277c545a1fc5acd880fe76917b4896dc6c386050049fb2b9480ef","horizon":"1w","trees":300,"features":120,"device":"GPU","metadata_file":"compare_1w_frozen.json"},
+    {"file":"compare_1w_frozen.json","role":"verbatim adjacent pretrain sidecar; no preprocessing state","source":"C:/ml/walkforward-experiment/results/1w/frozen/catboost_1w.json","bytes":3003,"sha256":"7612b2e4cc79a30646a59d4de496181289df88e83bbf17fe37aed91278a30633"},
+    {"file":"compare_1w_refit_6_final.cbm","role":"final refit model","source":"C:/ml/walkforward-experiment/results/1w/refit_6/refit_final/catboost_1w.cbm","bytes":349592,"sha256":"dc348e43162418ccb8faefde5d6d2351db528258417ea864b4e1cfb5803afa60","horizon":"1w","trees":300,"features":120,"device":"GPU","metadata_file":"compare_1w_refit_6_final.json"},
+    {"file":"compare_1w_refit_6_final.json","role":"verbatim adjacent pretrain sidecar; no preprocessing state","source":"C:/ml/walkforward-experiment/results/1w/refit_6/refit_final/catboost_1w.json","bytes":3003,"sha256":"7612b2e4cc79a30646a59d4de496181289df88e83bbf17fe37aed91278a30633"},
+    {"file":"compare_1w_refit_12_final.cbm","role":"final refit model","source":"C:/ml/walkforward-experiment/results/1w/refit_12/refit_final/catboost_1w.cbm","bytes":349600,"sha256":"936d0429798f45f4343eb81c00ce68a6d9138f605dab2af879563d9200835108","horizon":"1w","trees":300,"features":120,"device":"GPU","metadata_file":"compare_1w_refit_12_final.json"},
+    {"file":"compare_1w_refit_12_final.json","role":"verbatim adjacent pretrain sidecar; no preprocessing state","source":"C:/ml/walkforward-experiment/results/1w/refit_12/refit_final/catboost_1w.json","bytes":3003,"sha256":"7612b2e4cc79a30646a59d4de496181289df88e83bbf17fe37aed91278a30633"},
+    {"file":"auc_1w_winner_final.cbm","role":"winner final refit","source":"C:/ml/walkforward-auc-experiment/results/1w/winner_final/catboost_1w.cbm","bytes":40696,"sha256":"29afba4c54635d217e4c78a15feab36dcaad64b58233ffbe246978ec78d074b5","horizon":"1w","trees":25,"features":120,"depth":6,"learning_rate":0.05,"device":"CPU","metadata_file":"auc_1w_winner_final.json"},
+    {"file":"auc_1w_winner_final.json","role":"verbatim adjacent pretrain sidecar; no preprocessing state","source":"C:/ml/walkforward-auc-experiment/results/1w/winner_final/catboost_1w.json","bytes":2981,"sha256":"51f8944a75502c59cb805924181f05a0a959f0cf832da9d6836e11a4cdbf9abf"},
+    {"file":"optuna_1w_winner_final.cbm","role":"final 12-block continuation model; no adjacent JSON sidecar existed","source":"C:/ml/walkforward-optuna-experiment/results/1w/winner_final.cbm","bytes":267720,"sha256":"6556cf43cf4cee5ef072ad498d1eed41c14c895cfe7ec66216b98b166e2a0d9e","horizon":"1w","total_trees":299,"native_final_update_iterations":15,"depth":5,"learning_rate":0.01286308933,"features":120,"device":"CPU","metadata_file":null}
+  ],
+  "limitations": [
+    "All compare and AUC sidecars contain keys features, format_version, horizon, model_type, n_rows, params, train_end, train_start; none contains cleaner/preprocessing state.",
+    "Optuna winner_final.cbm has 120 native CatBoost feature names but no adjacent JSON/schema/preprocessing artifact. No synthetic sidecar was created.",
+    "Compare continuation final files are absent; saved initial 300-tree models do not represent final continue_6/continue_12 model state and are intentionally omitted.",
+    "AUC CV fold candidate files and Optuna winner_base intermediate checkpoints were inspected but excluded from this final-only archive.",
+    "Baseline final artifacts are separate and are not duplicated in this history archive or weight staging bundle.",
+    "This archive preserves original outputs only; it does not make the old cleaner/prediction path compatible with the corrected protocol or assert original execution commit, input dataset hash, or runtime environment."
+  ],
+  "staged_copy_sha256_check": "All 10 CBM and eight existing adjacent JSON copies were copied from staging and their hashes compared to remote read-only inventory."
+}

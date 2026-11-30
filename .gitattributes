@@ -7,3 +7,5 @@ experiments/walkforward-history/results.json -text
 experiments/walkforward-history/results_auc.json -text
 experiments/walkforward-history/results_optuna_1d.json -text
 experiments/walkforward-history/results_optuna_1w.json -text
+experiments/walkforward-history/weights/*.cbm -text
+experiments/walkforward-history/weights/*.json -text
