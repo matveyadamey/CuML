@@ -25,3 +25,4 @@ models/
 artifacts/
 catboost_info/
 *.cbm
+!experiments/walkforward-history/weights/*.cbm
