@@ -5,8 +5,6 @@ import pytest
 
 from src.pipeline import run
 
-pytestmark = pytest.mark.training
-
 
 def test_experiment_persists_real_comparison_without_overwriting(tmp_path):
     rows = []

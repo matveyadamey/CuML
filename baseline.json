@@ -27,5 +27,5 @@
     "slippage_bps": 0.0,
     "max_notional": null
   },
-  "notes": "Baseline protocol. Zero costs = gross virtual profit only, not portfolio return. Run training only on the SSH laptop after final dataset handoff."
+  "notes": "Baseline: без комиссий CEM - прибыль виртуальных сделок, не доходность портфеля. Обучение только на удалённом ноутбуке."
 }

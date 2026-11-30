@@ -1,4 +1,4 @@
-import datetime as _dt
+import datetime as dt
 import getpass
 import json
 import math
@@ -16,7 +16,7 @@ RUNS_DIR = REPO_ROOT / "experiments" / "runs"
 
 HORIZONS = {"1d", "1w"}
 SPLITS = {"cv", "val", "test"}
-_TRACKED_PACKAGES = ("numpy", "pandas", "sklearn", "lightgbm", "catboost", "xgboost", "torch", "torch_geometric", "shap")
+PACKAGES = ("numpy", "pandas", "sklearn", "lightgbm", "catboost", "xgboost", "torch", "torch_geometric", "shap")
 
 
 def log_run(
@@ -36,29 +36,24 @@ def log_run(
 ) -> Path:
     """
     Вход: model, horizon - 1d | 1w, split - cv | val | test, metrics - {имя: число}, params,
-          data_version (иначе DATA_VERSION), author (иначе PROJECT_AUTHOR → git user.name → пользователь ОС),
+          data_version (иначе DATA_VERSION), author (иначе PROJECT_AUTHOR -> git user.name -> пользователь ОС),
           features - группа или список колонок, notes, tags, extra, duration_sec, runs_dir
-    Выход: путь к JSON запуска в experiments/runs/
+    Выход: путь к JSON запуска в experiments/runs/; предупреждения при логировании test, без data_version и с незакоммиченным кодом
     """
-    if horizon not in HORIZONS:
-        raise ValueError(f"horizon={horizon!r}, ожидается один из {sorted(HORIZONS)}")
-    if split not in SPLITS:
-        raise ValueError(f"split={split!r}, ожидается один из {sorted(SPLITS)}")
-    if not metrics:
-        raise ValueError("metrics пустой - нечего логировать")
-    if split == "test":
-        warnings.warn("Логируете метрики на test. По договорённости test используется один раз - для финальной оценки уже выбранной модели.", stacklevel=2)
+    if horizon not in HORIZONS or split not in SPLITS or not metrics:
+        raise ValueError(f"нужны horizon из {sorted(HORIZONS)}, split из {sorted(SPLITS)} и непустые metrics")
 
-    data_version = data_version or os.environ.get("DATA_VERSION")
-    if not data_version:
-        warnings.warn("data_version не указан (ни аргументом, ни через DATA_VERSION) - результат нельзя будет привязать к версии датасета.", stacklevel=2)
-        data_version = "unknown"
-
-    now = _dt.datetime.now().astimezone()
-    author = author or _default_author()
-    git = _git_info()
-    if git.get("dirty"):
-        warnings.warn("В рабочей копии есть незакоммиченные изменения: коммит в логе не полностью описывает код этого запуска.", stacklevel=2)
+    now = dt.datetime.now().astimezone()
+    author = author or default_author()
+    data_version = data_version or os.environ.get("DATA_VERSION") or "unknown"
+    git = git_info()
+    for cond, msg in [
+        (split == "test", "логируете test: по договорённости он используется один раз, для финальной оценки выбранной модели"),
+        (data_version == "unknown", "data_version не указан: результат не привязан к версии датасета"),
+        (git["dirty"], "есть незакоммиченные изменения: коммит в логе не полностью описывает код запуска"),
+    ]:
+        if cond:
+            warnings.warn(msg, stacklevel=2)
 
     record = {
         "schema_version": 1,
@@ -69,50 +64,60 @@ def log_run(
         "split": split,
         "data_version": data_version,
         "features": features,
-        "metrics": {k: _to_float(k, v) for k, v in metrics.items()},
-        "params": _jsonable(dict(params or {})),
+        "metrics": {k: to_float(k, v) for k, v in metrics.items()},
+        "params": jsonable(dict(params or {})),
         "notes": notes,
         "tags": list(tags or []),
-        "extra": _jsonable(dict(extra or {})),
+        "extra": jsonable(dict(extra or {})),
         "duration_sec": None if duration_sec is None else round(float(duration_sec), 2),
         "git": git,
-        "env": {"python": platform.python_version(), "platform": platform.platform(), "packages": _package_versions()},
+        "env": {"python": platform.python_version(), "platform": platform.platform(), "packages": package_versions()},
     }
-
-    out_dir = Path(runs_dir) if runs_dir else RUNS_DIR
-    out_dir.mkdir(parents=True, exist_ok=True)
-    stem = "_".join(_slug(x) for x in (now.strftime("%Y-%m-%d_%H%M%S"), author, model, horizon, split))
-    path = out_dir / f"{stem}.json"
-    i = 2
-    while path.exists():
-        path = out_dir / f"{stem}_{i}.json"
-        i += 1
+    path = free_path(Path(runs_dir or RUNS_DIR), "_".join(slug(x) for x in (now.strftime("%Y-%m-%d_%H%M%S"), author, model, horizon, split)))
     path.write_text(json.dumps(record, ensure_ascii=False, indent=2), encoding="utf-8")
+
     return path
 
 
 def load_runs(runs_dir: str | Path | None = None) -> list[dict]:
     """
-    Вход: runs_dir (по умолчанию experiments/runs/)
-    Выход: список запусков, битые файлы пропускаются с предупреждением
+    Вход: runs_dir (иначе experiments/runs/)
+    Выход: список запусков с _file - именем файла; битые файлы пропускаются с предупреждением
     """
     runs = []
     for p in sorted(Path(runs_dir or RUNS_DIR).glob("*.json")):
         try:
-            rec = json.loads(p.read_text(encoding="utf-8"))
+            runs.append({**json.loads(p.read_text(encoding="utf-8")), "_file": p.name})
         except (json.JSONDecodeError, UnicodeDecodeError) as e:
-            warnings.warn(f"Пропускаю {p.name}: {e}")
-            continue
-        rec["_file"] = p.name
-        runs.append(rec)
+            warnings.warn(f"пропускаю {p.name}: {e}")
     return runs
 
 
-def _default_author() -> str:
-    return os.environ.get("PROJECT_AUTHOR") or _run_git("config", "user.name") or getpass.getuser()
+def free_path(out_dir: Path, stem: str) -> Path:
+    """
+    Вход: out_dir, stem - имя файла без расширения
+    Выход: out_dir/stem.json или stem_2.json, stem_3.json ... - первый несуществующий; out_dir создаётся
+    """
+    out_dir.mkdir(parents=True, exist_ok=True)
+    path, i = out_dir / f"{stem}.json", 2
+    while path.exists():
+        path, i = out_dir / f"{stem}_{i}.json", i + 1
+    return path
 
 
-def _run_git(*args: str) -> str | None:
+def default_author() -> str:
+    """
+    Вход: -
+    Выход: PROJECT_AUTHOR, иначе git user.name, иначе пользователь ОС
+    """
+    return os.environ.get("PROJECT_AUTHOR") or run_git("config", "user.name") or getpass.getuser()
+
+
+def run_git(*args: str) -> str | None:
+    """
+    Вход: args - аргументы git
+    Выход: вывод команды в корне репозитория или None, если git недоступен или команда упала
+    """
     try:
         out = subprocess.run(["git", *args], cwd=REPO_ROOT, capture_output=True, text=True, timeout=10)
     except (OSError, subprocess.SubprocessError):
@@ -120,53 +125,68 @@ def _run_git(*args: str) -> str | None:
     return out.stdout.strip() if out.returncode == 0 else None
 
 
-def _git_info() -> dict:
-    commit = _run_git("rev-parse", "HEAD")
+def git_info() -> dict:
+    """
+    Вход: -
+    Выход: {commit, branch, dirty - есть ли незакоммиченные изменения отслеживаемых файлов}; вне git - None
+    """
+    commit = run_git("rev-parse", "HEAD")
     if commit is None:
         return {"commit": None, "branch": None, "dirty": None}
-    status = _run_git("status", "--porcelain", "--untracked-files=no")
-    return {"commit": commit, "branch": _run_git("rev-parse", "--abbrev-ref", "HEAD"), "dirty": bool(status)}
+    return {"commit": commit, "branch": run_git("rev-parse", "--abbrev-ref", "HEAD"), "dirty": bool(run_git("status", "--porcelain", "--untracked-files=no"))}
 
 
-def _to_float(name: str, value: Any) -> float | None:
+def to_float(name: str, value: Any) -> float | None:
+    """
+    Вход: name - имя метрики, value
+    Выход: float; None для None, NaN и inf (с предупреждением); не число - TypeError
+    """
     if value is None:
         return None
     try:
         x = float(value)
     except (TypeError, ValueError):
-        raise TypeError(f"Метрика {name!r} должна быть числом, получено {type(value).__name__}")
+        raise TypeError(f"метрика {name!r} должна быть числом, получено {type(value).__name__}")
     if math.isnan(x) or math.isinf(x):
-        warnings.warn(f"Метрика {name!r} = {x}", stacklevel=3)
+        warnings.warn(f"метрика {name!r} = {x}", stacklevel=3)
         return None
     return x
 
 
-def _jsonable(obj: Any) -> Any:
+def jsonable(obj: Any) -> Any:
     """
     Вход: obj - словари, списки, numpy-типы, пути и т.п.
-    Выход: то же, приведённое к JSON-совместимым типам
+    Выход: то же, приведённое к JSON-совместимым типам; NaN и inf - None
     """
     if isinstance(obj, Mapping):
-        return {str(k): _jsonable(v) for k, v in obj.items()}
+        return {str(k): jsonable(v) for k, v in obj.items()}
     if isinstance(obj, (list, tuple, set)):
-        return [_jsonable(v) for v in obj]
+        return [jsonable(v) for v in obj]
     if obj is None or isinstance(obj, (bool, int, str)):
         return obj
     if isinstance(obj, float):
         return None if math.isnan(obj) or math.isinf(obj) else obj
     if hasattr(obj, "item") and callable(obj.item):
         try:
-            return _jsonable(obj.item())
+            return jsonable(obj.item())
         except (ValueError, TypeError):
             pass
     if hasattr(obj, "tolist"):
-        return _jsonable(obj.tolist())
+        return jsonable(obj.tolist())
     return str(obj)
 
 
-def _package_versions() -> dict:
-    return {name: getattr(sys.modules[name], "__version__", "?") for name in _TRACKED_PACKAGES if name in sys.modules}
+def package_versions() -> dict:
+    """
+    Вход: -
+    Выход: версии уже импортированных пакетов из PACKAGES
+    """
+    return {name: getattr(sys.modules[name], "__version__", "?") for name in PACKAGES if name in sys.modules}
 
 
-def _slug(s: str) -> str:
+def slug(s: str) -> str:
+    """
+    Вход: s
+    Выход: s, пригодная для имени файла
+    """
     return re.sub(r"[^\w\-.]+", "-", str(s), flags=re.UNICODE).strip("-") or "x"

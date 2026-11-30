@@ -34,12 +34,8 @@ class Scheduler:
         Выход: шаги по возрастанию времени, первый - pretrain
         """
         t, end = pd.Timestamp(start), pd.Timestamp(end)
-        if pd.isna(t) or pd.isna(end) or t >= end:
-            raise ValueError("Expected a nonempty [start, end) interval")
-        for name in ("retrain_every", "pretrain_window", "update_every"):
-            offset = getattr(self, name)
-            if offset is not None and t + offset <= t:
-                raise ValueError(f"{name} must advance time")
+        if any(x is not None and t + x <= t for x in (self.retrain_every, self.pretrain_window, self.update_every)):
+            raise ValueError("интервалы шедулера должны быть положительными")
 
         while t < end:
             yield Step(t, "pretrain", None if self.pretrain_window is None else t - self.pretrain_window)

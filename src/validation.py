@@ -2,7 +2,6 @@ import pickle
 from pathlib import Path
 from typing import Callable
 
-import numpy as np
 import pandas as pd
 
 from .data import Horizon, evaluable_mask, label_known_at, prepare, target_column, trainable_mask
@@ -12,91 +11,86 @@ from .pretrain import pretrain
 from .scheduler import Scheduler
 
 
+def prediction_frame(chunk: pd.DataFrame, p_up: pd.Series, horizon: Horizon, step_time: pd.Timestamp, eligible: pd.Series) -> pd.DataFrame:
+    """
+    Вход: chunk - свечи шага после build_labels(), p_up - прогнозы, horizon, step_time - время шага, eligible - маска оценки
+    Выход: ticker, begin, observation_time, p_up, target, step_time, target_known_at, entry_price, exit_price, eligible
+    """
+    return pd.DataFrame({
+        "ticker": chunk["ticker"],
+        "begin": chunk["begin"],
+        "observation_time": chunk["observation_time"],
+        "p_up": p_up,
+        "target": chunk[target_column(horizon)],
+        "step_time": step_time,
+        "target_known_at": chunk[f"target_known_at_{horizon}"],
+        "entry_price": chunk["close"],
+        "exit_price": chunk[f"target_price_{horizon}"],
+        "eligible": eligible,
+    })
+
+
 def validate(
     df: pd.DataFrame,
     start: pd.Timestamp,
     end: pd.Timestamp,
     horizon: Horizon,
     scheduler: Scheduler | None = None,
-    pretrain_fn=pretrain,
-    model_cls=OnlineModel,
+    pretrain_fn: Callable[[pd.DataFrame, Horizon, dict | None], Path] = pretrain,
+    model_cls: Callable[[Path], OnlineModel] = OnlineModel,
     params: dict | None = None,
     *,
-    train_filter: Callable[[pd.DataFrame], pd.DataFrame] | None = None,
     final_model_path: str | Path | None = None,
     initial_train_cutoff: pd.Timestamp | None = None,
 ) -> tuple[pd.DataFrame, dict[str, float | None]]:
-    """Replay [start,end) by candle observation time, fitting only mature labels.
-
-    The caller binds model paths and feature lists through pretrain_fn/model_cls.
-    Test-period prices and target columns never reach the prediction input.
-    Outcomes maturing after end are pending, not silently scored.
+    """
+    Вход: df после build_labels(), [start, end), horizon, scheduler, pretrain_fn, model_cls, params,
+          final_model_path - куда сохранить итоговую модель, initial_train_cutoff - граница первого обучения, если раньше start
+    Шаг pretrain: model = model_cls(pretrain_fn(строки с таргетом, известным к t, в окне scheduler.pretrain_window, horizon, params))
+    Шаг update: model.update(строк, чей таргет стал известен с прошлого шага)
+    После шага: predict_proba без колонок target_* для свечей, закрывшихся в [t, t_next)
+    Выход: прогнозы (ticker, begin, observation_time, p_up, target, step_time, target_known_at, entry_price, exit_price, eligible)
+           с attrs["training_events"], compute_metrics по eligible - таргет известен до end
     """
     df = prepare(df)
     start, end = pd.Timestamp(start), pd.Timestamp(end)
-    schedule = scheduler or Scheduler()
-    steps = list(schedule.steps(start, end))
-    close = df['observation_time']
-    target = target_column(horizon)
-    future_columns = [c for c in df if c.startswith('target_')]
-    label_times = label_known_at(df, horizon)
-    eligible = evaluable_mask(df, horizon, now=end) & (label_times <= end)
-    preds, events = [], []
-    model = None
+    sched = scheduler or Scheduler()
+    steps = list(sched.steps(start, end))
+    close = df["observation_time"]
+    future = [c for c in df if c.startswith("target_")]
+    known_at = label_known_at(df, horizon)
+    eligible = evaluable_mask(df, horizon, now=end) & (known_at <= end)
+    preds, events, model = [], [], None
+
     for step, t_next in zip(steps, [s.time for s in steps[1:]] + [end]):
-        fit_time = step.time
-        if model is None and initial_train_cutoff is not None:
-            fit_time = min(step.time, pd.Timestamp(initial_train_cutoff))
-        known = trainable_mask(df, fit_time, horizon)
-        if step.action == 'pretrain':
-            window_start = None if schedule.pretrain_window is None else fit_time - schedule.pretrain_window
-            mask = known if window_start is None else known & (close >= window_start)
-            train = df.loc[mask]
-            available_rows = len(train)
-            if train_filter is not None:
-                train = train_filter(train)
-            if train.empty:
-                raise ValueError(f'No mature training labels at {step.time} for {horizon}')
-            print(f'pretrain {step.time.isoformat()} {horizon}: {len(train)} rows', flush=True)
+        t = min(step.time, pd.Timestamp(initial_train_cutoff)) if model is None and initial_train_cutoff is not None else step.time
+        known = trainable_mask(df, t, horizon)
+        if step.action == "pretrain":
+            train = df[known if sched.pretrain_window is None else known & (close >= t - sched.pretrain_window)]
+            print(f"pretrain {step.time.isoformat()} {horizon}: {len(train)} rows", flush=True)
             model = model_cls(pretrain_fn(train, horizon, params))
-            event = {'time': step.time.isoformat(), 'action': 'pretrain',
-                     'available_rows': available_rows, 'used_rows': len(train)}
+            events.append({"time": step.time.isoformat(), "action": "pretrain", "available_rows": len(train), "used_rows": len(train)})
         else:
-            new = df.loc[known & ~known_prev]
+            new = df[known & ~known_prev]
             model.update(new)
-            event = {'time': step.time.isoformat(), 'action': 'update', 'new_rows': len(new)}
-        events.append(event)
+            events.append({"time": step.time.isoformat(), "action": "update", "new_rows": len(new)})
         known_prev = known
 
-        # Each timestamp is predicted once, AFTER the action at its left boundary.
-        chunk = df.loc[(close >= step.time) & (close < t_next)]
-        if chunk.empty:
-            continue
-        probabilities = np.asarray(model.predict_proba(chunk.drop(columns=future_columns)), dtype=float)
-        if probabilities.shape != (len(chunk),) or not np.isfinite(probabilities).all() or not ((probabilities >= 0) & (probabilities <= 1)).all():
-            raise ValueError('Model must return one finite probability in [0,1] per input row')
-        preds.append(pd.DataFrame({
-            'ticker': chunk['ticker'], 'begin': chunk['begin'],
-            'observation_time': close.loc[chunk.index], 'p_up': probabilities,
-            'target': chunk[target], 'step_time': step.time,
-            'target_known_at': label_times.loc[chunk.index],
-            'entry_price': chunk['close'], 'exit_price': chunk[f'target_price_{horizon}'],
-            'eligible': eligible.loc[chunk.index],
-        }))
-    if not preds:
-        raise ValueError('No observed candles in the requested evaluation period')
-    predictions = pd.concat(preds, ignore_index=True).sort_values(
-        ['observation_time', 'ticker'], kind='stable').reset_index(drop=True)
-    ok = predictions['eligible']
-    metrics = compute_metrics(predictions.loc[ok, 'target'].to_numpy(float),
-                              predictions.loc[ok, 'p_up'].to_numpy(float))
+        chunk = df[(close >= step.time) & (close < t_next)]
+        if not chunk.empty:
+            preds.append(prediction_frame(chunk, model.predict_proba(chunk.drop(columns=future)), horizon, step.time, eligible[chunk.index]))
+
+    out = pd.concat(preds, ignore_index=True).sort_values(["observation_time", "ticker"], kind="stable").reset_index(drop=True)
+    ok = out["eligible"]
+    metrics = compute_metrics(out.loc[ok, "target"].to_numpy(float), out.loc[ok, "p_up"].to_numpy(float))
     if final_model_path is not None:
         model.save(final_model_path)
-    predictions.attrs['training_events'] = events
-    return predictions, metrics
+    out.attrs["training_events"] = events
+
+    return out, metrics
 
 
-def inference(model, df: pd.DataFrame, last: pd.Timestamp, now: pd.Timestamp, horizon: Horizon) -> pd.DataFrame:
+def inference(model: OnlineModel, df: pd.DataFrame, last: pd.Timestamp, now: pd.Timestamp, horizon: Horizon) -> pd.DataFrame:
     """
     Вход: model - OnlineModel или DyadicEnsemble, df - полный датасет со свежими свечами, last - время прошлого вызова, now - текущее время, horizon
     Выход: прогнозы (ticker, begin, p_up) для свечей, закрывшихся в (last, now]; перед прогнозом модель дообучается на таргетах, ставших известными в (last, now]
@@ -108,7 +102,7 @@ def inference(model, df: pd.DataFrame, last: pd.Timestamp, now: pd.Timestamp, ho
     return pd.DataFrame({"ticker": new["ticker"], "begin": new["begin"], "p_up": model.predict_proba(new)}).reset_index(drop=True)
 
 
-def save_model(model, path: str | Path) -> Path:
+def save_model(model: OnlineModel, path: str | Path) -> Path:
     """
     Вход: model - OnlineModel или DyadicEnsemble вместе с буфером, path
     Выход: path; модель целиком в pickle
@@ -119,7 +113,7 @@ def save_model(model, path: str | Path) -> Path:
     return path
 
 
-def load_model(path: str | Path):
+def load_model(path: str | Path) -> OnlineModel:
     """
     Вход: path из save_model() - только свой файл, pickle исполняет код при загрузке
     Выход: модель

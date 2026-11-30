@@ -1,159 +1,117 @@
-"""Point-in-time binary labels from the union of observed market dates.
-
-The input price history is never filled, rescaled, or filtered. UNAVAILABLE means
-that the requested market horizon is not yet observable/final; MISSING means a
-mature horizon has no valid entry or exact-date closing quote for this ticker.
-"""
-
 import hashlib
 import json
 from pathlib import Path
+
 import numpy as np
 import pandas as pd
 
-from .data import CANDLE, HORIZONS, check_horizon, normalize_timestamp, prepare
+from .data import CANDLE, HORIZONS, check_horizon, evaluable_mask, feature_columns, load_dataset, normalize_timestamp, prepare
+
+SPLITS = [("train", None, "2023-01-01"), ("val", "2023-01-01", "2025-01-01"), ("test", "2025-01-01", None)]
 
 
-def build_labels(
-    df: pd.DataFrame,
-    horizons: tuple[str, ...] = HORIZONS,
-    as_of=None,
-) -> pd.DataFrame:
-    """Return sorted candles with exact-date, mature daily/weekly targets.
-
-    Naive timestamps are Moscow wall time. Aware timestamps are converted to
-    Moscow and made naive. An hourly candle is observed at begin + one hour.
-    The default cutoff is the latest observation, so an unfinished final day or
-    week cannot acquire a provisional closing target. Supplying a later as_of
-    explicitly declares that time elapsed beyond the supplied history.
-
-    The daily horizon is the next date observed for *any* instrument, including
-    indices. The weekly horizon is the last observed market date in the next
-    Monday-Sunday week, never the next week in which this ticker happens to trade.
-    Daily labels mature at midnight after their date; weekly labels mature at
-    midnight on the Monday after the target week. Only candles observed by
-    as_of contribute either calendar dates or closing prices.
+def build_labels(df: pd.DataFrame, horizons: tuple[str, ...] = HORIZONS, as_of: str | pd.Timestamp | None = None) -> pd.DataFrame:
     """
-    horizons = tuple(horizons)
-    for horizon in horizons:
-        check_horizon(horizon)
-    if len(set(horizons)) != len(horizons):
-        raise ValueError("Label horizons must be unique")
+    Вход: df со свечами и close, horizons, as_of - момент среза (иначе последняя observation_time)
+    Выход: копия после prepare() с target_dir / price / date / known_at / status для каждого горизонта:
+           1d - закрытие следующей даты торгов любого инструмента, известно в полночь после неё;
+           1w - закрытие последней даты торгов следующей недели (пн-вс), известно в понедельник после неё;
+           календарь и цены берутся только из свечей, закрытых к as_of;
+           status: OK | MISSING - срок прошёл, но нет валидной цены входа или выхода | UNAVAILABLE - таргет ещё не известен
+    """
+    for h in horizons:
+        check_horizon(h)
     if "close" not in df:
-        raise ValueError("Label construction requires the 'close' price column")
-    result = prepare(df)
-    result["observation_time"] = result["begin"] + CANDLE
-    cutoff = (
-        result["observation_time"].max()
-        if as_of is None else normalize_timestamp(as_of)
-    )
-    if as_of is not None and pd.isna(cutoff):
-        raise ValueError("as_of must be a valid timestamp")
-    observed = result["observation_time"] <= cutoff
-    day = result["begin"].dt.normalize()
-    market_dates = pd.DatetimeIndex(day.loc[observed].unique()).sort_values()
-    prices = pd.to_numeric(result["close"], errors="coerce")
-    valid_entry = np.isfinite(prices) & prices.gt(0)
+        raise ValueError("для разметки нужна колонка close")
 
-    # prepare() sorted each ticker by begin, so keep='last' means the actual last
-    # candle, even if its close is invalid. Never fall back to an earlier close.
-    quotes = pd.DataFrame({
-        "ticker": result.loc[observed, "ticker"],
-        "date": day.loc[observed],
-        "price": prices.loc[observed],
-    }).drop_duplicates(["ticker", "date"], keep="last")
-    closes = quotes.set_index(["ticker", "date"])["price"]
-    next_dates = pd.Series(market_dates[1:], index=market_dates[:-1])
-    market_week = market_dates - pd.to_timedelta(market_dates.dayofweek, unit="D")
-    week_closes = pd.Series(market_dates, index=market_week).groupby(level=0).max()
-    current_week = day - pd.to_timedelta(day.dt.dayofweek, unit="D")
+    out = prepare(df)
+    out["observation_time"] = out["begin"] + CANDLE
+    cutoff = out["observation_time"].max() if as_of is None else normalize_timestamp(as_of)
+    seen = out["observation_time"] <= cutoff
+    day = out["begin"].dt.normalize()
+    dates = pd.DatetimeIndex(day[seen].unique()).sort_values()
+    price = pd.to_numeric(out["close"], errors="coerce")
+    entry_ok = np.isfinite(price) & price.gt(0)
 
-    for horizon in horizons:
-        if horizon == "1d":
-            candidate_date = day.map(next_dates)
-            known_at = candidate_date + pd.Timedelta(days=1)
+    closes = pd.DataFrame({"ticker": out.loc[seen, "ticker"], "date": day[seen], "price": price[seen]})
+    closes = closes.drop_duplicates(["ticker", "date"], keep="last").set_index(["ticker", "date"])["price"]
+    next_date = pd.Series(dates[1:], index=dates[:-1])
+    week_last = pd.Series(dates, index=dates - pd.to_timedelta(dates.dayofweek, unit="D")).groupby(level=0).max()
+    week = day - pd.to_timedelta(day.dt.dayofweek, unit="D")
+
+    for h in horizons:
+        if h == "1d":
+            date = day.map(next_date)
+            known = date + pd.Timedelta(days=1)
         else:
-            target_week = current_week + pd.Timedelta(days=7)
-            candidate_date = target_week.map(week_closes)
-            known_at = target_week + pd.Timedelta(days=7)
-        mature = observed & candidate_date.notna() & (known_at <= cutoff)
-        target_date = candidate_date.where(mature)
-        lookup = pd.MultiIndex.from_arrays(
-            [result["ticker"], target_date], names=["ticker", "date"],
-        )
-        exit_price = pd.Series(closes.reindex(lookup).to_numpy(), index=result.index)
-        valid_exit = np.isfinite(exit_price) & exit_price.gt(0)
-        valid = mature & valid_entry & valid_exit
-        status = pd.Series("UNAVAILABLE", index=result.index, dtype="object")
-        status.loc[mature] = "MISSING"
-        status.loc[valid] = "OK"
-        direction = pd.Series(np.nan, index=result.index, dtype="float64")
-        direction.loc[valid] = exit_price.loc[valid].gt(prices.loc[valid]).astype(float)
-        result[f"target_dir_{horizon}"] = direction
-        result[f"target_price_{horizon}"] = exit_price.where(mature & valid_exit)
-        result[f"target_date_{horizon}"] = target_date
-        result[f"target_known_at_{horizon}"] = known_at.where(mature)
-        result[f"target_status_{horizon}"] = status
-    return result
+            date = (week + pd.Timedelta(days=7)).map(week_last)
+            known = week + pd.Timedelta(days=14)
+        mature = seen & date.notna() & (known <= cutoff)
+        date = date.where(mature)
+        exit_price = pd.Series(closes.reindex(pd.MultiIndex.from_arrays([out["ticker"], date])).to_numpy(), index=out.index)
+        exit_ok = np.isfinite(exit_price) & exit_price.gt(0)
+        ok = mature & entry_ok & exit_ok
+
+        out[f"target_dir_{h}"] = exit_price.gt(price).astype(float).where(ok)
+        out[f"target_price_{h}"] = exit_price.where(mature & exit_ok)
+        out[f"target_date_{h}"] = date
+        out[f"target_known_at_{h}"] = known.where(mature)
+        out[f"target_status_{h}"] = np.select([ok, mature], ["OK", "MISSING"], "UNAVAILABLE")
+
+    return out
+
+
+def sha256(path: Path) -> str:
+    """
+    Вход: path
+    Выход: SHA-256 файла
+    """
+    with path.open("rb") as f:
+        return hashlib.file_digest(f, "sha256").hexdigest()
 
 
 def export_labeled_dataset(source: str | Path, output_dir: str | Path) -> Path:
-    """Write a labeled master and horizon-specific purged splits without fitting.
-
-    The source is immutable. Full history (including unknown targets and index
-    context) remains in labeled.parquet; supervised splits contain stocks only.
     """
-    from .data import evaluable_mask, feature_columns, load_dataset
-
-    source, output = Path(source).resolve(), Path(output_dir).resolve()
-    if not source.is_file() or source.suffix.lower() != ".parquet":
-        raise ValueError("Source must be the corrected master Parquet")
-    raw = load_dataset("full", data_path=source)
-    if any(c.startswith("target_") for c in raw):
-        raise ValueError("Export expects an unlabelled master, not an existing export")
-    with source.open("rb") as handle:
-        source_hash = hashlib.file_digest(handle, "sha256").hexdigest()
-    labeled = build_labels(raw)
+    Вход: source - исходный Parquet без таргетов, output_dir - новая папка
+    Выход: output_dir с labeled.parquet (вся история с индексами), {split}_{horizon}.parquet (акции, таргет известен до конца периода) и manifest.json
+    """
+    source, out = Path(source).resolve(), Path(output_dir).resolve()
+    labeled = build_labels(load_dataset("full", data_path=source))
     cutoff = labeled["observation_time"].max()
     stocks = ~labeled["ticker"].isin(["IMOEX", "MOEXFN"])
-    boundaries = [
-        ("train", None, pd.Timestamp("2023-01-01")),
-        ("val", pd.Timestamp("2023-01-01"), pd.Timestamp("2025-01-01")),
-        ("test", pd.Timestamp("2025-01-01"), None),
-    ]
-    output.mkdir(parents=True, exist_ok=False)
-    master = output / "labeled.parquet"
-    labeled.to_parquet(master, index=False, compression="zstd")
-    counts = {}
-    for horizon in HORIZONS:
-        for split, begin, end in boundaries:
-            now = cutoff if end is None else min(cutoff, end)
-            mask = stocks & evaluable_mask(labeled, horizon, now=now)
-            if begin is not None:
-                mask &= labeled["observation_time"] >= begin
-            if end is not None:
-                mask &= labeled["observation_time"] < end
-            frame = labeled.loc[mask].copy()
-            frame[f"target_dir_{horizon}"] = frame[f"target_dir_{horizon}"].astype("int8")
-            name = f"{split}_{horizon}.parquet"
-            frame.to_parquet(output / name, index=False, compression="zstd")
-            # Do not inspect test distributions or use them to make decisions.
-            counts[name] = {"rows": len(frame), "target": f"target_dir_{horizon}",
-                            "labels_known_by": str(now)}
-    files = {}
-    for path in sorted(output.glob("*.parquet")):
-        with path.open("rb") as handle:
-            files[path.name] = hashlib.file_digest(handle, "sha256").hexdigest()
+
+    out.mkdir(parents=True, exist_ok=False)
+    labeled.to_parquet(out / "labeled.parquet", index=False, compression="zstd")
+    splits = {}
+    for h in HORIZONS:
+        for name, lo, hi in SPLITS:
+            now = cutoff if hi is None else min(cutoff, pd.Timestamp(hi))
+            mask = stocks & evaluable_mask(labeled, h, now=now)
+            if lo is not None:
+                mask &= labeled["observation_time"] >= pd.Timestamp(lo)
+            if hi is not None:
+                mask &= labeled["observation_time"] < pd.Timestamp(hi)
+            part = labeled[mask].astype({f"target_dir_{h}": "int8"})
+            part.to_parquet(out / f"{name}_{h}.parquet", index=False, compression="zstd")
+            splits[f"{name}_{h}.parquet"] = {"rows": len(part), "target": f"target_dir_{h}", "labels_known_by": str(now)}
+
     manifest = {
-        "source": str(source), "source_sha256": source_hash,
-        "master_rows": len(labeled), "master_columns": len(labeled.columns),
-        "as_of": str(cutoff), "training_performed": False,
-        "targets": {"target_dir_1d": "1 if next observed market day's close > current close else 0",
-                    "target_dir_1w": "1 if last observed close of next calendar week > current close else 0"},
+        "source": str(source),
+        "source_sha256": sha256(source),
+        "master_rows": len(labeled),
+        "master_columns": len(labeled.columns),
+        "as_of": str(cutoff),
+        "training_performed": False,
+        "targets": {
+            "target_dir_1d": "1 if next observed market day's close > current close else 0",
+            "target_dir_1w": "1 if last observed close of next calendar week > current close else 0",
+        },
         "prediction": "CatBoost predict_proba -> p_up in [0,1]; training targets are binary, not probabilities",
-        "features": feature_columns(labeled), "splits": counts, "sha256": files,
+        "features": feature_columns(labeled),
+        "splits": splits,
+        "sha256": {p.name: sha256(p) for p in sorted(out.glob("*.parquet"))},
         "unknown_targets": "Retained as NaN in master; excluded from supervised splits. No price filling.",
     }
-    (output / "manifest.json").write_text(
-        json.dumps(manifest, ensure_ascii=False, indent=2, allow_nan=False), encoding="utf-8")
-    return output
+    (out / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2, allow_nan=False), encoding="utf-8")
+
+    return out

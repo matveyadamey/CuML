@@ -1,11 +1,11 @@
-"""Собирает все запуски из experiments/runs/ в сводную таблицу.
+"""Собирает все запуски из experiments/runs/ в сводную таблицу experiments/results.md и results.csv.
 
-    python scripts/collect_runs.py                         # всё → experiments/results.md и results.csv
+    python scripts/collect_runs.py
     python scripts/collect_runs.py --split val --horizon 1d --sort roc_auc
-    python scripts/collect_runs.py --data-version v2.1 --best
+    python scripts/collect_runs.py --data-version v2.1 --sort brier --best
 
 --best оставляет для каждой пары (модель, горизонт, выборка) лучший запуск по --sort.
-Метрики, где меньше - лучше (mae, rmse, brier, log_loss, ece), сортируются по возрастанию.
+Метрики, где меньше - лучше (brier, log_loss, ece и т.п.), сортируются по возрастанию.
 """
 import argparse
 import sys
@@ -18,51 +18,82 @@ from src.tracking import REPO_ROOT, load_runs  # noqa: E402
 
 LOWER_IS_BETTER = ("mae", "rmse", "mse", "brier", "log_loss", "logloss", "ece")
 BASE_COLS = ["date", "author", "model", "horizon", "split", "data_version", "features", "commit"]
+FILTERS = ["split", "horizon", "model", "author", "data_version"]
 
 
 def runs_to_frame(runs: list[dict]) -> pd.DataFrame:
+    """
+    Вход: runs из load_runs()
+    Выход: строка на запуск - BASE_COLS, метрики, notes, file; коммит с * - запуск с незакоммиченным кодом
+    """
     rows = []
     for r in runs:
         git = r.get("git") or {}
-        commit = (git.get("commit") or "")[:7]
-        if git.get("dirty"):
-            commit += "*"
         feats = r.get("features")
-        if isinstance(feats, list):
-            feats = f"{len(feats)} cols"
-        row = {
+        rows.append({
             "date": (r.get("timestamp") or "")[:16].replace("T", " "),
             "author": r.get("author"),
             "model": r.get("model"),
             "horizon": r.get("horizon"),
             "split": r.get("split"),
             "data_version": r.get("data_version"),
-            "features": feats,
-            "commit": commit,
-        }
-        row.update(r.get("metrics") or {})
-        row["notes"] = r.get("notes", "")
-        row["file"] = r.get("_file")
-        rows.append(row)
+            "features": f"{len(feats)} cols" if isinstance(feats, list) else feats,
+            "commit": (git.get("commit") or "")[:7] + ("*" if git.get("dirty") else ""),
+            **(r.get("metrics") or {}),
+            "notes": r.get("notes", ""),
+            "file": r.get("_file"),
+        })
     return pd.DataFrame(rows)
 
 
+def select(df: pd.DataFrame, args: argparse.Namespace) -> pd.DataFrame:
+    """
+    Вход: df из runs_to_frame(), args - фильтры, sort, best
+    Выход: отфильтрованные и отсортированные запуски (по --sort или по дате), при --best - лучший на (модель, горизонт, выборка)
+    """
+    for col in FILTERS:
+        if getattr(args, col):
+            df = df[df[col] == getattr(args, col)]
+    df = df.dropna(axis=1, how="all")
+    metrics = [c for c in df.columns if c not in BASE_COLS + ["notes", "file"]]
+
+    if args.best and not args.sort:
+        sys.exit("--best нужен вместе с --sort")
+    if args.sort and args.sort not in df:
+        sys.exit(f"метрики {args.sort!r} нет, есть: {', '.join(metrics)}")
+    if args.sort:
+        df = df.sort_values(args.sort, ascending=any(k in args.sort.lower() for k in LOWER_IS_BETTER), na_position="last")
+        df = df.groupby(["model", "horizon", "split"], sort=False).head(1) if args.best else df
+    else:
+        df = df.sort_values("date", ascending=False)
+
+    return df[[c for c in BASE_COLS if c in df] + metrics + ["notes", "file"]]
+
+
 def to_markdown(df: pd.DataFrame) -> str:
+    """
+    Вход: df
+    Выход: markdown-таблица, float с 4 знаками, пропуски пустые
+    """
     def fmt(v: object) -> str:
+        """
+        Вход: v - значение ячейки
+        Выход: строка для таблицы
+        """
         if v is None or (isinstance(v, float) and pd.isna(v)):
             return ""
-        if isinstance(v, float):
-            return f"{v:.4f}"
-        return str(v).replace("|", "\\|").replace("\n", " ")
+        return f"{v:.4f}" if isinstance(v, float) else str(v).replace("|", "\\|").replace("\n", " ")
 
-    cols = list(df.columns)
-    lines = ["| " + " | ".join(cols) + " |", "|" + "---|" * len(cols)]
-    for _, row in df.iterrows():
-        lines.append("| " + " | ".join(fmt(row[c]) for c in cols) + " |")
+    lines = ["| " + " | ".join(df.columns) + " |", "|" + "---|" * len(df.columns)]
+    lines += ["| " + " | ".join(fmt(row[c]) for c in df.columns) + " |" for _, row in df.iterrows()]
     return "\n".join(lines) + "\n"
 
 
 def main() -> None:
+    """
+    Вход: аргументы командной строки
+    Выход: None; печатает таблицу, без --no-save пишет её в --out .md и .csv
+    """
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--split", choices=["cv", "val", "test"])
     ap.add_argument("--horizon", choices=["1d", "1w"])
@@ -71,8 +102,7 @@ def main() -> None:
     ap.add_argument("--data-version")
     ap.add_argument("--sort", help="метрика для сортировки, например roc_auc")
     ap.add_argument("--best", action="store_true", help="лучший запуск на (модель, горизонт, выборка)")
-    ap.add_argument("--out", default=str(REPO_ROOT / "experiments" / "results"),
-                    help="путь без расширения; пишутся .md и .csv")
+    ap.add_argument("--out", default=str(REPO_ROOT / "experiments" / "results"), help="путь без расширения; пишутся .md и .csv")
     ap.add_argument("--no-save", action="store_true", help="только напечатать")
     args = ap.parse_args()
 
@@ -81,28 +111,7 @@ def main() -> None:
         print("В experiments/runs/ пока нет запусков.")
         return
 
-    for col, val in [("split", args.split), ("horizon", args.horizon), ("model", args.model),
-                     ("author", args.author), ("data_version", args.data_version)]:
-        if val:
-            df = df[df[col] == val]
-
-    df = df.dropna(axis=1, how="all")
-    metric_cols = [c for c in df.columns if c not in BASE_COLS + ["notes", "file"]]
-
-    if args.sort:
-        if args.sort not in df.columns:
-            sys.exit(f"Метрики {args.sort!r} нет. Доступны: {', '.join(metric_cols)}")
-        asc = any(k in args.sort.lower() for k in LOWER_IS_BETTER)
-        df = df.sort_values(args.sort, ascending=asc, na_position="last")
-        if args.best:
-            df = df.groupby(["model", "horizon", "split"], sort=False).head(1)
-    elif args.best:
-        sys.exit("--best нужен вместе с --sort")
-    else:
-        df = df.sort_values("date", ascending=False)
-
-    df = df[[c for c in BASE_COLS if c in df.columns] + metric_cols + ["notes", "file"]]
-
+    df = select(df, args)
     md = to_markdown(df)
     print(md)
     if not args.no_save:
