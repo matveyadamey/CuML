@@ -1,7 +1,6 @@
 from pathlib import Path
 from typing import Literal
 
-import numpy as np
 import pandas as pd
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -20,76 +19,64 @@ SERVICE_COLS = [
 ]
 DATETIME_COLS = ["begin", "end", "date", "observation_time", "observed_at"]
 TARGET_PREFIX = "target_"
-# Publication/vintage information for these fundamentals is not verified.
-# Corrected point-in-time macro prices and returns are deliberately allowed.
-LEAKY_COLS = [
-    "net_profit_bln", "roe_pct", "pe_ratio", "pb_ratio", "nim_pct", "n1_0_pct",
-]
+LEAKY_COLS = ["net_profit_bln", "roe_pct", "pe_ratio", "pb_ratio", "nim_pct", "n1_0_pct"]
 
 
-def normalize_timestamp(value) -> pd.Timestamp:
-    """Interpret naive timestamps as Moscow wall time; convert aware timestamps."""
-    timestamp = pd.Timestamp(value)
-    if timestamp.tzinfo is not None:
-        timestamp = timestamp.tz_convert("Europe/Moscow").tz_localize(None)
-    return timestamp
+def normalize_timestamp(value: str | pd.Timestamp) -> pd.Timestamp:
+    """
+    Вход: value - время, наивное считается московским
+    Выход: наивное московское время
+    """
+    t = pd.Timestamp(value)
+    return t.tz_convert("Europe/Moscow").tz_localize(None) if t.tzinfo is not None else t
 
 
 def normalize_datetimes(values: pd.Series) -> pd.Series:
-    """Normalize a datetime column, including mixed-offset source strings."""
+    """
+    Вход: values - колонка времени, возможно со смешанными часовыми поясами
+    Выход: наивное московское время
+    """
     if isinstance(values.dtype, pd.DatetimeTZDtype):
         return values.dt.tz_convert("Europe/Moscow").dt.tz_localize(None)
     if pd.api.types.is_datetime64_dtype(values.dtype):
         return pd.to_datetime(values)
-    # A mixed column may contain naive Moscow values as well as aware values.
-    # utc=True would reinterpret the naive entries, so normalize scalars here.
     return pd.to_datetime(values.map(normalize_timestamp))
 
 
-def load_dataset(
-    split: Literal["train", "val", "test", "full"] = "train",
-    data_path: str | Path | None = None,
-) -> pd.DataFrame:
-    """Load a label-free or labeled Parquet file, or a named dataset split."""
-    if split not in ("train", "val", "test", "full"):
-        raise ValueError(f"Unknown dataset split: {split!r}")
+def load_dataset(split: Literal["train", "val", "test", "full"] = "train", data_path: str | Path | None = None) -> pd.DataFrame:
+    """
+    Вход: split - train | val | test | full, data_path - Parquet-файл или папка (иначе DATA_DIR)
+    Выход: датасет после prepare()
+    """
     location = DATA_DIR if data_path is None else Path(data_path)
-    if location.is_file():
-        if location.suffix.lower() != ".parquet":
-            raise ValueError("Explicit dataset file must be Parquet")
-        return prepare(pd.read_parquet(location))
-    path = location / f"{'moex_banks_v2_feature_store' if split == 'full' else split}.parquet"
-    if path.exists():
-        return prepare(pd.read_parquet(path))
-    if split == "full" and path.with_suffix(".csv.gz").exists():
+    path = location if location.is_file() else location / f"{'moex_banks_v2_feature_store' if split == 'full' else split}.parquet"
+
+    if not path.exists() and split == "full" and path.with_suffix(".csv.gz").exists():
         return prepare(pd.read_csv(path.with_suffix(".csv.gz")))
-    raise FileNotFoundError(f"Dataset not found: {path}")
+    return prepare(pd.read_parquet(path))
 
 
 def prepare(df: pd.DataFrame) -> pd.DataFrame:
-    """Copy, normalize Moscow timestamps, validate keys and sort hourly candles."""
+    """
+    Вход: df со свечами
+    Выход: копия с московским временем, observation_time и сортировкой по (ticker, begin); без ticker / begin или с дублями ключей - ValueError
+    """
     missing = {"ticker", "begin"} - set(df.columns)
     if missing:
-        raise ValueError(f"Dataset requires candle keys: {sorted(missing)}")
+        raise ValueError(f"нет ключей свечи: {sorted(missing)}")
+
     df = df.copy()
     for col in df.columns:
-        if (
-            col in DATETIME_COLS
-            or col.startswith(("target_date_", "target_known_at_"))
-            or pd.api.types.is_datetime64_any_dtype(df[col])
-        ):
-            try:
-                df[col] = normalize_datetimes(df[col])
-            except (ValueError, TypeError) as exc:
-                raise ValueError(f"Invalid datetime column {col!r}: {exc}") from exc
-    if df["ticker"].isna().any() or df["ticker"].astype(str).str.strip().eq("").any():
-        raise ValueError("Dataset ticker keys must be nonmissing")
+        if col in DATETIME_COLS or col.startswith(("target_date_", "target_known_at_")) or pd.api.types.is_datetime64_any_dtype(df[col]):
+            df[col] = normalize_datetimes(df[col])
+
     if df["begin"].isna().any():
-        raise ValueError("Dataset begin keys must be nonmissing")
+        raise ValueError("пустой begin")
     if df.duplicated(["ticker", "begin"]).any():
-        raise ValueError("Dataset has duplicate (ticker, begin) candle keys")
+        raise ValueError("duplicate (ticker, begin)")
     if "observation_time" not in df:
         df["observation_time"] = df["begin"] + CANDLE
+
     return df.sort_values(["ticker", "begin"], kind="stable").reset_index(drop=True)
 
 
@@ -103,81 +90,77 @@ def target_column(horizon: Horizon) -> str:
 
 
 def feature_columns(df: pd.DataFrame, exclude_leaky: bool = True) -> list[str]:
-    """Select past numeric predictors, never labels or source bookkeeping."""
+    """
+    Вход: df, exclude_leaky - убрать LEAKY_COLS
+    Выход: числовые признаки без служебных колонок, таргетов, LEAKY_COLS и метаданных источников (source, revision, scale, fundamental_)
+    """
     drop = set(SERVICE_COLS) | (set(LEAKY_COLS) if exclude_leaky else set())
 
-    def is_metadata(name: str) -> bool:
-        lower = name.lower()
-        parts = lower.split("_")
+    def meta(name: str) -> bool:
+        """
+        Вход: name - имя колонки
+        Выход: True для метаданных источника
+        """
+        low, parts = name.lower(), name.lower().split("_")
         return (
-            lower in {"source", "provenance", "revision", "scaling"}
-            or lower.startswith(("target_", "source_", "provenance_", "fundamental_"))
-            or lower.endswith(("_source", "_source_id", "_source_url"))
-            or "revision" in parts
-            or "scaling" in parts
-            or "scale" in parts
+            low in {"source", "provenance", "revision", "scaling"}
+            or low.startswith((TARGET_PREFIX, "source_", "provenance_", "fundamental_"))
+            or low.endswith(("_source", "_source_id", "_source_url"))
+            or bool({"revision", "scaling", "scale"} & set(parts))
         )
 
-    return [
-        col for col in df.columns
-        if col not in drop
-        and not is_metadata(col)
-        and pd.api.types.is_numeric_dtype(df[col])
-        and not pd.api.types.is_datetime64_any_dtype(df[col])
-    ]
+    return [c for c in df.columns if c not in drop and not meta(c) and pd.api.types.is_numeric_dtype(df[c]) and not pd.api.types.is_datetime64_any_dtype(df[c])]
 
 
 def observed_mask(df: pd.DataFrame, now: pd.Timestamp) -> pd.Series:
-    """Select candles whose observation time is at or before the cutoff."""
-    observed = df["observation_time"] if "observation_time" in df else df["begin"] + CANDLE
-    return normalize_datetimes(observed) <= normalize_timestamp(now)
+    """
+    Вход: df после prepare(), now
+    Выход: маска свечей, закрытых к now
+    """
+    return df["observation_time"] <= normalize_timestamp(now)
 
 
 def label_known_at(df: pd.DataFrame, horizon: Horizon) -> pd.Series:
-    """Use explicit label maturity; weekly labels do not mature after Friday."""
+    """
+    Вход: df после build_labels(), horizon
+    Выход: момент, когда таргет становится известен (target_known_at_{horizon})
+    """
     check_horizon(horizon)
-    column = f"target_known_at_{horizon}"
-    if column not in df:
-        raise ValueError(f"Missing label contract column {column!r}; call build_labels first")
-    return normalize_datetimes(df[column])
+    col = f"target_known_at_{horizon}"
+    if col not in df:
+        raise ValueError(f"нет {col}, сначала вызовите build_labels")
+    return df[col]
 
 
-def _valid_targets(df: pd.DataFrame, horizon: Horizon) -> pd.Series:
-    check_horizon(horizon)
-    columns = [f"target_status_{horizon}", target_column(horizon), f"target_known_at_{horizon}"]
-    missing = [col for col in columns if col not in df]
-    if missing:
-        raise ValueError(f"Missing label contract columns {missing}; call build_labels first")
-    target = df[target_column(horizon)]
-    numeric = pd.to_numeric(target, errors="coerce")
-    return (
-        df[f"target_status_{horizon}"].eq("OK")
-        & target.isin([0, 1])
-        & np.isfinite(numeric)
-        & label_known_at(df, horizon).notna()
-    ).fillna(False)
+def valid_targets(df: pd.DataFrame, horizon: Horizon) -> pd.Series:
+    """
+    Вход: df после build_labels(), horizon
+    Выход: маска строк со статусом OK, таргетом 0 / 1 и известным моментом созревания
+    """
+    known = label_known_at(df, horizon)
+    return df[f"target_status_{horizon}"].eq("OK") & df[target_column(horizon)].isin([0, 1]) & known.notna()
 
 
 def trainable_mask(df: pd.DataFrame, now: pd.Timestamp, horizon: Horizon) -> pd.Series:
-    """Require a valid binary target and both candle and label availability."""
-    return (
-        _valid_targets(df, horizon)
-        & observed_mask(df, now)
-        & (label_known_at(df, horizon) <= normalize_timestamp(now))
-    )
+    """
+    Вход: df после build_labels(), now, horizon
+    Выход: маска строк для обучения - таргет валиден, свеча закрыта и таргет известен к now
+    """
+    return valid_targets(df, horizon) & observed_mask(df, now) & (label_known_at(df, horizon) <= normalize_timestamp(now))
 
 
-def evaluable_mask(
-    df: pd.DataFrame, horizon: Horizon, now: pd.Timestamp | None = None,
-) -> pd.Series:
-    """Require valid, mature labels, optionally at an explicit evaluation cutoff."""
-    valid = _valid_targets(df, horizon)
-    if now is None:
-        observed = df["observation_time"] if "observation_time" in df else df["begin"] + CANDLE
-        now = normalize_datetimes(observed).max()
-    return valid & observed_mask(df, now) & (label_known_at(df, horizon) <= normalize_timestamp(now))
+def evaluable_mask(df: pd.DataFrame, horizon: Horizon, now: pd.Timestamp | None = None) -> pd.Series:
+    """
+    Вход: df после build_labels(), horizon, now (иначе последняя observation_time)
+    Выход: маска строк для метрик - то же, что trainable_mask() в момент now
+    """
+    return trainable_mask(df, df["observation_time"].max() if now is None else now, horizon)
 
 
 def check_horizon(horizon: str) -> None:
+    """
+    Вход: horizon
+    Выход: None; неизвестный горизонт - ValueError
+    """
     if horizon not in HORIZONS:
         raise ValueError(f"horizon={horizon!r}, ожидается один из {HORIZONS}")

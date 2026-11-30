@@ -4,8 +4,6 @@ import pytest
 
 from src.anomalies import AnomalyCleaner, AnomalyDetectors, CLEAN_FEATURES, anomaly_features, anomaly_type
 
-pytestmark = pytest.mark.training
-
 
 def samples():
     rng = np.random.default_rng(42)

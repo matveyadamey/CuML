@@ -1,288 +1,313 @@
-"""One reproducible CatBoost experiment. Import/preflight never fits an estimator."""
-from functools import partial
-import hashlib
 import importlib.metadata
 import json
-from pathlib import Path
 import time
+from functools import partial
+from pathlib import Path
 
-import numpy as np
 import pandas as pd
 
-from .anomalies import AnomalyCleaner, AnomalyDetectors, CLEAN_FEATURES, anomaly_features, anomaly_type
+from .anomalies import CLEAN_FEATURES, AnomalyCleaner, AnomalyDetectors, anomaly_features, anomaly_type
 from .data import feature_columns, load_dataset, trainable_mask
 from .features import prepare_features
-from .labels import build_labels
+from .labels import build_labels, sha256
 from .metrics import compute_metrics
 from .online import OnlineModel
 from .pretrain import pretrain
 from .profit import evaluate_profit, settle
 from .scheduler import Scheduler
-from .tracking import log_run
+from .tracking import jsonable, log_run
 from .validation import validate
 
-INDEX_TICKERS = {'IMOEX', 'MOEXFN'}
+INDEX_TICKERS = {"IMOEX", "MOEXFN"}
+PERIODS = {"cv": (None, "2023-01-01"), "val": ("2023-01-01", "2025-01-01"), "test": ("2025-01-01", None)}
+FLAGS = ["statistical", "isolation_forest"]
+REPORT_NOTES = [
+    "CEM - средняя прибыль независимой виртуальной сделки, не доходность портфеля; без комиссий это только gross-сценарий.",
+    "Качество по тикерам, годам и группам аномалий: `*/slices.json`, флаги аномалий: `anomalies_*.parquet`.",
+    "CEM сравнивается внутри одного горизонта и политики вместе с n_trades; модель выбирается на val, test запускается отдельно.",
+]
 
 
-def _json(value):
-    if isinstance(value, dict):
-        return {str(k): _json(v) for k, v in value.items()}
-    if isinstance(value, (list, tuple)):
-        return [_json(v) for v in value]
-    if isinstance(value, (np.integer, np.bool_)):
-        return value.item()
-    if isinstance(value, (float, np.floating)):
-        return float(value) if np.isfinite(value) else None
-    if isinstance(value, (pd.Timestamp, Path)):
-        return str(value)
-    return value
+def save_json(path: Path, value: object) -> None:
+    """
+    Вход: path, value - словари, списки, numpy-типы, время
+    Выход: None; JSON без NaN
+    """
+    Path(path).write_text(json.dumps(jsonable(value), ensure_ascii=False, indent=2, allow_nan=False), encoding="utf-8")
 
 
-def _save_json(path, value):
-    Path(path).write_text(json.dumps(_json(value), ensure_ascii=False, indent=2, allow_nan=False), encoding='utf-8')
+def check_config(config: dict, allow_test: bool) -> tuple[pd.Timestamp, pd.Timestamp]:
+    """
+    Вход: config, allow_test - разрешён ли финальный test
+    Выход: (start, end) в московском времени; период вне своего split, test без allow_test,
+           winsorized не во frozen или неизвестные параметры политики - ValueError / TypeError
+    """
+    start, end = (pd.Timestamp(config[k]).tz_convert("Europe/Moscow").tz_localize(None) if pd.Timestamp(config[k]).tzinfo else pd.Timestamp(config[k]) for k in ("start", "end"))
+    split = config.get("split", "val")
+    lo, hi = PERIODS[split]
 
+    if start >= end or (lo and start < pd.Timestamp(lo)) or (hi and end > pd.Timestamp(hi)) or (split == "test" and not allow_test):
+        raise ValueError(f"период [{start}, {end}) не подходит для split={split}; test только с allow_test и с 2025 года")
+    if config.get("mode", "frozen") != "frozen" and config["anomaly_methods"] != ["keep"]:
+        raise ValueError("сравнение winsorized идёт на замороженных моделях: для retrain / adaptive только anomaly_methods=['keep']")
+    settle(pd.DataFrame(columns=["p_up", "entry_price", "exit_price", "exit_time"]), **config.get("trading_policy", {}))
 
-def _sha256(path):
-    with Path(path).open('rb') as handle:
-        return hashlib.file_digest(handle, 'sha256').hexdigest()
-
-
-def _check_config(config, allow_test):
-    start, end = pd.Timestamp(config['start']), pd.Timestamp(config['end'])
-    if start.tzinfo is not None:
-        start = start.tz_convert('Europe/Moscow').tz_localize(None)
-    if end.tzinfo is not None:
-        end = end.tz_convert('Europe/Moscow').tz_localize(None)
-    if pd.isna(start) or pd.isna(end) or start >= end:
-        raise ValueError('Expected start < end')
-    split = config.get('split', 'val')
-    if split == 'val' and not (pd.Timestamp('2023-01-01') <= start < end <= pd.Timestamp('2025-01-01')):
-        raise ValueError('val must stay inside 2023-2024; use explicit test mode for later dates')
-    if split == 'cv' and end > pd.Timestamp('2023-01-01'):
-        raise ValueError('cv must remain inside train, before 2023')
-    if split == 'test' and (not allow_test or start < pd.Timestamp('2025-01-01')):
-        raise ValueError('test requires --allow-test and starts in 2025 or later')
-    if split not in ('cv', 'val', 'test'):
-        raise ValueError('Unknown split')
-    for name, allowed in [('horizons', {'1d', '1w'}), ('feature_sets', {'base', 'base+eda'}),
-                          ('anomaly_methods', {'keep', 'winsorized'})]:
-        values = config[name]
-        if not isinstance(values, list) or not values or len(set(values)) != len(values) or not set(values) <= allowed:
-            raise ValueError(f'Invalid {name}')
-    mode = config.get('mode', 'frozen')
-    if mode not in ('frozen', 'retrain', 'adaptive'):
-        raise ValueError('mode must be frozen, retrain or adaptive')
-    if mode != 'frozen' and config['anomaly_methods'] != ['keep']:
-        raise ValueError('Winsorization comparison uses frozen models; use anomaly_methods=[keep] for adaptive/retrain')
-    window = config.get('train_window_months')
-    if window is not None and (isinstance(window, bool) or not isinstance(window, int) or window <= 0):
-        raise ValueError('train_window_months must be positive or null')
-    if config.get('online_mode', 'recalibrate') not in ('recalibrate', 'append'):
-        raise ValueError('CatBoost online_mode must be recalibrate or append')
-    settle(pd.DataFrame(columns=['p_up', 'entry_price', 'exit_price', 'exit_time']), **config.get('trading_policy', {}))
     return start, end
 
 
-def _prepare(config, data_path, *, with_eda, allow_test):
-    start, end = _check_config(config, allow_test)
-    path = Path(data_path).resolve()
-    if not path.is_file() or path.suffix.lower() != '.parquet':
-        raise ValueError('Pass the master Parquet file, not a ZIP or directory')
-    data = load_dataset('full', data_path=path)
-    stored_targets = [c for c in data if c.startswith('target_')]
-    if stored_targets:
-        # Exported targets are for team consumers. Rebuild them under this run's
-        # exact cutoff so no target from a later reporting period is reused.
-        data = data.drop(columns=stored_targets)
-    source_cutoff = data['observation_time'].max()
-    # The closing candle observed exactly at end can settle an earlier target.
-    # It is context only: evaluation predictions still use observation_time < end.
-    data = data.loc[data['observation_time'] <= end].copy()
-    if data.empty:
-        raise ValueError('No history before the requested evaluation end')
-    required = {'ticker', 'begin', 'observation_time', 'open', 'high', 'low', 'close', 'volume', 'return_1h'}
-    missing = required - set(data)
-    if missing:
-        raise ValueError(f'Dataset is missing {sorted(missing)}')
-    cutoff = min(end, source_cutoff)
-    data = build_labels(data, horizons=tuple(config['horizons']), as_of=cutoff)
-    data = data.loc[~data['ticker'].isin(INDEX_TICKERS)].reset_index(drop=True)
-    base_features = feature_columns(data)
-    eda_features = []
-    if with_eda and 'base+eda' in config['feature_sets']:
-        data, eda_features = prepare_features(data)
-    if not base_features:
-        raise ValueError('No numeric model features')
-    scheduler = Scheduler(
-        retrain_every=None if config.get('mode', 'frozen') == 'frozen' else pd.DateOffset(months=2),
-        pretrain_window=None if config.get('train_window_months') is None else pd.DateOffset(months=config['train_window_months']),
-        update_every=pd.Timedelta(days=1) if config.get('mode') == 'adaptive' else None,
+def make_scheduler(config: dict) -> Scheduler:
+    """
+    Вход: config
+    Выход: Scheduler по mode (frozen - одно обучение, retrain - раз в два месяца, adaptive - ещё ежедневное дообучение) и train_window_months
+    """
+    mode, window = config.get("mode", "frozen"), config.get("train_window_months")
+    return Scheduler(
+        retrain_every=None if mode == "frozen" else pd.DateOffset(months=2),
+        pretrain_window=None if window is None else pd.DateOffset(months=window),
+        update_every=pd.Timedelta(days=1) if mode == "adaptive" else None,
     )
-    fit_cutoff = _initial_fit_cutoff(config, start)
-    counts = {}
-    for horizon in config['horizons']:
-        train = _training_frame(data, fit_cutoff, horizon, scheduler)
-        evaluation = data.loc[(data['observation_time'] >= start) & (data['observation_time'] < end)]
-        if len(train) == 0 or train[f'target_dir_{horizon}'].nunique() < 2:
-            raise ValueError(f'{horizon}: initial training window needs both mature classes')
-        if evaluation.empty:
-            raise ValueError(f'{horizon}: no evaluation observations')
-        counts[horizon] = {'initial_train_rows': len(train), 'evaluation_rows': len(evaluation),
-                           'mature_evaluation_rows': int(((evaluation[f'target_status_{horizon}'] == 'OK') & (evaluation[f'target_known_at_{horizon}'] <= end)).sum())}
-    manifest = {'input': str(path), 'data_sha256': _sha256(path),
-                'period': {'start': str(start), 'end': str(end), 'split': config.get('split', 'val')},
-                'base_features': base_features, 'eda_features': eda_features, 'counts': counts,
-                'regenerated_stored_targets': bool(stored_targets),
-                'initial_train_cutoff': str(fit_cutoff),
-                'versions': {p: importlib.metadata.version(p) for p in ('numpy', 'pandas', 'pyarrow', 'catboost', 'scikit-learn')},
-                'config': config, 'training_performed': False}
+
+
+def initial_fit_cutoff(config: dict, start: pd.Timestamp) -> pd.Timestamp:
+    """
+    Вход: config, start
+    Выход: граница первого обучения - 2023-01-01 для замороженной модели на val / test, иначе start
+    """
+    return pd.Timestamp("2023-01-01") if config.get("mode", "frozen") == "frozen" and config.get("split", "val") in ("val", "test") else start
+
+
+def training_frame(data: pd.DataFrame, start: pd.Timestamp, horizon: str, scheduler: Scheduler) -> pd.DataFrame:
+    """
+    Вход: data после build_labels(), start - момент обучения, horizon, scheduler
+    Выход: строки с таргетом, известным к start, в окне scheduler.pretrain_window
+    """
+    mask = trainable_mask(data, start, horizon)
+    if scheduler.pretrain_window is not None:
+        mask &= data["observation_time"] >= start - scheduler.pretrain_window
+    return data[mask]
+
+
+def load(path: Path, horizons: list[str], end: pd.Timestamp) -> tuple[pd.DataFrame, bool]:
+    """
+    Вход: path - исходный Parquet, horizons, end - конец периода
+    Выход: (акции с таргетами на срез min(end, конец данных), были ли в файле свои таргеты - они пересчитываются);
+           свеча, закрытая ровно в end, нужна только для созревания прошлых таргетов
+    """
+    data = load_dataset("full", data_path=path)
+    stored = [c for c in data if c.startswith("target_")]
+    cutoff = min(end, data["observation_time"].max())
+
+    data = data.drop(columns=stored)[data["observation_time"] <= end]
+    data = build_labels(data, horizons=tuple(horizons), as_of=cutoff)
+    return data[~data["ticker"].isin(INDEX_TICKERS)].reset_index(drop=True), bool(stored)
+
+
+def counts(data: pd.DataFrame, horizon: str, train: pd.DataFrame, start: pd.Timestamp, end: pd.Timestamp) -> dict[str, int]:
+    """
+    Вход: data, horizon, train - строки первого обучения, [start, end)
+    Выход: {initial_train_rows, evaluation_rows, mature_evaluation_rows}; без обоих классов в train или без свечей в периоде - ValueError
+    """
+    ev = data[(data["observation_time"] >= start) & (data["observation_time"] < end)]
+    if train[f"target_dir_{horizon}"].nunique() < 2 or ev.empty:
+        raise ValueError(f"{horizon}: в первом обучении нужны оба класса, а в периоде оценки - свечи")
+    return {
+        "initial_train_rows": len(train),
+        "evaluation_rows": len(ev),
+        "mature_evaluation_rows": int(((ev[f"target_status_{horizon}"] == "OK") & (ev[f"target_known_at_{horizon}"] <= end)).sum()),
+    }
+
+
+def _prepare(config: dict, data_path: str | Path, *, with_eda: bool, allow_test: bool) -> tuple[pd.DataFrame, Scheduler, dict]:
+    """
+    Вход: config, data_path - исходный Parquet, with_eda - считать prepare_features(), allow_test
+    Выход: (данные load() с признаками, scheduler, manifest без обучения)
+    """
+    start, end = check_config(config, allow_test)
+    path = Path(data_path).resolve()
+    data, stored = load(path, config["horizons"], end)
+    base, eda = feature_columns(data), []
+    if with_eda and "base+eda" in config["feature_sets"]:
+        data, eda = prepare_features(data)
+
+    scheduler = make_scheduler(config)
+    cutoff = initial_fit_cutoff(config, start)
+    manifest = {
+        "input": str(path),
+        "data_sha256": sha256(path),
+        "period": {"start": str(start), "end": str(end), "split": config.get("split", "val")},
+        "base_features": base,
+        "eda_features": eda,
+        "counts": {h: counts(data, h, training_frame(data, cutoff, h, scheduler), start, end) for h in config["horizons"]},
+        "regenerated_stored_targets": stored,
+        "initial_train_cutoff": str(cutoff),
+        "versions": {p: importlib.metadata.version(p) for p in ("numpy", "pandas", "pyarrow", "catboost", "scikit-learn")},
+        "config": config,
+        "training_performed": False,
+    }
     return data, scheduler, manifest
 
 
-def _initial_fit_cutoff(config, start):
-    if config.get('mode', 'frozen') == 'frozen' and config.get('split', 'val') in ('val', 'test'):
-        return pd.Timestamp('2023-01-01')
-    return start
-
-
-def _training_frame(data, start, horizon, scheduler):
-    mask = trainable_mask(data, start, horizon)
-    if scheduler.pretrain_window is not None:
-        mask &= data['observation_time'] >= start - scheduler.pretrain_window
-    return data.loc[mask]
-
-
-def preflight(config: dict, data_path: str | Path, *, allow_test=False) -> dict:
-    """Check contracts, labels and dependencies, without feature fitting or training."""
+def preflight(config: dict, data_path: str | Path, *, allow_test: bool = False) -> dict:
+    """
+    Вход: config, data_path, allow_test
+    Выход: manifest - проверка конфигурации, таргетов и размеров без обучения и без prepare_features()
+    """
     _, _, manifest = _prepare(config, data_path, with_eda=False, allow_test=allow_test)
-    manifest['status'] = 'preflight_only_no_training'
-    manifest['eda_status'] = 'safe feature API imported; full feature generation occurs in run'
-    return manifest
+    return {**manifest, "status": "preflight_only_no_training", "eda_status": "safe feature API imported; full feature generation occurs in run"}
 
 
-def _evaluate(predictions, policy):
-    ok = predictions['eligible'].astype(bool)
-    result = compute_metrics(predictions.loc[ok, 'target'].to_numpy(float), predictions.loc[ok, 'p_up'].to_numpy(float))
-    trades, profit = evaluate_profit(predictions, policy)
-    result.update(profit)
-    return trades, result
+def fit_case(frame: pd.DataFrame, horizon: str, params: dict | None, *, case: Path, features: list[str], cleaner: AnomalyCleaner | None) -> Path:
+    """
+    Вход: frame - строки обучения, horizon, params, case - папка варианта, features, cleaner - границы обрезки или None
+    Выход: путь к модели pretrain() в case/models; при cleaner обучение на обрезанных признаках, границы пишутся в метаданные модели
+    """
+    path = pretrain(cleaner.transform(frame) if cleaner else frame, horizon, params, model_dir=case / "models" / f"pretrain_{frame['observation_time'].max():%Y%m%dT%H%M%S}", features=features)
+    if cleaner:
+        meta = json.loads(path.with_suffix(".json").read_text(encoding="utf-8"))
+        save_json(path.with_suffix(".json"), {**meta, "preprocessing": cleaner.to_dict()})
+    return path
 
 
-def _save_result(directory, predictions, policy, descriptor, manifest, started):
+def audit_anomalies(data: pd.DataFrame, initial: pd.DataFrame, threshold: float, path: Path) -> pd.DataFrame:
+    """
+    Вход: data, initial - строки первого обучения, threshold - порог z-score, path - куда сохранить аудит
+    Выход: флаги AnomalyDetectors, обученных на initial, для всех строк data; в path - флаги, принадлежность initial и тип аномалии
+    """
+    flags = AnomalyDetectors(threshold=threshold, seed=0).fit(initial).flags(data)
+    audit = data[["ticker", "begin", "observation_time"]].join(flags)
+    audit["initial_train"] = audit.index.isin(initial.index)
+    audit["type"] = anomaly_type(anomaly_features(data), flags["statistical"] | flags["isolation_forest"])
+    audit.to_parquet(path, index=False)
+    return flags
+
+
+def add_flags(preds: pd.DataFrame, data: pd.DataFrame, flags: pd.DataFrame) -> pd.DataFrame:
+    """
+    Вход: preds из validate(), data, flags из audit_anomalies()
+    Выход: preds с колонками флагов по (ticker, begin); attrs сохраняются
+    """
+    f = data[["ticker", "begin"]].join(flags).set_index(["ticker", "begin"])
+    keys = pd.MultiIndex.from_frame(preds[["ticker", "begin"]])
+    for c in flags:
+        preds[c] = f[c].reindex(keys).to_numpy()
+    return preds
+
+
+def evaluate(preds: pd.DataFrame, policy: dict) -> tuple[pd.DataFrame, dict]:
+    """
+    Вход: preds из validate(), policy - параметры settle()
+    Выход: (сделки, compute_metrics по eligible + profit_summary)
+    """
+    ok = preds["eligible"].astype(bool)
+    trades, profit = evaluate_profit(preds, policy)
+    return trades, {**compute_metrics(preds.loc[ok, "target"].to_numpy(float), preds.loc[ok, "p_up"].to_numpy(float)), **profit}
+
+
+def slices(preds: pd.DataFrame, policy: dict) -> list[dict]:
+    """
+    Вход: preds, policy
+    Выход: evaluate() по тикерам, годам и, если есть, по группам флагов аномалий
+    """
+    groups = [("ticker", preds["ticker"]), ("year", preds["observation_time"].dt.year)] + [(m, preds[m]) for m in FLAGS if m in preds]
+    return [{"dimension": name, "group": bool(g) if name in FLAGS else g, **evaluate(preds.loc[idx], policy)[1]} for name, key in groups for g, idx in preds.groupby(key).groups.items()]
+
+
+def save_result(directory: Path, preds: pd.DataFrame, policy: dict, descriptor: dict, manifest: dict, started: float) -> dict:
+    """
+    Вход: directory - папка варианта, preds, policy, descriptor - model / horizon / features / anomaly_method, manifest, started - время старта
+    Выход: строка сравнения; в directory - predictions, trades, metrics, training_events, slices; запуск в log_run
+    """
     directory.mkdir(parents=True, exist_ok=True)
-    events = predictions.attrs.get('training_events', [])
-    trades, metrics = _evaluate(predictions, policy)
-    predictions.attrs = {}
-    predictions.to_parquet(directory / 'predictions.parquet', index=False)
-    trades.to_parquet(directory / 'trades.parquet', index=False)
-    _save_json(directory / 'metrics.json', metrics)
-    _save_json(directory / 'training_events.json', events)
-    slices = []
-    for field, grouping in [('ticker', predictions['ticker']), ('year', predictions['observation_time'].dt.year)]:
-        for group, positions in predictions.groupby(grouping).groups.items():
-            _, measured = _evaluate(predictions.loc[positions], policy)
-            slices.append({'dimension': field, 'group': group, **measured})
-    if 'statistical' in predictions:
-        for method in ('statistical', 'isolation_forest'):
-            for flag, frame in predictions.groupby(method):
-                _, measured = _evaluate(frame, policy)
-                slices.append({'dimension': method, 'group': bool(flag), **measured})
-    _save_json(directory / 'slices.json', slices)
-    record = {**descriptor, **metrics, 'artifact_dir': directory.name}
-    log_run(model=descriptor['model'], horizon=descriptor['horizon'], split=manifest['period']['split'],
-            metrics=metrics, params=manifest['config'].get('model_params', {}),
-            data_version=manifest['data_sha256'], features=descriptor['features'],
-            notes=manifest['config'].get('notes', ''), tags=['catboost-baseline'],
-            extra={'anomaly_method': descriptor['anomaly_method'], 'policy': policy,
-                   'mode': manifest['config'].get('mode', 'frozen'), 'artifact_dir': str(directory)},
-            duration_sec=time.perf_counter() - started, runs_dir=directory.parent / 'runs')
-    return record
+    events = preds.attrs.pop("training_events", [])
+    trades, metrics = evaluate(preds, policy)
+    preds.to_parquet(directory / "predictions.parquet", index=False)
+    trades.to_parquet(directory / "trades.parquet", index=False)
+    save_json(directory / "metrics.json", metrics)
+    save_json(directory / "training_events.json", events)
+    save_json(directory / "slices.json", slices(preds, policy))
+
+    cfg = manifest["config"]
+    log_run(
+        model=descriptor["model"], horizon=descriptor["horizon"], split=manifest["period"]["split"], metrics=metrics,
+        params=cfg.get("model_params", {}), data_version=manifest["data_sha256"], features=descriptor["features"], notes=cfg.get("notes", ""), tags=["catboost-baseline"],
+        extra={"anomaly_method": descriptor["anomaly_method"], "policy": policy, "mode": cfg.get("mode", "frozen"), "artifact_dir": str(directory)},
+        duration_sec=time.perf_counter() - started, runs_dir=directory.parent / "runs",
+    )
+    return {**descriptor, **metrics, "artifact_dir": directory.name}
 
 
-def run(config: dict, data_path: str | Path, output_dir: str | Path, *, allow_test=False) -> Path:
-    """Train/evaluate all configured cases. Invoke only on the remote training laptop."""
+def run_case(output: Path, data: pd.DataFrame, horizon: str, feature_set: str, method: str, initial: pd.DataFrame, scheduler: Scheduler, manifest: dict) -> tuple[Path, pd.DataFrame]:
+    """
+    Вход: output, data, horizon, feature_set - base | base+eda, method - keep | winsorized, initial - строки первого обучения, scheduler, manifest
+    Выход: (папка варианта output/catboost_{horizon}_{features}_{method} с моделями и final.cbm, прогнозы validate())
+    """
+    cfg = manifest["config"]
+    case = output / f"catboost_{horizon}_{feature_set.replace('+', '_')}_{method}"
+    case.mkdir()
+    features = manifest["base_features"] + (manifest["eda_features"] if feature_set == "base+eda" else [])
+    cleaner = AnomalyCleaner(CLEAN_FEATURES).fit(initial) if method == "winsorized" else None
+
+    preds, _ = validate(
+        data, pd.Timestamp(manifest["period"]["start"]), pd.Timestamp(manifest["period"]["end"]), horizon, scheduler=scheduler,
+        pretrain_fn=partial(fit_case, case=case, features=features, cleaner=cleaner),
+        model_cls=partial(OnlineModel, mode=cfg.get("online_mode", "recalibrate")), params=cfg.get("model_params"),
+        final_model_path=case / "final.cbm", initial_train_cutoff=pd.Timestamp(manifest["initial_train_cutoff"]),
+    )
+    return case, preds
+
+
+def run(config: dict, data_path: str | Path, output_dir: str | Path, *, allow_test: bool = False) -> Path:
+    """
+    Вход: config, data_path, output_dir - новая папка, allow_test
+    Выход: output_dir с manifest, comparison.json, report.md, папкой на каждый вариант CatBoost (горизонт x признаки x обработка аномалий)
+           и константами baseline_up / baseline_prior; запускать только на удалённом ноутбуке для обучения
+    """
     output = Path(output_dir).resolve()
     output.mkdir(parents=True, exist_ok=False)
     data, scheduler, manifest = _prepare(config, data_path, with_eda=True, allow_test=allow_test)
-    _save_json(output / 'manifest.json', manifest)
-    policy = config.get('trading_policy', {})
-    start, end = pd.Timestamp(manifest['period']['start']), pd.Timestamp(manifest['period']['end'])
+    save_json(output / "manifest.json", manifest)
+    policy = config.get("trading_policy", {})
     results = []
-    for horizon in config['horizons']:
-        initial_train = _training_frame(data, pd.Timestamp(manifest['initial_train_cutoff']), horizon, scheduler)
-        detector = None
-        flags = None
-        if config['anomaly_methods'] != ['keep']:
-            detector = AnomalyDetectors(threshold=config.get('anomaly_threshold', 3.5), seed=0)
-            detector.fit(initial_train)
-            flags = detector.flags(data)
-            audit = data[['ticker', 'begin', 'observation_time']].join(flags)
-            audit['initial_train'] = audit.index.isin(initial_train.index)
-            audit['type'] = anomaly_type(anomaly_features(data), flags['statistical'] | flags['isolation_forest'])
-            audit.to_parquet(output / f'anomalies_{horizon}.parquet', index=False)
+
+    for h in config["horizons"]:
+        initial = training_frame(data, pd.Timestamp(manifest["initial_train_cutoff"]), h, scheduler)
+        flags = audit_anomalies(data, initial, config.get("anomaly_threshold", 3.5), output / f"anomalies_{h}.parquet") if config["anomaly_methods"] != ["keep"] else None
         reference = None
-        for feature_set in config['feature_sets']:
-            features = manifest['base_features'] + (manifest['eda_features'] if feature_set == 'base+eda' else [])
-            for anomaly_method in config['anomaly_methods']:
+
+        for feature_set in config["feature_sets"]:
+            for method in config["anomaly_methods"]:
                 started = time.perf_counter()
-                case = output / f'catboost_{horizon}_{feature_set.replace("+", "_")}_{anomaly_method}'
-                case.mkdir()
-                cleaner = AnomalyCleaner(CLEAN_FEATURES).fit(initial_train) if anomaly_method == 'winsorized' else None
-                def fit(frame, h, parameters, *, destination=case):
-                    step_dir = destination / 'models' / f'pretrain_{frame["observation_time"].max():%Y%m%dT%H%M%S}'
-                    training = cleaner.transform(frame) if cleaner is not None else frame
-                    path = pretrain(training, h, parameters, model_dir=step_dir, features=features)
-                    if cleaner is not None:
-                        metadata = json.loads(path.with_suffix('.json').read_text(encoding='utf-8'))
-                        metadata['preprocessing'] = cleaner.to_dict()
-                        _save_json(path.with_suffix('.json'), metadata)
-                    return path
-                predictions, _ = validate(
-                    data, start, end, horizon, scheduler=scheduler, pretrain_fn=fit,
-                    model_cls=partial(OnlineModel, mode=config.get('online_mode', 'recalibrate')),
-                    params=config.get('model_params'),
-                    final_model_path=case / 'final.cbm',
-                    initial_train_cutoff=pd.Timestamp(manifest['initial_train_cutoff']))
-                if detector is not None:
-                    events = predictions.attrs.get('training_events', [])
-                    observed_flags = data[['ticker', 'begin']].join(flags)
-                    predictions = predictions.merge(observed_flags, on=['ticker', 'begin'], how='left', validate='one_to_one')
-                    predictions.attrs['training_events'] = events
+                case, preds = run_case(output, data, h, feature_set, method, initial, scheduler, manifest)
+                if flags is not None:
+                    preds = add_flags(preds, data, flags)
                 if reference is None:
-                    reference = predictions.copy()
-                descriptor = {'model': 'catboost', 'horizon': horizon, 'features': feature_set, 'anomaly_method': anomaly_method}
-                results.append(_save_result(case, predictions, policy, descriptor, manifest, started))
-        # Both constants are genuinely out-of-sample; prior is estimated only before start.
-        for name, probability in [('baseline_up', 1.0), ('baseline_prior', float(initial_train[f'target_dir_{horizon}'].mean()))]:
-            predictions = reference.copy()
-            predictions.attrs = {}
-            predictions['p_up'] = probability
-            descriptor = {'model': name, 'horizon': horizon, 'features': 'constant', 'anomaly_method': 'keep'}
-            results.append(_save_result(output / f'{name}_{horizon}', predictions, policy, descriptor, manifest, time.perf_counter()))
-    _save_json(output / 'comparison.json', results)
-    manifest['training_performed'] = True
-    manifest['status'] = 'completed'
-    _save_json(output / 'manifest.json', manifest)
-    _write_report(output, results, manifest)
+                    reference = preds.copy()
+                    reference.attrs = {}
+                results.append(save_result(case, preds, policy, {"model": "catboost", "horizon": h, "features": feature_set, "anomaly_method": method}, manifest, started))
+
+        for name, p in [("baseline_up", 1.0), ("baseline_prior", float(initial[f"target_dir_{h}"].mean()))]:
+            results.append(save_result(output / f"{name}_{h}", reference.assign(p_up=p), policy, {"model": name, "horizon": h, "features": "constant", "anomaly_method": "keep"}, manifest, time.perf_counter()))
+
+    save_json(output / "comparison.json", results)
+    save_json(output / "manifest.json", {**manifest, "training_performed": True, "status": "completed"})
+    write_report(output, results, manifest)
+
     return output
 
 
-def _write_report(output, results, manifest):
-    lines = ['# CatBoost baseline: фактический прогон', '',
-             f'Датасет SHA256: `{manifest["data_sha256"]}`.',
-             f'Период: {manifest["period"]["start"]} - {manifest["period"]["end"]}, правая граница исключена.', '',
-             'CEM - средняя прибыль независимой виртуальной сделки, не доходность портфеля. ',
-             'Позиции могут перекрываться; бюджет, лоты, дивиденды и корпоративные действия не моделируются.',
-             'Нулевые комиссии/проскальзывание означают только gross-сценарий. Не использовать как подтверждение торговой доходности.', '',
-             '| Модель | Горизонт | Признаки | Аномалии train | CEM | Сделок | Brier | ROC-AUC |',
-             '|---|---|---|---|---:|---:|---:|---:|']
-    for row in results:
-        values = [row.get(k) for k in ('model', 'horizon', 'features', 'anomaly_method', 'cem', 'n_trades', 'brier', 'roc_auc')]
-        lines.append('| ' + ' | '.join('не определено' if v is None else f'{v:.6g}' if isinstance(v, float) else str(v) for v in values) + ' |')
-    lines += ['', '## Интерпретация',
-              '- Робастный z-score/MAD и IsolationForest по методике Матвея описывают train/val. Winsorization меняет выбранные признаки с порогами train; наблюдения val и цены сохраняются.',
-              '- base+eda использует циклические и технические признаки из src/features.py. ARMA / GARCH, диагностика ряда и RL в baseline пока не включались.',
-              '- Качество по тикерам, годам и группам аномалий: `*/slices.json`. Совпадение двух методов: `anomalies_*.parquet`.',
-              '- Сравнивать CEM только в пределах одного горизонта и политики; учитывать n_trades и profit_per_entry_notional.',
-              '- Выбор модели делается на val. Test запускается отдельно после фиксации решений.', '']
-    (output / 'report.md').write_text('\n'.join(lines), encoding='utf-8')
+def write_report(output: Path, results: list[dict], manifest: dict) -> None:
+    """
+    Вход: output, results из run(), manifest
+    Выход: None; report.md с хешем данных, периодом, таблицей вариантов и правилами сравнения
+    """
+    cols = ["model", "horizon", "features", "anomaly_method", "cem", "n_trades", "brier", "roc_auc"]
+    rows = ["| " + " | ".join("не определено" if r.get(k) is None else f"{r[k]:.6g}" if isinstance(r[k], float) else str(r[k]) for k in cols) + " |" for r in results]
+    lines = [
+        "# CatBoost baseline", "",
+        f"Датасет SHA256: `{manifest['data_sha256']}`. Период: {manifest['period']['start']} - {manifest['period']['end']}, правая граница исключена.", "",
+        "| Модель | Горизонт | Признаки | Аномалии train | CEM | Сделок | Brier | ROC-AUC |",
+        "|---|---|---|---|---:|---:|---:|---:|",
+        *rows, "",
+        *[f"- {n}" for n in REPORT_NOTES], "",
+    ]
+    (output / "report.md").write_text("\n".join(lines), encoding="utf-8")

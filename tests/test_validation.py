@@ -2,15 +2,12 @@ from functools import partial
 
 import numpy as np
 import pandas as pd
-import pytest
 
 from src.labels import build_labels
 from src.online import OnlineModel
 from src.pretrain import pretrain
 from src.scheduler import Scheduler
 from src.validation import validate
-
-pytestmark = pytest.mark.training
 
 
 def candles():
