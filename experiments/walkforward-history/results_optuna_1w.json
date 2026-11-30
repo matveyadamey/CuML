@@ -1,0 +1,78 @@
+{
+  "smoke": false,
+  "metric": "average_precision",
+  "threads": 16,
+  "optuna": {
+    "trials": 20,
+    "seed": 42,
+    "device": "CPU deterministic",
+    "space": {
+      "base_iterations": [
+        10,
+        200
+      ],
+      "base_depth": [
+        3,
+        7
+      ],
+      "base_lr": [
+        0.02,
+        0.2
+      ],
+      "continue_trees": [
+        10,
+        100
+      ],
+      "continue_lr": [
+        0.01,
+        0.1
+      ]
+    },
+    "selection": "max AP on pooled 6-block continue CV inside train"
+  },
+  "1w": {
+    "best_params": {
+      "base_iterations": 134,
+      "base_depth": 5,
+      "base_lr": 0.13751429827887168,
+      "continue_trees": 15,
+      "continue_lr": 0.012863089317005043
+    },
+    "best_cv6_ap": 0.516159392238223,
+    "cv12": {
+      "roc_auc": 0.49712670694570743,
+      "accuracy": 0.4954149753020003,
+      "brier": 0.40116957081808186,
+      "log_loss": 1.471325088723526,
+      "ece": 0.363605231699259,
+      "n_signals": 163576,
+      "n_trades": 149109,
+      "cumulative_profit": -8489972.684078407,
+      "cem": -56.938029790813474,
+      "enough_trades": true,
+      "mean_profit_per_signal": -51.90231258912314,
+      "profit_per_entry_notional": -0.004411615164310058,
+      "profit_per_turnover": -0.002204712837730992,
+      "win_rate": 0.48580568577349453,
+      "average_precision": 0.48904838648813287
+    },
+    "val": {
+      "roc_auc": 0.5063170151373659,
+      "accuracy": 0.5024833562295256,
+      "brier": 0.3081538792282229,
+      "log_loss": 0.8554817742933659,
+      "ece": 0.2118660873658506,
+      "n_signals": 66241,
+      "n_trades": 50817,
+      "cumulative_profit": 2205137.321363166,
+      "cem": 43.39369347586764,
+      "enough_trades": true,
+      "mean_profit_per_signal": 33.289614005875,
+      "profit_per_entry_notional": 0.003903815587525829,
+      "profit_per_turnover": 0.001950743078703362,
+      "win_rate": 0.5045358836609796,
+      "average_precision": 0.5165135258805895
+    }
+  },
+  "seconds": 137.9
+}

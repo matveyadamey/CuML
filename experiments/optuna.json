@@ -1,0 +1,13 @@
+{
+  "family": "optuna",
+  "protocol_id": "calendar-block-v2-mature-causal-cleaner-team-weights",
+  "horizons": ["1d", "1w"],
+  "blocks": [6],
+  "modes": ["continue"],
+  "trials": 20,
+  "start": "2023-01-01",
+  "end": "2025-01-01",
+  "evidence_kind": "current",
+  "model_params": {"random_seed": 42, "thread_count": 16, "task_type": "CPU"},
+  "trading_policy": {"threshold": 0.6, "max_shares": 100, "sizing": "confidence", "commission_bps": 0, "slippage_bps": 0}
+}

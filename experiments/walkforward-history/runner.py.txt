@@ -1,0 +1,55 @@
+"""Run an experiment script under Windows Task Scheduler: state + log.
+
+Child arguments are passed as one quoted string in --child-args.
+"""
+import argparse
+import json
+import os
+import shlex
+import subprocess
+import sys
+import traceback
+from datetime import datetime, timezone
+from pathlib import Path
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--python', required=True)
+    parser.add_argument('--script', required=True)
+    parser.add_argument('--job-dir', required=True)
+    parser.add_argument('--child-args', default='')
+    args = parser.parse_args()
+    if os.path.normcase(os.path.realpath(sys.executable)) != os.path.normcase(os.path.realpath(args.python)) \
+            or sys.prefix == sys.base_prefix:
+        raise RuntimeError('Expected the absolute isolated training interpreter')
+    child_args = shlex.split(args.child_args, posix=False)
+    job = Path(args.job_dir).resolve()
+    job.mkdir(parents=True, exist_ok=False)
+    state = {'status': 'starting', 'wrapper_pid': os.getpid(), 'python': sys.executable,
+             'started_at': datetime.now(timezone.utc).isoformat()}
+
+    def save():
+        (job / 'state.tmp').write_text(json.dumps(state, indent=2), encoding='utf-8')
+        (job / 'state.tmp').replace(job / 'state.json')
+
+    save()
+    command = [sys.executable, '-u', args.script, *child_args]
+    state['command'] = command
+    environment = dict(os.environ, PYTHONUTF8='1', PYTHONIOENCODING='utf-8')
+    try:
+        with (job / 'training.log').open('w', encoding='utf-8') as log:
+            child = subprocess.Popen(command, shell=False, stdout=log, stderr=subprocess.STDOUT, env=environment)
+            state.update(status='running', child_pid=child.pid)
+            save()
+            code = child.wait()
+        state.update(status='completed' if code == 0 else 'failed', exit_code=code)
+    except Exception:
+        state.update(status='failed', exit_code=1, error=traceback.format_exc())
+    state['finished_at'] = datetime.now(timezone.utc).isoformat()
+    save()
+    return state['exit_code']
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

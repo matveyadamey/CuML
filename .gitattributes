@@ -1,0 +1,9 @@
+# Historical evidence is byte-exact, independent of Git autocrlf.
+experiments/walkforward-history/walkforward_experiment.py.txt -text
+experiments/walkforward-history/walkforward_auc.py.txt -text
+experiments/walkforward-history/walkforward_continue_optuna.py.txt -text
+experiments/walkforward-history/runner.py.txt -text
+experiments/walkforward-history/results.json -text
+experiments/walkforward-history/results_auc.json -text
+experiments/walkforward-history/results_optuna_1d.json -text
+experiments/walkforward-history/results_optuna_1w.json -text
