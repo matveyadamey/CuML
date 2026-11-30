@@ -1,0 +1,34 @@
+{
+  "evidence_kind": "historical",
+  "archive_source": "local scratch/cuml-walkforward; remote executed source identity not independently verified",
+  "sha256": {
+    "walkforward_experiment.py.txt": "5a502c450be04a972a0b5f07f9157c2d82da095bbb7bbdd93560089f9463566e",
+    "walkforward_auc.py.txt": "0534efb49f36e3cd65316c443ef1f7d57f23e1a58edf585f6e4bf678064efbe0",
+    "walkforward_continue_optuna.py.txt": "e8acdf732208caf091bb03a1233cf503cb868b72417de44791547795f8186d3c",
+    "runner.py.txt": "f1b2d9b31bfe74a1011db4d8b716fbf49877737f6b6cd9655d0041e348b1aaea",
+    "results.json": "b0484bb32f515fe744d5a62fa3592b54808c4edd45f9097bd98ccc98808d34ba",
+    "results_auc.json": "e5eb042e618dae443b159e43e2cb3ae455e1d105c07ce1b3bcab2627407dd30d",
+    "results_optuna_1d.json": "488f9e9fd7c3f2ea179e38085c71ba3ed2b6c8b13894884e110933bd08aac514",
+    "results_optuna_1w.json": "3625c031f1358df0d6f8bb6cbe0489b372faccd5a4d0a06c345e8e8303565e92"
+  },
+  "original_execution_provenance": {
+    "git_commit": "unknown",
+    "environment": "unknown",
+    "input_sha256": "unknown",
+    "runner_exit_code": "unknown",
+    "remote_artifacts": "original job/trial provenance unknown; native model files separately inventoried under native_model_archive",
+    "execution_timestamp": "unknown"
+  },
+  "limitations": [
+    "Cleaner fitted on full history before earlier CV folds: future preprocessing leakage.",
+    "Models trained on cleaned inputs but predicted on raw inputs: preprocessing mismatch.",
+    "Optuna selected 6-block trajectory then evaluated/fitted 12-block trajectory; these are different experiments.",
+    "AUC claimed .001 tolerance but historical selection used exact tuple maximum.",
+    "Historical compare has exactly five cases per horizon (frozen once), ten total.",
+    "Continue final checkpoints/schema incomplete and full Optuna trial ledger/SQLite absent; never fabricate missing trials.",
+    "Recorded metrics are original aggregate evidence, not corrected protocol quality.",
+    "6-block CV covers [2013,2023), 12-block CV [2012,2023), not identical scoring samples.",
+    "Validation was reused across experiments; it is not untouched. Test must not be used for selection.",
+    "Import timestamp/git/environment describe import only; original execution provenance remains unknown."
+  ]
+}

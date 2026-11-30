@@ -1,0 +1,213 @@
+"""Continue-mode selection by average precision with Optuna, outside the repo.
+
+Protocol fixed before the run:
+- selection metric: average precision (PR-AUC) over the pooled predictions of
+  6 walk-forward continue blocks of 2 years inside the train period;
+- Optuna search: base iterations 10-200, base depth 3-7, base learning rate
+  0.02-0.2 (log), continuation trees 10-100, continuation learning rate
+  0.01-0.1 (log); 20 trials per horizon; seed 42; CPU deterministic;
+- the winner continues through all 12 one-year blocks up to 2023 and is then
+  evaluated on val 2023-2024 exactly once;
+- comparison target: frozen 25 trees from the previous experiment.
+
+No repository or GitHub changes. Training only on the remote laptop.
+"""
+import argparse
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+sys.path.insert(0, r'C:\ml\CuML-baseline-20261129')
+
+import numpy as np
+import pandas as pd
+from catboost import CatBoostClassifier
+from sklearn.metrics import average_precision_score
+import optuna
+
+from src.anomalies import AnomalyCleaner, CLEAN_FEATURES
+from src.data import evaluable_mask, feature_columns, load_dataset, trainable_mask
+from src.eda import prepare_eda_features
+from src.labels import build_labels
+from src.metrics import compute_metrics
+from src.pretrain import DEFAULT_PARAMS, pretrain
+from src.profit import TradingPolicy, evaluate_profit
+
+optuna.logging.set_verbosity(optuna.logging.WARNING)
+
+DATA_PATH = r'C:\ml\CuML-baseline-20261129\dataset.parquet'
+OUT_ROOT = Path(r'C:\ml\walkforward-optuna-experiment\results')
+INDICES = {'IMOEX', 'MOEXFN'}
+HORIZONS = ('1d', '1w')
+END_VAL = pd.Timestamp('2025-01-01')
+TRAIN_CUTOFF = pd.Timestamp('2023-01-01')
+POLICY = TradingPolicy()
+BLOCK_6 = [2011, 2013, 2015, 2017, 2019, 2021, 2023]
+BLOCK_12 = list(range(2011, 2024))
+
+
+def block_ranges(bounds):
+    return [(pd.Timestamp(f'{start}-01-01'), pd.Timestamp(f'{end}-01-01'))
+            for start, end in zip(bounds[:-1], bounds[1:])]
+
+
+def load_prepared():
+    data = load_dataset('full', data_path=DATA_PATH)
+    assert not any(column.startswith('target_') for column in data.columns)
+    data = data.loc[data['observation_time'] <= END_VAL].copy()
+    cutoff = min(END_VAL, data['observation_time'].max())
+    data = build_labels(data, horizons=HORIZONS, as_of=cutoff)
+    data = data.loc[~data['ticker'].isin(INDICES)].reset_index(drop=True)
+    base_features = feature_columns(data)
+    data, eda_features = prepare_eda_features(data)
+    return data, base_features + eda_features
+
+
+def known_train(data, horizon, known_until):
+    return data.loc[trainable_mask(data, known_until, horizon)]
+
+
+def fit_base(train, horizon, features, iterations, depth, learning_rate):
+    model = CatBoostClassifier(**dict(DEFAULT_PARAMS, iterations=iterations, depth=depth,
+                                      learning_rate=learning_rate, task_type='CPU',
+                                      thread_count=THREADS, random_seed=42))
+    model.fit(train[features], train[f'target_dir_{horizon}'].astype(int))
+    return model
+
+
+def continue_fit(model, train, horizon, features, trees, learning_rate):
+    updated = CatBoostClassifier(**dict(DEFAULT_PARAMS, iterations=trees,
+                                        depth=model.get_params()['depth'],
+                                        learning_rate=learning_rate, task_type='CPU',
+                                        thread_count=THREADS, random_seed=42))
+    updated.fit(train[features], train[f'target_dir_{horizon}'].astype(int), init_model=model)
+    return updated
+
+
+def predict(model, data, horizon, features, low, high, known_until):
+    chunk = data.loc[(data['observation_time'] >= low) & (data['observation_time'] < high)]
+    if chunk.empty:
+        return pd.DataFrame()
+    probabilities = np.asarray(model.predict_proba(chunk[features])[:, 1], dtype=float)
+    return pd.DataFrame({
+        'ticker': chunk['ticker'].to_numpy(),
+        'begin': chunk['begin'].to_numpy(),
+        'observation_time': chunk['observation_time'].to_numpy(),
+        'p_up': probabilities,
+        'target': chunk[f'target_dir_{horizon}'].to_numpy(),
+        'target_known_at': chunk[f'target_known_at_{horizon}'].to_numpy(),
+        'entry_price': chunk['close'].to_numpy(),
+        'exit_price': chunk[f'target_price_{horizon}'].to_numpy(),
+        'eligible': evaluable_mask(data, horizon, now=known_until).loc[chunk.index].to_numpy(),
+    })
+
+
+def continue_run(data, horizon, features, cleaner, ranges, base, cont):
+    parts = []
+    train = cleaner.transform(known_train(data, horizon, ranges[0][1]))
+    model = fit_base(train, horizon, features, base['iterations'], base['depth'], base['lr'])
+    previous_until = ranges[0][1]
+    for k in range(1, len(ranges)):
+        next_low, next_high = ranges[k]
+        parts.append(predict(model, data, horizon, features, next_low, next_high, next_high))
+        fresh = known_train(data, horizon, next_high).loc[
+            ~trainable_mask(data, previous_until, horizon)]
+        model = continue_fit(model, cleaner.transform(fresh), horizon, features,
+                             cont['trees'], cont['lr'])
+        previous_until = next_high
+    return pd.concat(parts, ignore_index=True), model
+
+
+def average_precision_of(frame):
+    ok = frame['eligible'].astype(bool)
+    return float(average_precision_score(frame.loc[ok, 'target'].to_numpy(float),
+                                         frame.loc[ok, 'p_up'].to_numpy(float)))
+
+
+def metrics_of(frame):
+    ok = frame['eligible'].astype(bool)
+    metrics = compute_metrics(frame.loc[ok, 'target'].to_numpy(float),
+                              frame.loc[ok, 'p_up'].to_numpy(float))
+    _, profit = evaluate_profit(frame, POLICY)
+    metrics.update(profit)
+    metrics['average_precision'] = average_precision_of(frame)
+    return metrics
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--smoke', action='store_true')
+    parser.add_argument('--full', action='store_true')
+    parser.add_argument('--horizon', choices=HORIZONS, default=None)
+    parser.add_argument('--threads', type=int, default=8)
+    args = parser.parse_args()
+    if args.smoke == args.full:
+        parser.error('Exactly one of --smoke or --full is required')
+    os.environ.setdefault('PYTHONUTF8', '1')
+    os.environ.setdefault('PYTHONIOENCODING', 'utf-8')
+    OUT_ROOT.mkdir(parents=True, exist_ok=True)
+    started = time.perf_counter()
+    trials = 2 if args.smoke else 20
+    horizons = (args.horizon,) if args.horizon else HORIZONS
+    global THREADS
+    THREADS = args.threads
+
+    data, features = load_prepared()
+    print(f'prepared {len(data)} rows, {len(features)} features, threads={THREADS}', flush=True)
+
+    report = {'smoke': args.smoke, 'metric': 'average_precision', 'threads': THREADS,
+              'optuna': {'trials': trials, 'seed': 42, 'device': 'CPU deterministic',
+                         'space': {'base_iterations': [10, 200], 'base_depth': [3, 7],
+                                   'base_lr': [0.02, 0.2], 'continue_trees': [10, 100],
+                                   'continue_lr': [0.01, 0.1]},
+                         'selection': 'max AP on pooled 6-block continue CV inside train'}}
+    for horizon in horizons:
+        horizon_dir = OUT_ROOT / horizon
+        horizon_dir.mkdir(exist_ok=True)
+        cleaner = AnomalyCleaner(CLEAN_FEATURES).fit(known_train(data, horizon, TRAIN_CUTOFF))
+        ranges6 = block_ranges(BLOCK_6)
+        ranges12 = block_ranges(BLOCK_12)
+
+        def objective(trial):
+            base = {'iterations': trial.suggest_int('base_iterations', 10, 200),
+                    'depth': trial.suggest_int('base_depth', 3, 7),
+                    'lr': trial.suggest_float('base_lr', 0.02, 0.2, log=True)}
+            cont = {'trees': trial.suggest_int('continue_trees', 10, 100),
+                    'lr': trial.suggest_float('continue_lr', 0.01, 0.1, log=True)}
+            cv, _ = continue_run(data, horizon, features, cleaner, ranges6, base, cont)
+            return average_precision_of(cv)
+
+        study = optuna.create_study(direction='maximize',
+                                    sampler=optuna.samplers.TPESampler(seed=42))
+        study.optimize(objective, n_trials=trials)
+        best = study.best_params
+        base = {'iterations': best['base_iterations'], 'depth': best['base_depth'],
+                'lr': best['base_lr']}
+        cont = {'trees': best['continue_trees'], 'lr': best['continue_lr']}
+        cv12, final_model = continue_run(data, horizon, features, cleaner, ranges12, base, cont)
+        val = predict(final_model, data, horizon, features, TRAIN_CUTOFF, END_VAL, END_VAL)
+        if args.full:
+            val.to_parquet(horizon_dir / 'winner_val_predictions.parquet', index=False)
+            cv12.to_parquet(horizon_dir / 'winner_cv12_predictions.parquet', index=False)
+            pretrain(cleaner.transform(known_train(data, horizon, ranges12[0][1])),
+                     horizon, dict(DEFAULT_PARAMS, iterations=base['iterations'], depth=base['depth'],
+                                   learning_rate=base['lr'], task_type='CPU', thread_count=THREADS),
+                     model_dir=horizon_dir / 'winner_base', features=features)
+            final_model.save_model(str(horizon_dir / 'winner_final.cbm'))
+        report[horizon] = {'best_params': best, 'best_cv6_ap': float(study.best_value),
+                           'cv12': metrics_of(cv12), 'val': metrics_of(val)}
+        print(f'{horizon} best {best} cv6_ap={study.best_value:.4f} val {metrics_of(val)}', flush=True)
+
+    report['seconds'] = round(time.perf_counter() - started, 1)
+    suffix = f'_{args.horizon}' if args.horizon else ''
+    result_path = OUT_ROOT / f'results{suffix}.json'
+    result_path.write_text(
+        json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False), encoding='utf-8')
+    print('REPORT_WRITTEN', result_path, flush=True)
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

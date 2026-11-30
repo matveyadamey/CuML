@@ -1,0 +1,224 @@
+"""Walk-forward comparison: frozen vs refit vs continue.
+
+Runs OUTSIDE the repository against the published remote code and the local
+corrected Parquet. No repository file is modified and nothing is pushed.
+Training happens only on the remote laptop (GPU for full fits, CPU for
+CatBoost init_model continuation, which supports CPU only).
+
+Protocol (fixed before the run, not tuned on val):
+- one feature set: base+eda with Matvey's per-ticker winsorization fitted
+  on the whole 2011-2022 history, exactly like the published baseline;
+- same CatBoost parameters as the baseline: iterations=300, depth=6,
+  learning_rate=0.05, seed=42, GPU;
+- continue mode adds 50 trees per block with the same parameters on CPU;
+- walk-forward folds live strictly inside the train period 2011-2022;
+  val 2023-2024 is predicted only by the final model of each mode;
+- 6 blocks of 2 years and 12 blocks of 1 year are separate experiments.
+"""
+import argparse
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+sys.path.insert(0, r'C:\ml\CuML-baseline-20261129')
+
+import numpy as np
+import pandas as pd
+from catboost import CatBoostClassifier
+
+from src.anomalies import AnomalyCleaner, CLEAN_FEATURES
+from src.data import evaluable_mask, feature_columns, load_dataset, target_column, trainable_mask
+from src.eda import prepare_eda_features
+from src.labels import build_labels
+from src.metrics import compute_metrics
+from src.pretrain import DEFAULT_PARAMS, pretrain
+from src.profit import TradingPolicy, evaluate_profit
+
+DATA_PATH = r'C:\ml\CuML-baseline-20261129\dataset.parquet'
+OUT_ROOT = Path(r'C:\ml\walkforward-experiment\results')
+INDICES = {'IMOEX', 'MOEXFN'}
+HORIZONS = ('1d', '1w')
+END_VAL = pd.Timestamp('2025-01-01')
+TRAIN_CUTOFF = pd.Timestamp('2023-01-01')
+FULL_TREES = 300
+CONTINUE_TREES = 50
+POLICY = TradingPolicy()
+
+
+def load_prepared():
+    """Replicate the published baseline data path without writing anywhere."""
+    data = load_dataset('full', data_path=DATA_PATH)
+    assert not any(column.startswith('target_') for column in data.columns)
+    data = data.loc[data['observation_time'] <= END_VAL].copy()
+    cutoff = min(END_VAL, data['observation_time'].max())
+    data = build_labels(data, horizons=HORIZONS, as_of=cutoff)
+    data = data.loc[~data['ticker'].isin(INDICES)].reset_index(drop=True)
+    base_features = feature_columns(data)
+    data, eda_features = prepare_eda_features(data)
+    return data, base_features + eda_features
+
+
+def block_ranges(n_blocks):
+    if n_blocks == 6:
+        bounds = [2011, 2013, 2015, 2017, 2019, 2021, 2023]
+    elif n_blocks == 12:
+        bounds = list(range(2011, 2024))
+    else:
+        raise ValueError('Only 6 or 12 blocks are supported')
+    return [(pd.Timestamp(f'{start}-01-01'), pd.Timestamp(f'{end}-01-01'))
+            for start, end in zip(bounds[:-1], bounds[1:])]
+
+
+def known_train(data, horizon, known_until):
+    return data.loc[trainable_mask(data, known_until, horizon)]
+
+
+def fit_full(train, horizon, features, model_dir, n_trees):
+    """Full GPU fit via the published pretrain path; returns a loaded CPU model."""
+    path = pretrain(train, horizon,
+                    dict(DEFAULT_PARAMS, iterations=n_trees, task_type='GPU', devices='0'),
+                    model_dir=model_dir, features=features)
+    model = CatBoostClassifier()
+    model.load_model(str(path))
+    return model
+
+
+def continue_fit(model, train, horizon, features, n_trees):
+    """One continuation block on CPU via init_model with pretrain parameters."""
+    X, y = train[features], train[target_column(horizon)].astype(int)
+    updated = CatBoostClassifier(**dict(DEFAULT_PARAMS, iterations=n_trees, task_type='CPU'))
+    updated.fit(X, y, init_model=model)
+    return updated
+
+
+def predict(model, data, horizon, features, low, high, known_until):
+    chunk = data.loc[(data['observation_time'] >= low) & (data['observation_time'] < high)]
+    if chunk.empty:
+        return pd.DataFrame()
+    probabilities = np.asarray(model.predict_proba(chunk[features])[:, 1], dtype=float)
+    return pd.DataFrame({
+        'ticker': chunk['ticker'].to_numpy(),
+        'begin': chunk['begin'].to_numpy(),
+        'observation_time': chunk['observation_time'].to_numpy(),
+        'p_up': probabilities,
+        'target': chunk[f'target_dir_{horizon}'].to_numpy(),
+        'target_known_at': chunk[f'target_known_at_{horizon}'].to_numpy(),
+        'entry_price': chunk['close'].to_numpy(),
+        'exit_price': chunk[f'target_price_{horizon}'].to_numpy(),
+        'eligible': evaluable_mask(data, horizon, now=known_until).loc[chunk.index].to_numpy(),
+    })
+
+
+def metrics_for(frame):
+    ok = frame['eligible'].astype(bool)
+    metrics = compute_metrics(frame.loc[ok, 'target'].to_numpy(float),
+                              frame.loc[ok, 'p_up'].to_numpy(float))
+    _, profit = evaluate_profit(frame, POLICY)
+    metrics.update(profit)
+    return metrics
+
+
+def run_frozen(data, horizon, features, cleaner, model_dir, full_trees):
+    train = cleaner.transform(known_train(data, horizon, TRAIN_CUTOFF))
+    model = fit_full(train, horizon, features, model_dir, full_trees)
+    val = predict(model, data, horizon, features, TRAIN_CUTOFF, END_VAL, END_VAL)
+    return None, metrics_for(val), val
+
+
+def run_refit(data, horizon, features, cleaner, blocks, model_dir, full_trees):
+    cv_parts = []
+    model = None
+    for k in range(len(blocks) - 1):
+        train = cleaner.transform(known_train(data, horizon, blocks[k][1]))
+        model = fit_full(train, horizon, features, model_dir / f'refit_{k:02d}', full_trees)
+        next_low, next_high = blocks[k + 1]
+        cv_parts.append(predict(model, data, horizon, features, next_low, next_high, next_high))
+    cv = pd.concat(cv_parts, ignore_index=True)
+    # The val model is always retrained on the complete history up to 2023.
+    final_train = cleaner.transform(known_train(data, horizon, TRAIN_CUTOFF))
+    model = fit_full(final_train, horizon, features, model_dir / 'refit_final', full_trees)
+    val = predict(model, data, horizon, features, TRAIN_CUTOFF, END_VAL, END_VAL)
+    return metrics_for(cv), metrics_for(val), val
+
+
+def run_continue(data, horizon, features, cleaner, blocks, model_dir, full_trees, continue_trees):
+    cv_parts = []
+    train = cleaner.transform(known_train(data, horizon, blocks[0][1]))
+    model = fit_full(train, horizon, features, model_dir / 'continue_00', full_trees)
+    previous_until = blocks[0][1]
+    for k in range(1, len(blocks)):
+        next_low, next_high = blocks[k]
+        cv_parts.append(predict(model, data, horizon, features, next_low, next_high, next_high))
+        fresh = known_train(data, horizon, next_high).loc[
+            ~trainable_mask(data, previous_until, horizon)]
+        model = continue_fit(model, cleaner.transform(fresh), horizon, features, continue_trees)
+        previous_until = next_high
+    cv = pd.concat(cv_parts, ignore_index=True)
+    val = predict(model, data, horizon, features, TRAIN_CUTOFF, END_VAL, END_VAL)
+    return metrics_for(cv), metrics_for(val), val
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--smoke', action='store_true')
+    parser.add_argument('--full', action='store_true')
+    args = parser.parse_args()
+    if args.smoke == args.full:
+        parser.error('Exactly one of --smoke or --full is required')
+
+    os.environ.setdefault('PYTHONUTF8', '1')
+    os.environ.setdefault('PYTHONIOENCODING', 'utf-8')
+    OUT_ROOT.mkdir(parents=True, exist_ok=True)
+
+    started = time.perf_counter()
+    data, features = load_prepared()
+    print(f'prepared {len(data)} rows, {len(features)} features, '
+          f'{data.observation_time.min()} - {data.observation_time.max()}', flush=True)
+
+    full_trees = FULL_TREES if args.full else 5
+    continue_trees = CONTINUE_TREES if args.full else 3
+    block_options = (6, 12) if args.full else (6,)
+
+    report = {'smoke': args.smoke, 'protocol': {
+        'features': 'base+eda/winsorized', 'full_trees': full_trees,
+        'continue_trees': continue_trees, 'train_cutoff': str(TRAIN_CUTOFF),
+        'val': [str(TRAIN_CUTOFF), str(END_VAL)], 'policy': 'threshold .6, max_shares 100, confidence, zero costs'}}
+    for horizon in HORIZONS:
+        horizon_dir = OUT_ROOT / horizon
+        horizon_dir.mkdir(exist_ok=True)
+        cleaner = AnomalyCleaner(CLEAN_FEATURES).fit(known_train(data, horizon, TRAIN_CUTOFF))
+        report[horizon] = {}
+        # frozen does not depend on the block split; computed once per horizon.
+        cv, val, predictions = run_frozen(data, horizon, features, cleaner, horizon_dir / 'frozen', full_trees)
+        report[horizon]['frozen'] = {'val': val}
+        if args.full:
+            predictions.to_parquet(horizon_dir / 'frozen_val_predictions.parquet', index=False)
+        print(f'{horizon} frozen val {val}', flush=True)
+        for n_blocks in block_options:
+            blocks = block_ranges(n_blocks)
+            for mode, runner in (('refit', run_refit), ('continue', run_continue)):
+                label = f'{mode}_{n_blocks}'
+                if mode == 'continue':
+                    cv_metrics, val_metrics, predictions = runner(
+                        data, horizon, features, cleaner, blocks, horizon_dir / label,
+                        full_trees, continue_trees)
+                else:
+                    cv_metrics, val_metrics, predictions = runner(
+                        data, horizon, features, cleaner, blocks, horizon_dir / label,
+                        full_trees)
+                report[horizon][label] = {'cv': cv_metrics, 'val': val_metrics}
+                if args.full:
+                    predictions.to_parquet(horizon_dir / f'{label}_val_predictions.parquet', index=False)
+                print(f'{horizon} {label} cv {cv_metrics} val {val_metrics}', flush=True)
+
+    report['seconds'] = round(time.perf_counter() - started, 1)
+    (OUT_ROOT / 'results.json').write_text(
+        json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False), encoding='utf-8')
+    print('REPORT_WRITTEN', OUT_ROOT / 'results.json', flush=True)
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

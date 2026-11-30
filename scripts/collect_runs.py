@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.tracking import REPO_ROOT, load_runs  # noqa: E402
 
 LOWER_IS_BETTER = ("mae", "rmse", "mse", "brier", "log_loss", "logloss", "ece")
-BASE_COLS = ["date", "author", "model", "horizon", "split", "data_version", "features", "variant", "tags", "commit"]
+BASE_COLS = ["date", "author", "model", "horizon", "split", "data_version", "features", "variant", "status", "evidence_kind", "tags", "commit"]
 FILTERS = ["split", "horizon", "model", "author", "data_version"]
 
 
@@ -28,6 +28,7 @@ def runs_to_frame(runs: list[dict]) -> pd.DataFrame:
     """
     rows = []
     for r in runs:
+        extra = r.get("extra") or {}
         git = r.get("git") or {}
         feats = r.get("features")
         rows.append({
@@ -38,7 +39,9 @@ def runs_to_frame(runs: list[dict]) -> pd.DataFrame:
             "split": r.get("split"),
             "data_version": r.get("data_version"),
             "features": f"{len(feats)} cols" if isinstance(feats, list) else feats,
-            "variant": (r.get("extra") or {}).get("anomaly_method") or (r.get("extra") or {}).get("variant"),
+            "variant": extra.get("variant") or extra.get("anomaly_method"),
+            "status": extra.get("status") or "completed",
+            "evidence_kind": extra.get("evidence_kind") or "current",
             "tags": ",".join(r.get("tags") or []),
             "commit": (git.get("commit") or "")[:7] + ("*" if git.get("dirty") else ""),
             **(r.get("metrics") or {}),
@@ -54,11 +57,18 @@ def select(df: pd.DataFrame, args: argparse.Namespace) -> pd.DataFrame:
     Выход: отфильтрованные и отсортированные запуски (по --sort или по дате), при --best - лучший на (модель, горизонт, выборка)
     """
     for col in FILTERS:
-        if getattr(args, col):
+        if getattr(args, col, None):
             df = df[df[col] == getattr(args, col)]
+    if not getattr(args, "include_failed", False):
+        df = df[df["status"] != "failed"]
+    if not getattr(args, "include_historical", False):
+        df = df[df["evidence_kind"] != "historical"]
+    if not getattr(args, "include_smoke", False):
+        df = df[df["evidence_kind"] != "smoke"]
+    if df.empty:
+        return df
     df = df.dropna(axis=1, how="all")
     metrics = [c for c in df.columns if c not in BASE_COLS + ["notes", "file"]]
-
     if args.best and not args.sort:
         sys.exit("--best нужен вместе с --sort")
     if args.sort and args.sort not in df:
@@ -91,7 +101,7 @@ def to_markdown(df: pd.DataFrame) -> str:
     return "\n".join(lines) + "\n"
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
     """
     Вход: аргументы командной строки
     Выход: None; печатает таблицу, без --no-save пишет её в --out .md и .csv
@@ -104,11 +114,16 @@ def main() -> None:
     ap.add_argument("--data-version")
     ap.add_argument("--sort", help="метрика для сортировки, например roc_auc")
     ap.add_argument("--best", action="store_true", help="лучший запуск на (модель, горизонт, выборка)")
-    ap.add_argument("--out", default=str(REPO_ROOT / "experiments" / "results"), help="путь без расширения; пишутся .md и .csv")
+    ap.add_argument("--include-failed", action="store_true", help="включить неудачные запуски")
+    ap.add_argument("--include-historical", action="store_true", help="включить импортированные исторические результаты")
+    ap.add_argument("--include-smoke", action="store_true", help="включить проверочные запуски")
+    ap.add_argument("--runs-dir", default=str(REPO_ROOT / "experiments" / "runs"),
+                    help="каталог JSON-запусков")
     ap.add_argument("--no-save", action="store_true", help="только напечатать")
-    args = ap.parse_args()
+    ap.add_argument("--out", default=str(REPO_ROOT / "experiments" / "results"), help="путь без расширения; пишутся .md и .csv")
+    args = ap.parse_args(argv)
 
-    df = runs_to_frame(load_runs())
+    df = runs_to_frame(load_runs(args.runs_dir))
     if df.empty:
         print("В experiments/runs/ пока нет запусков.")
         return
