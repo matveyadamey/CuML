@@ -16,7 +16,7 @@ RUNS_DIR = REPO_ROOT / "experiments" / "runs"
 
 HORIZONS = {"1d", "1w"}
 SPLITS = {"cv", "val", "test"}
-PACKAGES = ("numpy", "pandas", "sklearn", "lightgbm", "catboost", "xgboost", "torch", "torch_geometric", "shap")
+PACKAGES = ("numpy", "pandas", "sklearn", "lightgbm", "catboost", "xgboost", "torch", "torch_geometric", "shap", "optuna")
 
 
 def log_run(
@@ -73,8 +73,18 @@ def log_run(
         "git": git,
         "env": {"python": platform.python_version(), "platform": platform.platform(), "packages": package_versions()},
     }
-    path = free_path(Path(runs_dir or RUNS_DIR), "_".join(slug(x) for x in (now.strftime("%Y-%m-%d_%H%M%S"), author, model, horizon, split)))
-    path.write_text(json.dumps(record, ensure_ascii=False, indent=2), encoding="utf-8")
+    stem = "_".join(slug(x) for x in (now.strftime("%Y-%m-%d_%H%M%S"), author, model, horizon, split))
+    runs_path = Path(runs_dir or RUNS_DIR)
+    payload = json.dumps(record, ensure_ascii=False, indent=2)
+    while True:
+        path = free_path(runs_path, stem)
+        try:
+            with path.open("x", encoding="utf-8") as handle:
+                handle.write(payload)
+            break
+        except FileExistsError:
+            # Another process reserved this name after free_path checked it.
+            continue
 
     return path
 

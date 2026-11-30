@@ -1,0 +1,175 @@
+"""Walk-forward model-complexity selection by ROC-AUC, outside the repository.
+
+Protocol fixed before the run:
+- candidates: (iterations, depth) in [(25,6),(50,6),(100,6),(300,6),(100,4),(300,8)]
+- learning_rate 0.05, seed 42, CPU (deterministic; GPU fit noise exceeds
+  candidate differences), thread_count 8;
+- features: base+eda with winsorization fitted on 2011-2022 history;
+- selection: ROC-AUC over the pooled predictions of 6 walk-forward blocks
+  of 2 years inside the train period; ties within 0.001 prefer fewer trees;
+- the winner is retrained on the full history up to 2023 and evaluated on
+  val 2023-2024 exactly once.
+
+Nothing in the repository or on GitHub is modified. Training happens only
+on the remote laptop. Results live under C:/ml/walkforward-auc-experiment.
+"""
+import argparse
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+sys.path.insert(0, r'C:\ml\CuML-baseline-20261129')
+
+import numpy as np
+import pandas as pd
+from catboost import CatBoostClassifier
+
+from src.anomalies import AnomalyCleaner, CLEAN_FEATURES
+from src.data import evaluable_mask, feature_columns, load_dataset, target_column, trainable_mask
+from src.eda import prepare_eda_features
+from src.labels import build_labels
+from src.metrics import compute_metrics
+from src.pretrain import DEFAULT_PARAMS, pretrain
+from src.profit import TradingPolicy, evaluate_profit
+
+DATA_PATH = r'C:\ml\CuML-baseline-20261129\dataset.parquet'
+OUT_ROOT = Path(r'C:\ml\walkforward-auc-experiment\results')
+INDICES = {'IMOEX', 'MOEXFN'}
+HORIZONS = ('1d', '1w')
+END_VAL = pd.Timestamp('2025-01-01')
+TRAIN_CUTOFF = pd.Timestamp('2023-01-01')
+POLICY = TradingPolicy()
+CANDIDATES = [(25, 6), (50, 6), (100, 6), (300, 6), (100, 4), (300, 8)]
+BLOCK_BOUNDS = [2011, 2013, 2015, 2017, 2019, 2021, 2023]
+TIE_AUC = 0.001
+
+
+def load_prepared():
+    data = load_dataset('full', data_path=DATA_PATH)
+    assert not any(column.startswith('target_') for column in data.columns)
+    data = data.loc[data['observation_time'] <= END_VAL].copy()
+    cutoff = min(END_VAL, data['observation_time'].max())
+    data = build_labels(data, horizons=HORIZONS, as_of=cutoff)
+    data = data.loc[~data['ticker'].isin(INDICES)].reset_index(drop=True)
+    base_features = feature_columns(data)
+    data, eda_features = prepare_eda_features(data)
+    return data, base_features + eda_features
+
+
+def blocks():
+    return [(pd.Timestamp(f'{start}-01-01'), pd.Timestamp(f'{end}-01-01'))
+            for start, end in zip(BLOCK_BOUNDS[:-1], BLOCK_BOUNDS[1:])]
+
+
+def known_train(data, horizon, known_until):
+    return data.loc[trainable_mask(data, known_until, horizon)]
+
+
+def fit_cpu(train, horizon, features, iterations, depth, model_dir):
+    params = dict(DEFAULT_PARAMS, iterations=iterations, depth=depth,
+                  task_type='CPU', thread_count=8)
+    path = pretrain(train, horizon, params, model_dir=model_dir, features=features)
+    model = CatBoostClassifier()
+    model.load_model(str(path))
+    return model
+
+
+def predict(model, data, horizon, features, low, high, known_until):
+    chunk = data.loc[(data['observation_time'] >= low) & (data['observation_time'] < high)]
+    if chunk.empty:
+        return pd.DataFrame()
+    probabilities = np.asarray(model.predict_proba(chunk[features])[:, 1], dtype=float)
+    return pd.DataFrame({
+        'ticker': chunk['ticker'].to_numpy(),
+        'begin': chunk['begin'].to_numpy(),
+        'observation_time': chunk['observation_time'].to_numpy(),
+        'p_up': probabilities,
+        'target': chunk[f'target_dir_{horizon}'].to_numpy(),
+        'target_known_at': chunk[f'target_known_at_{horizon}'].to_numpy(),
+        'entry_price': chunk['close'].to_numpy(),
+        'exit_price': chunk[f'target_price_{horizon}'].to_numpy(),
+        'eligible': evaluable_mask(data, horizon, now=known_until).loc[chunk.index].to_numpy(),
+    })
+
+
+def metrics_for(frame):
+    ok = frame['eligible'].astype(bool)
+    metrics = compute_metrics(frame.loc[ok, 'target'].to_numpy(float),
+                              frame.loc[ok, 'p_up'].to_numpy(float))
+    _, profit = evaluate_profit(frame, POLICY)
+    metrics.update(profit)
+    return metrics
+
+
+def cv_run(data, horizon, features, cleaner, iterations, depth, model_dir):
+    ranges = blocks()
+    parts = []
+    for k in range(len(ranges) - 1):
+        train = cleaner.transform(known_train(data, horizon, ranges[k][1]))
+        model = fit_cpu(train, horizon, features, iterations, depth,
+                        model_dir / f'{iterations}_{depth}_{k:02d}')
+        next_low, next_high = ranges[k + 1]
+        parts.append(predict(model, data, horizon, features, next_low, next_high, next_high))
+    return pd.concat(parts, ignore_index=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--smoke', action='store_true')
+    parser.add_argument('--full', action='store_true')
+    args = parser.parse_args()
+    if args.smoke == args.full:
+        parser.error('Exactly one of --smoke or --full is required')
+    os.environ.setdefault('PYTHONUTF8', '1')
+    os.environ.setdefault('PYTHONIOENCODING', 'utf-8')
+    OUT_ROOT.mkdir(parents=True, exist_ok=True)
+    started = time.perf_counter()
+
+    data, features = load_prepared()
+    print(f'prepared {len(data)} rows, {len(features)} features', flush=True)
+
+    candidates = CANDIDATES if args.full else [(25, 6), (100, 6)]
+    report = {'smoke': args.smoke, 'metric': 'roc_auc',
+              'selection_rule': 'max pooled CV ROC-AUC; tie-break 0.001 prefers fewer trees',
+              'protocol': {'features': 'base+eda/winsorized', 'device': 'CPU deterministic',
+                           'learning_rate': 0.05, 'seed': 42,
+                           'blocks': [f'{a}-{b}' for a, b in zip(BLOCK_BOUNDS[:-1], BLOCK_BOUNDS[1:])],
+                           'candidates': [list(c) for c in candidates]}}
+    for horizon in HORIZONS:
+        horizon_dir = OUT_ROOT / horizon
+        horizon_dir.mkdir(exist_ok=True)
+        cleaner = AnomalyCleaner(CLEAN_FEATURES).fit(known_train(data, horizon, TRAIN_CUTOFF))
+        rows = []
+        for iterations, depth in candidates:
+            label = f'{iterations}_{depth}'
+            cv = cv_run(data, horizon, features, cleaner, iterations, depth, horizon_dir / label)
+            cv_metrics = metrics_for(cv)
+            if args.full:
+                cv.to_parquet(horizon_dir / f'{label}_cv_predictions.parquet', index=False)
+            rows.append({'iterations': iterations, 'depth': depth, 'cv': cv_metrics})
+            print(f'{horizon} candidate {label} cv {cv_metrics}', flush=True)
+        best = max(rows, key=lambda row: (row['cv']['roc_auc'], -row['iterations']))
+        report[horizon] = {'candidates': rows, 'winner_config': [best['iterations'], best['depth']],
+                           'winner_cv': best['cv']}
+        # Winner retrained on the full history and evaluated on val once.
+        final_train = cleaner.transform(known_train(data, horizon, TRAIN_CUTOFF))
+        model = fit_cpu(final_train, horizon, features, best['iterations'], best['depth'],
+                        horizon_dir / 'winner_final')
+        val = predict(model, data, horizon, features, TRAIN_CUTOFF, END_VAL, END_VAL)
+        val_metrics = metrics_for(val)
+        if args.full:
+            val.to_parquet(horizon_dir / 'winner_val_predictions.parquet', index=False)
+        report[horizon]['val'] = val_metrics
+        print(f'{horizon} winner {best["iterations"]}t d{best["depth"]} val {val_metrics}', flush=True)
+
+    report['seconds'] = round(time.perf_counter() - started, 1)
+    (OUT_ROOT / 'results.json').write_text(
+        json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False), encoding='utf-8')
+    print('REPORT_WRITTEN', OUT_ROOT / 'results.json', flush=True)
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

@@ -1,0 +1,13 @@
+{
+  "family": "compare",
+  "protocol_id": "calendar-block-v2-mature-causal-cleaner-team-weights",
+  "horizons": ["1d", "1w"],
+  "blocks": [6, 12],
+  "modes": ["frozen", "refit", "continue"],
+  "start": "2023-01-01",
+  "end": "2025-01-01",
+  "evidence_kind": "current",
+  "model_params": {"iterations": 300, "depth": 6, "learning_rate": 0.05, "random_seed": 42, "thread_count": 16, "task_type": "GPU", "devices": "0"},
+  "continuation_params": {"iterations": 50, "learning_rate": 0.05},
+  "trading_policy": {"threshold": 0.6, "max_shares": 100, "sizing": "confidence", "commission_bps": 0, "slippage_bps": 0}
+}
