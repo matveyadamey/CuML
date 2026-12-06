@@ -26,3 +26,4 @@ artifacts/
 catboost_info/
 *.cbm
 !experiments/walkforward-history/weights/*.cbm
+!experiments/stage3/results/**/weights.cbm

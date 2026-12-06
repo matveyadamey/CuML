@@ -1,0 +1,83 @@
+{
+  "rows": 67258,
+  "evaluated_rows": 67258,
+  "total_rows": 67258,
+  "evaluated_row_id_sha256": "29ddb5c0e0fa33cc30c8fca41d46ec6b835ed1908f75989daa589fdd63811cc1",
+  "prediction_sha256": "4067bafabf1cd5c7d09eff4f988dc867dd3ca3763c303bdc05c6395dd6687ce4",
+  "metrics": {
+    "roc_auc": 0.5,
+    "accuracy": 0.5272829997918463,
+    "brier": 0.24959970254356248,
+    "log_loss": 0.6923465119637027,
+    "ece": 0.01854897898010638,
+    "average_precision": 0.47271700020815366
+  },
+  "economics": [
+    {
+      "policy": {
+        "threshold": 0.6,
+        "max_shares": 100,
+        "sizing": "confidence",
+        "allow_short": true,
+        "commission_bps": 0,
+        "slippage_bps": 0
+      },
+      "metrics": {
+        "n_signals": 67258,
+        "n_trades": 0,
+        "cumulative_profit": 0.0,
+        "cem": null,
+        "enough_trades": false,
+        "mean_profit_per_signal": 0.0,
+        "profit_per_entry_notional": null,
+        "profit_per_turnover": null,
+        "win_rate": null,
+        "brier": 0.24959970254356253
+      }
+    },
+    {
+      "policy": {
+        "threshold": 0.6,
+        "max_shares": 100,
+        "sizing": "confidence",
+        "allow_short": true,
+        "commission_bps": 5,
+        "slippage_bps": 5
+      },
+      "metrics": {
+        "n_signals": 67258,
+        "n_trades": 0,
+        "cumulative_profit": 0.0,
+        "cem": null,
+        "enough_trades": false,
+        "mean_profit_per_signal": 0.0,
+        "profit_per_entry_notional": null,
+        "profit_per_turnover": null,
+        "win_rate": null,
+        "brier": 0.24959970254356253
+      }
+    },
+    {
+      "policy": {
+        "threshold": 0.6,
+        "max_shares": 100,
+        "sizing": "confidence",
+        "allow_short": true,
+        "commission_bps": 10,
+        "slippage_bps": 10
+      },
+      "metrics": {
+        "n_signals": 67258,
+        "n_trades": 0,
+        "cumulative_profit": 0.0,
+        "cem": null,
+        "enough_trades": false,
+        "mean_profit_per_signal": 0.0,
+        "profit_per_entry_notional": null,
+        "profit_per_turnover": null,
+        "win_rate": null,
+        "brier": 0.24959970254356253
+      }
+    }
+  ]
+}

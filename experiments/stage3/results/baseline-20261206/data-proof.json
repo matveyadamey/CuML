@@ -1,0 +1,19 @@
+{
+  "sha256": "72cab430f29f84957faeec038c6138891a07eb30b11443437608cc7c74269534",
+  "selection_rows": 239045,
+  "max_observation": "2024-12-31 00:00:00",
+  "tickers": [
+    "AVAN",
+    "BSPB",
+    "BSPBP",
+    "CBOM",
+    "ROSB",
+    "SBER",
+    "SBERP",
+    "SVCB",
+    "T",
+    "USBN",
+    "VTBR"
+  ],
+  "test_rows_materialized": 0
+}
