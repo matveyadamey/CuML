@@ -5,6 +5,7 @@ import os
 import platform
 import sys
 import time
+import traceback
 from pathlib import Path
 
 import numpy as np
@@ -331,6 +332,7 @@ def run(config: dict, data_path: Path, output_dir: Path, *, runs_dir: Path, _res
                         results.append({'horizon': h, 'split': split, 'case': arm['name'], **metrics['metrics']})
                     except Exception as error:
                         failure = {'horizon': h, 'split': split, 'case': arm['name'], 'error': repr(error),
+                                   'traceback': traceback.format_exc()[-4000:],
                                    'duration_sec': time.monotonic() - started}
                         failures.append(failure)
                         save_json(case / 'failure.json', failure)

@@ -80,11 +80,13 @@ class StatFeatureState:
                     if not np.isfinite(signals.loc[required]).all():
                         raise ValueError('saved statistical state cannot reconstruct eligible raw context')
                     out.loc[required, column] = signals.loc[required]
-            # Unknown future ticker cannot be imputed into a fictitious forecast.
+            # Ticker without any fitted statistical state keeps NaN; the model's
+            # missing-flag/median imputation handles it. No fictitious forecast is written.
             future = out.observation_time.ge(cutoff)
             initialized = {ticker for block in spec['blocks'] for ticker in block['eligible_from']}
-            if (future & ~out.ticker.isin(initialized)).any():
-                raise ValueError('new statistical ticker requires an explicitly fitted causal checkpoint')
+            unavailable = future & ~out.ticker.isin(initialized)
+            if unavailable.any():
+                out.loc[unavailable, column] = np.nan
         return out.drop(columns='_s3_raw_close')
 
 
@@ -126,21 +128,43 @@ def causal_stat_features(frame, horizon, cutoff, families, params, output):
             if required.empty:
                 continue
             past = context.loc[context.observation_time.lt(lo)]
-            state = fit_stat_state(family, past, stat_params)
-            holder = FittedModel(family, [], horizon, stat_params, state)
-            initialize_stat_coldstarts(holder, context.loc[context.observation_time.lt(hi)], required, stat_params)
             block = context.loc[context.observation_time.ge(lo) & context.observation_time.lt(hi)]
-            signals = pd.Series(stat_signal(holder.state, family, horizon, block), index=block.index)
-            if not np.isfinite(signals.loc[required.index]).all():
-                raise ValueError('predeclared statistical feature rows lack forecasts')
-            context.loc[required.index, column] = signals.loc[required.index]
+            merged, skipped = {}, {}
+            for ticker in sorted(required.ticker.unique()):
+                own_past = past.loc[past.ticker.eq(ticker)]
+                own_required = required.loc[required.ticker.eq(ticker)]
+                try:
+                    state = fit_stat_state(family, own_past, stat_params)
+                    if str(ticker) not in state['tickers']:
+                        raise RuntimeError('ticker state missing after fit')
+                    holder = FittedModel(family, [], horizon, stat_params, state)
+                    initialize_stat_coldstarts(holder, context.loc[context.observation_time.lt(hi)],
+                                               own_required, stat_params)
+                    own_block = block.loc[block.ticker.eq(ticker)]
+                    signals = pd.Series(stat_signal(holder.state, family, horizon, own_block), index=own_block.index)
+                    if not np.isfinite(signals.loc[own_required.index]).all():
+                        raise RuntimeError('predeclared statistical feature rows lack forecasts')
+                    context.loc[own_required.index, column] = signals.loc[own_required.index]
+                    merged.update(holder.state['tickers'])
+                except Exception as error:
+                    # Per-ticker numerical failure is recorded; those rows stay NaN.
+                    skipped[str(ticker)] = repr(error)[:300]
+            if not merged:
+                continue
+            state = {'tickers': merged,
+                     'horizon_contract': 'daily-close state; next observed-day=1 step; next calendar-week close approximated '
+                                         'by train-observed weekday count; no future halt/calendar lookup',
+                     'future_exog_scenario': 'last known exogenous vector held constant for every future daily step'}
+            holder = FittedModel(family, [], horizon, stat_params, state)
             state_path = root / family / f'block-{number:04d}.json'
             state_path.parent.mkdir(parents=True, exist_ok=True)
             value = {'state': holder.state, 'sha256': object_hash(holder.state), 'start': str(lo), 'end': str(hi)}
             save_json(state_path, value)
-            states.append({'start': str(lo), 'end': str(hi), 'rows': len(required), 'state': str(state_path.relative_to(root)),
+            filled = required.loc[required.ticker.astype(str).isin(merged)]
+            states.append({'start': str(lo), 'end': str(hi), 'rows': len(filled), 'state': str(state_path.relative_to(root)),
                            'sha256': object_hash(value),
-                           'eligible_from': {str(t): str(g.observation_time.min()) for t, g in required.groupby('ticker')}})
+                           'eligible_from': {str(t): str(g.observation_time.min()) for t, g in filled.groupby('ticker')},
+                           'skipped_tickers': skipped})
         manifest['families'][family] = {'column': column, 'exog': exog, 'blocks': states}
     save_json(root / 'manifest.json', manifest)
     # Raw close is internal service state, never an automatically selected predictor.
