@@ -86,7 +86,8 @@ def generate(frame: pd.DataFrame, spec: dict) -> pd.DataFrame:
                 if peer in g:
                     candidates[f's3_relative_{peer}'] = g.return_1h - g[peer]
                     candidates[f's3_interaction_{peer}'] = g.return_1h * g[peer]
-        parts.append(pd.concat([g, pd.DataFrame(candidates, index=g.index)], axis=1))
+        block = pd.DataFrame(candidates, index=g.index, dtype='float32')
+        parts.append(pd.concat([g, block], axis=1))
     return pd.concat(parts).reindex(frame.index).replace([np.inf, -np.inf], np.nan)
 
 
