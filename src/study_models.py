@@ -72,13 +72,16 @@ def fit_event(params, name, operation):
 def logistic_fit(x, y, weights, params):
     import sklearn
     from sklearn.linear_model import LogisticRegression
-    settings = {'solver': params.get('solver', 'saga'), 'C': float(params.get('C', 1)),
-                'l1_ratio': float(params.get('l1_ratio', 0)),
-                'max_iter': int(params.get('max_iter', 5000)), 'tol': float(params.get('tol', 1e-6)),
+    ratio = float(params.get('l1_ratio', 0))
+    # Plain L2 is solved much faster by lbfgs; saga stays for L1/ElasticNet sparsity.
+    solver = params.get('solver') or ('lbfgs' if ratio == 0 else 'saga')
+    settings = {'solver': solver, 'C': float(params.get('C', 1)),
+                'max_iter': int(params.get('max_iter', 5000)), 'tol': float(params.get('tol', 1e-4)),
                 'random_state': int(params.get('seed', 42))}
+    if ratio > 0:
+        settings['l1_ratio'] = ratio
     # >=1.8 deprecates penalty; older supported installs still require it.
     if tuple(int(x) for x in sklearn.__version__.split('.')[:2]) < (1, 8):
-        ratio = settings['l1_ratio']
         settings['penalty'] = 'l2' if ratio == 0 else 'l1' if ratio == 1 else 'elasticnet'
     model = fit_event(params, 'logistic', lambda: LogisticRegression(**settings).fit(x, y, sample_weight=weights))
     if int(np.max(model.n_iter_)) >= settings['max_iter']:

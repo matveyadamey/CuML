@@ -302,7 +302,8 @@ def run_trajectory(frame, cohort, arm, horizon, start, end, config, output):
     temporal = validate_temporal(arm)
     mode = temporal.get('mode', 'frozen')
     root = Path(output)
-    root.mkdir(parents=True, exist_ok=False)
+    # The study runner already owns this unique case directory; trajectory output lives inside it.
+    root.mkdir(parents=True, exist_ok=True)
     start, end = pd.Timestamp(start), pd.Timestamp(end)
     warm = start - pd.DateOffset(years=1) if mode == 'dyadic_stack' else start
     interval = pd.DateOffset(months=1) if temporal.get('frequency', 'weekly') == 'monthly' else pd.Timedelta(weeks=1)
