@@ -5,6 +5,7 @@ import os
 import platform
 import sys
 import time
+import shutil
 import traceback
 from pathlib import Path
 
@@ -219,7 +220,7 @@ def run(config: dict, data_path: Path, output_dir: Path, *, runs_dir: Path, _res
     """Fixed configured arms with honest failure status and actual subfit events."""
     root = Path(output_dir)
     if not _reserved:
-        root.mkdir(parents=True, exist_ok=False)
+        root.mkdir(parents=True, exist_ok=True)  # rerun of the same unique root resumes interrupted work
     state = {'status': 'running', 'phase': 'guard', 'training_attempted': False,
              'training_performed': False, 'fit_started': 0, 'fit_completed': 0}
     save_json(root / 'lifecycle.json', state)
@@ -247,7 +248,7 @@ def run(config: dict, data_path: Path, output_dir: Path, *, runs_dir: Path, _res
             for split, lo, hi in scored_splits(config):
                 cohort, _ = lock_cohort(frame, h, lo, hi)
                 split_root = root / h / split
-                split_root.mkdir(parents=True)
+                split_root.mkdir(parents=True, exist_ok=True)
                 cohort.to_csv(split_root / 'cohort.csv', index=False)
                 train = mature_train(frame, h, lo)
                 past = frame.loc[frame.observation_time.lt(pd.Timestamp(lo))]
@@ -257,6 +258,19 @@ def run(config: dict, data_path: Path, output_dir: Path, *, runs_dir: Path, _res
                 feature_cache = {}
                 for arm in config['arms']:
                     case = split_root / arm['name']
+                    if (case / 'metrics.json').exists():
+                        metrics = json.loads((case / 'metrics.json').read_text(encoding='utf-8'))
+                        results.append({'horizon': h, 'split': split, 'case': arm['name'], **metrics['metrics']})
+                        continue
+                    if (case / 'failure.json').exists():
+                        failure = json.loads((case / 'failure.json').read_text(encoding='utf-8'))
+                        failure.setdefault('horizon', h)
+                        failure.setdefault('split', split)
+                        failure.setdefault('case', arm['name'])
+                        failures.append(failure)
+                        continue
+                    if case.exists():
+                        shutil.rmtree(case)  # interrupted partial case is not evidence; regenerate it
                     case.mkdir()
                     started = time.monotonic()
                     state.update(phase=f'{h}/{split}/{arm["name"]}')
