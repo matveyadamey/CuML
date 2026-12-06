@@ -161,6 +161,17 @@ def sample_diversity(frame, spec):
     raise ValueError('unknown diversity arm')
 
 
+def _fresh_dir(path: Path) -> Path:
+    """Unique directory for a checkpoint; repeated fits in one event get a suffix, never overwrite."""
+    path = Path(path)
+    target, suffix = path, 0
+    while target.exists():
+        suffix += 1
+        target = path.with_name(f'{path.name}-{suffix}')
+    target.mkdir(parents=True, exist_ok=False)
+    return target
+
+
 @dataclass
 class Member:
     transformer: object
@@ -173,11 +184,11 @@ class Member:
         return self.model.predict_proba(frame)
 
     def save(self, path):
-        path = Path(path)
-        path.mkdir(parents=True, exist_ok=False)
+        path = _fresh_dir(Path(path))
         self.transformer.save(path / 'features.json')
         self.model.save(path / 'model')
         save_json(path / 'member.json', {'cutoff': self.cutoff})
+        self.path = path
 
 
 def load_member(path):
@@ -267,8 +278,7 @@ class TrajectoryModel:
 
     def save(self, path):
         from .labels import sha256
-        path = Path(path)
-        path.mkdir(parents=True, exist_ok=False)
+        path = _fresh_dir(Path(path))
         for i, member in enumerate(self.members.values()):
             member.save(path / f'member-{i}')
         files = {str(p.relative_to(path)): sha256(p) for p in path.rglob('*') if p.is_file()}
