@@ -47,8 +47,11 @@ def main(argv=None) -> int:
     phase = 'config'
     try:
         # Exclusive reservation precedes config parsing even for --train.
+        # `run --train` may resume an interrupted identical run in its own root; every
+        # other command still requires a brand-new output directory.
         if not args.resume:
-            args.output.mkdir(parents=True, exist_ok=False)
+            resume_root = args.command == 'run' and args.train
+            args.output.mkdir(parents=True, exist_ok=resume_root)
             reserved = True
             save_json(args.output / 'lifecycle.json', {'status': 'running', 'phase': phase,
                                                      'training_attempted': False, 'training_performed': False})
