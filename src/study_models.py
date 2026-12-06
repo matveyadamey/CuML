@@ -72,7 +72,8 @@ def fit_event(params, name, operation):
 def logistic_fit(x, y, weights, params):
     import sklearn
     from sklearn.linear_model import LogisticRegression
-    settings = {'solver': 'saga', 'C': float(params.get('C', 1)), 'l1_ratio': float(params.get('l1_ratio', 0)),
+    settings = {'solver': params.get('solver', 'saga'), 'C': float(params.get('C', 1)),
+                'l1_ratio': float(params.get('l1_ratio', 0)),
                 'max_iter': int(params.get('max_iter', 5000)), 'tol': float(params.get('tol', 1e-6)),
                 'random_state': int(params.get('seed', 42))}
     # >=1.8 deprecates penalty; older supported installs still require it.
@@ -167,6 +168,10 @@ def fit_stat_state(family, frame, params):
         settings['seasonal_order'] = season + [len(weekdays)] if len(season) == 3 else season
         constructor = stat_constructor(family, history, settings)
         result = fit_event(params, f'{family}/{ticker}', lambda: constructor.fit(disp=False, maxiter=int(params.get('max_iter', 1000))))
+        if not result.mle_retvals.get('converged', False) or not np.isfinite(result.params).all():
+            # One bounded second attempt from the reached point with Nelder-Mead; no parameter-space change.
+            result = fit_event(params, f'{family}/{ticker}-nm-retry', lambda: constructor.fit(
+                disp=False, method='nm', maxiter=2 * int(params.get('max_iter', 1000)), start_params=result.params))
         if not result.mle_retvals.get('converged', False) or not np.isfinite(result.params).all():
             raise RuntimeError(f'{family}/{ticker}: optimizer did not converge')
         stored = history.reset_index()
@@ -378,7 +383,8 @@ def fit_model(family, train, features, horizon, params, output):
                 initial = ridge(early)
                 signal = initial.predict(model_features(late, features))
                 mapping = logistic_fit(np.asarray(signal).reshape(-1, 1), late[target_column(horizon)].to_numpy(int),
-                                       training_weights(late, horizon, params), {**params, 'C': 1e6, 'l1_ratio': 0})
+                                       training_weights(late, horizon, params), {**params, 'C': 1e6, 'l1_ratio': 0,
+                                                                                  'solver': 'lbfgs', 'max_iter': 20000})
                 final = ridge(train)
                 state = {'coef': final.coef_.tolist(), 'intercept': float(final.intercept_), 'mapping': mapping, 'mapping_proof': proof}
             else:
@@ -396,7 +402,8 @@ def fit_model(family, train, features, horizon, params, output):
                 proof.update(mapping_rows=len(mapping_rows), mapping_excluded_warmup=len(late) - len(mapping_rows),
                              cold_initializations={k: v.get('coldstart_cutoff') for k, v in temporary.state['tickers'].items()})
                 mapping = logistic_fit(signal.reshape(-1, 1), mapping_rows[target_column(horizon)].to_numpy(int),
-                                       training_weights(mapping_rows, horizon, params), {**params, 'C': 1e6, 'l1_ratio': 0})
+                                       training_weights(mapping_rows, horizon, params), {**params, 'C': 1e6, 'l1_ratio': 0,
+                                                                                          'solver': 'lbfgs', 'max_iter': 20000})
                 state = {**fit_stat_state(family, train, params), 'mapping': mapping, 'mapping_proof': proof}
         elif family == 'catboost':
             from catboost import CatBoostClassifier, Pool
