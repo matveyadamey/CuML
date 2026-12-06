@@ -1,0 +1,32 @@
+{
+  "protocol_version": "stage3-partition-local-cold64-v2",
+  "horizons": ["1d", "1w"],
+  "threads": 4,
+  "arm_presets": ["families.json"],
+  "hpo": {"stage1_trials": 20, "stage2_trials": 20, "temporal_configs": 12},
+  "resources": {"max_gpu_fits": 1, "max_cpu_workers": 1, "blas_threads_per_fit": 4, "feature_cache_mb": 256, "inventory_required_before_training": true},
+  "runtime": {"authorized": false, "hostname": null, "executable": null},
+  "features": {"engineer": true, "selection": "all", "anomalies": "keep", "seed": 42, "diagnostic_days": 128, "diagnostic_max_rows": 20000, "mi_bins": 8, "null_permutations": 100, "shap_samples": 2048},
+  "policies": [
+    {"threshold": 0.6, "max_shares": 100, "sizing": "confidence", "allow_short": true, "commission_bps": 0, "slippage_bps": 0},
+    {"threshold": 0.6, "max_shares": 100, "sizing": "confidence", "allow_short": true, "commission_bps": 5, "slippage_bps": 5},
+    {"threshold": 0.6, "max_shares": 100, "sizing": "confidence", "allow_short": true, "commission_bps": 10, "slippage_bps": 10}
+  ],
+  "arms": [
+    {"name": "baseline-reference-current-protocol", "family": "catboost", "features": {"engineer": false}, "params": {"iterations": 300, "depth": 6, "learning_rate": 0.05, "random_seed": 42, "task_type": "GPU"}},
+    {"name": "catboost-current-default", "family": "catboost", "params": {"iterations": 2000, "depth": 3, "learning_rate": 0.03, "random_seed": 42}},
+    {"name": "logistic-l2", "family": "logistic", "params": {"l1_ratio": 0.0, "C": 1.0}},
+    {"name": "logistic-l1", "family": "logistic", "params": {"l1_ratio": 1.0, "C": 1.0}},
+    {"name": "logistic-elastic", "family": "logistic", "params": {"l1_ratio": 0.5, "C": 1.0}},
+    {"name": "time-series-ridge", "family": "linear_return", "params": {"alpha": 1.0}},
+    {"name": "lightgbm", "family": "lightgbm", "params": {"n_estimators": 1000, "max_depth": 6, "learning_rate": 0.03}},
+    {"name": "xgboost-additional", "family": "xgboost", "params": {"n_estimators": 1000, "max_depth": 6, "learning_rate": 0.03}},
+    {"name": "arima", "family": "arima", "params": {"order": [1, 0, 1]}},
+    {"name": "sarima", "family": "sarima", "params": {"order": [1, 0, 1], "seasonal_order": [1, 0, 1]}},
+    {"name": "sarimax", "family": "sarimax", "params": {"order": [1, 0, 1], "seasonal_order": [1, 0, 1], "exog": ["imoex_return_1h"]}},
+    {"name": "exponential-smoothing", "family": "exponential_smoothing", "params": {}},
+    {"name": "rp-gcn-binary", "family": "rp_gcn", "params": {"window": 128, "delay": 2, "quantile": 0.2, "adjacency": "binary", "embedding_dim": 32, "epochs": 30, "batch_size": 64, "device": "cuda"}},
+    {"name": "rp-gcn-weighted", "family": "rp_gcn", "params": {"window": 128, "delay": 2, "quantile": 0.2, "adjacency": "weighted", "embedding_dim": 32, "epochs": 30, "batch_size": 64, "device": "cuda"}},
+    {"name": "frozen-graph-catboost-hybrid", "family": "graph_hybrid", "params": {"window": 128, "delay": 2, "quantile": 0.2, "adjacency": "weighted", "embedding_dim": 32, "encoder_cutoff": "2016-01-01", "epochs": 30, "batch_size": 64, "device": "cuda", "boost_params": {"iterations": 1000, "depth": 6, "learning_rate": 0.03}}}
+  ]
+}

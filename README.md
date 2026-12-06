@@ -59,6 +59,14 @@ Compare: frozen один раз + refit/continue по 6/12 blocks (5 cases/horiz
 
 Проверка интеграции: локально 30 no-fit tests passed; удалённо полная suite **273 passed**. Короткий real-data CPU/GPU smoke проверил все режимы/горизонты/block grids, AUC и Optuna по 2 trials; все 28 final checkpoints восстановили сохранённые predictions, включая GPU initial -> CPU append. Это проверка исполнения и artifacts, **не** полный quality rerun; подробности и сохранённые ограничения в [`experiments/README.md`](experiments/README.md#проверка-интеграции-2026-11-30).
 
+## Stage3: сравнение семейств моделей
+
+Ветка `feat/stage3-model-selection` содержит отдельный исследовательский runner: общий причинный cohort для `1d`/`1w`, сравнение линейных, boosting, статистических и RP-GCN/hybrid моделей, train-only подбор и калибровку, сохранение состояния и replay одних прогнозов для всех метрик. Primary selection metric — ROC-AUC; test с 2025 года не используется для отбора.
+
+**Текущий checkpoint — код и проверенная подготовка без обучения, не завершённое исследование.** Локально проверены чистые protocol/transform/replay tests, канонический filtered preflight и отказ CLI до fit при неверной конфигурации/неразрешённом runtime. Это не доказательство качества моделей, завершённого HPO или проверенных новых весов; результаты обучения и native acceptance публикуются только по фактически полученным artifacts.
+
+Команды, актуальный статус и ограничения: [`experiments/stage3/README.md`](experiments/stage3/README.md). Ноутбук отчёта, читающий artifacts без скрытого обучения: [`notebooks/stepan/stage3_model_selection.ipynb`](notebooks/stepan/stage3_model_selection.ipynb). Этот feature checkpoint не означает слияние в `main`.
+
 ## Инструменты
 
 В исходниках 12 тикеров акций и 2 индекса. После нормализации TCSG/T в основной таблице 11 рядов акций и 2 индекса; исходные тикеры и все первоначальные наблюдения сохраняются отдельно:

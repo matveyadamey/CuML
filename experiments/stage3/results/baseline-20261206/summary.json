@@ -1,0 +1,135 @@
+{
+  "created_utc": "2026-12-06T20:26:35Z",
+  "description": "Измеренный consistent-protocol baseline на GPU: CatBoost 300/depth6/lr0.05/seed42, train до 2023, валидация 2023-2024.",
+  "data_sha256": "72cab430f29f84957faeec038c6138891a07eb30b11443437608cc7c74269534",
+  "protocol": "stage3-partition-local-cold64-v2",
+  "device": "GPU (RTX 5070 Laptop, 8GB)",
+  "params": {
+    "iterations": 300,
+    "depth": 6,
+    "learning_rate": 0.05,
+    "loss_function": "Logloss",
+    "random_seed": 42,
+    "threads": 4,
+    "task_type": "GPU"
+  },
+  "coverage": {
+    "1d_common_rows": 63698,
+    "1d_full_rows": 67258,
+    "1w_common_rows": 62681,
+    "1w_full_rows": 66241
+  },
+  "reload": "native save/reload prediction equality passed, atol 1e-12, both horizons",
+  "completed_utc": "2026-12-06T20:25:32Z",
+  "metrics": {
+    "1d_common": {
+      "baseline-reference-current-protocol": {
+        "rows": 63698,
+        "roc_auc": 0.517221365264873,
+        "average_precision": 0.47826055901281095,
+        "brier": 0.2615288888838789,
+        "log_loss": 0.7192733800785864,
+        "ece": 0.08830670365540914
+      },
+      "baseline_up": {
+        "rows": 63698,
+        "roc_auc": 0.5,
+        "average_precision": 0.4697792709347232,
+        "brier": 0.5302207290652767,
+        "log_loss": 18.31359916426451,
+        "ece": 0.5302207290652767
+      },
+      "baseline_prior": {
+        "rows": 63698,
+        "roc_auc": 0.5,
+        "average_precision": 0.4697792709347232,
+        "brier": 0.24954838616633568,
+        "log_loss": 0.6922438687684752,
+        "ece": 0.021486708253536657
+      }
+    },
+    "1d_full": {
+      "baseline-reference-current-protocol": {
+        "rows": 67258,
+        "roc_auc": 0.5135573281174018,
+        "average_precision": 0.47937071065070525,
+        "brier": 0.2629647529208175,
+        "log_loss": 0.7224801988029264,
+        "ece": 0.09284724464541373
+      },
+      "baseline_up": {
+        "rows": 67258,
+        "roc_auc": 0.5,
+        "average_precision": 0.47271700020815366,
+        "brier": 0.5272829997918463,
+        "log_loss": 18.212131240779936,
+        "ece": 0.5272829997918463
+      },
+      "baseline_prior": {
+        "rows": 67258,
+        "roc_auc": 0.5,
+        "average_precision": 0.47271700020815366,
+        "brier": 0.24959970254356248,
+        "log_loss": 0.6923465119637027,
+        "ece": 0.01854897898010638
+      }
+    },
+    "1w_common": {
+      "baseline-reference-current-protocol": {
+        "rows": 62681,
+        "roc_auc": 0.5106764841383256,
+        "average_precision": 0.506574253538281,
+        "brier": 0.272245533043359,
+        "log_loss": 0.7459412142852231,
+        "ece": 0.12166447005064827
+      },
+      "baseline_up": {
+        "rows": 62681,
+        "roc_auc": 0.5,
+        "average_precision": 0.4956047287056684,
+        "brier": 0.5043952712943316,
+        "log_loss": 17.42159880304796,
+        "ece": 0.5043952712943316
+      },
+      "baseline_prior": {
+        "rows": 62681,
+        "roc_auc": 0.5,
+        "average_precision": 0.4956047287056684,
+        "brier": 0.2499928135457737,
+        "log_loss": 0.6931328076364702,
+        "ece": 0.0034830956812130776
+      }
+    },
+    "1w_full": {
+      "baseline-reference-current-protocol": {
+        "rows": 66241,
+        "roc_auc": 0.5107410032554864,
+        "average_precision": 0.5148589899904638,
+        "brier": 0.2721454573135215,
+        "log_loss": 0.7458387581726642,
+        "ece": 0.12449700595236708
+      },
+      "baseline_up": {
+        "rows": 66241,
+        "roc_auc": 0.5,
+        "average_precision": 0.5043704050361558,
+        "brier": 0.4956295949638441,
+        "log_loss": 17.118836059306826,
+        "ece": 0.4956295949638442
+      },
+      "baseline_prior": {
+        "rows": 66241,
+        "roc_auc": 0.5,
+        "average_precision": 0.5043704050361558,
+        "brier": 0.25000880521813607,
+        "log_loss": 0.6931647910166778,
+        "ece": 0.005282580649274449
+      }
+    }
+  },
+  "controls": {
+    "constant_up": "ROC-AUC 0.5 on matching IDs, saved predictions",
+    "train_label_prior": "ROC-AUC 0.5 on matching IDs, saved predictions"
+  },
+  "status": "baseline measured; full model-family comparison and HPO still running remotely"
+}

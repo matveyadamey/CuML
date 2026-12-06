@@ -1,0 +1,31 @@
+{
+  "full_baseline_rows": 66241,
+  "common_rows": 62681,
+  "common_counts": {
+    "partition_rows": 67431,
+    "invalid_or_unmatured": 1190,
+    "graph_warmup": 2816,
+    "stat_warmup": 744,
+    "common_rows": 62681
+  },
+  "training_rows": 168279,
+  "feature_count": 129,
+  "full_row_ids_sha256": "91ee183498f28f72b1c1be483f4eecdfd512e3cbd667707949ea75c3870a6e53",
+  "common_row_ids_sha256": "59bcb62d4a0d1bff882c93a4de3bbbdc7c4ff7b5aca97d2909d9be467c47aa2b",
+  "duration_sec": 7.468999999924563,
+  "effective_params": {
+    "iterations": 300,
+    "depth": 6,
+    "learning_rate": 0.05,
+    "l2_leaf_reg": 10,
+    "bootstrap_type": "Bernoulli",
+    "subsample": 0.8,
+    "random_strength": 2,
+    "loss_function": "Logloss",
+    "random_seed": 42,
+    "thread_count": 4,
+    "allow_writing_files": false,
+    "verbose": false,
+    "task_type": "GPU"
+  }
+}
