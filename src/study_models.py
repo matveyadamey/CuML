@@ -73,8 +73,10 @@ def logistic_fit(x, y, weights, params):
     import sklearn
     from sklearn.linear_model import LogisticRegression
     ratio = float(params.get('l1_ratio', 0))
-    # Plain L2 is solved much faster by lbfgs; saga stays for L1/ElasticNet sparsity.
-    solver = params.get('solver') or ('lbfgs' if ratio == 0 else 'saga')
+    # L2 -> lbfgs; pure L1 -> liblinear; ElasticNet keeps saga (dense saga is slow but honest).
+    solver = params.get('solver') or ('lbfgs' if ratio == 0 else 'liblinear' if ratio == 1 else 'saga')
+    if solver == 'saga' and 'tol' not in params:
+        params = {**params, 'tol': 1e-3}
     settings = {'solver': solver, 'C': float(params.get('C', 1)),
                 'max_iter': int(params.get('max_iter', 5000)), 'tol': float(params.get('tol', 1e-4)),
                 'random_state': int(params.get('seed', 42))}
