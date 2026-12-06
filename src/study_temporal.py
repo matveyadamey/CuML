@@ -78,7 +78,8 @@ def fit_probability_map(records, method, cutoff, params):
     if method == 'raw':
         return ProbabilityMap('raw', {}, proof)
     if method == 'platt':
-        state = logistic_fit(logit(p).reshape(-1, 1), y, weights, {**params, 'l1_ratio': 0, 'C': 1e6})
+        state = logistic_fit(logit(p).reshape(-1, 1), y, weights, {**params, 'l1_ratio': 0, 'C': 1e6,
+                                                                   'solver': 'lbfgs', 'max_iter': 20000})
     elif method == 'isotonic':
         from sklearn.isotonic import IsotonicRegression
         fitted = fit_event(params, 'isotonic-calibration', lambda: IsotonicRegression(out_of_bounds='clip').fit(p, y, sample_weight=weights))
