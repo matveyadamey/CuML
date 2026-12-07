@@ -8,12 +8,12 @@
   },
   "graph": {
    "shard": "graph",
-   "cases": 14,
+   "cases": 18,
    "failures": 0
   },
-  "linear": {
-   "shard": "linear",
-   "cases": 5,
+  "linear5": {
+   "shard": "linear5",
+   "cases": 25,
    "failures": 0
   },
   "stat": {
@@ -30,14 +30,9 @@
    "shard": "selectors",
    "cases": 96,
    "failures": 0
-  },
-  "temporal2": {
-   "shard": "temporal2",
-   "cases": 0,
-   "failures": 0
   }
  },
- "cases": 231,
+ "cases": 255,
  "failures": [],
  "rows": [
   {
@@ -368,7 +363,7 @@
    "horizon": "1d",
    "split": "fold0",
    "case": "logistic-temporal-smooth",
-   "shard": "linear",
+   "shard": "linear5",
    "roc_auc": 0.5307730163621558,
    "average_precision": 0.5020426559277951,
    "brier": 0.2487003700218195,
@@ -475,42 +470,6 @@
   {
    "horizon": "1d",
    "split": "fold0",
-   "case": "logistic-elastic",
-   "shard": "linear",
-   "roc_auc": 0.5292801368067466,
-   "average_precision": 0.5057349187762864,
-   "brier": 0.2521552013003594,
-   "log_loss": 0.6985960117039165,
-   "accuracy": 0.5289770658900619,
-   "ece": 0.04665432963746912,
-   "rows": 27470,
-   "economics": [
-    {
-     "commission_bps": 0,
-     "slippage_bps": 0,
-     "cem": 8.753415781601934,
-     "n_trades": 7393,
-     "profit_per_entry_notional": 0.0024998182180696864
-    },
-    {
-     "commission_bps": 5,
-     "slippage_bps": 5,
-     "cem": 1.7523832971025868,
-     "n_trades": 7393,
-     "profit_per_entry_notional": 0.0005004491732639237
-    },
-    {
-     "commission_bps": 10,
-     "slippage_bps": 10,
-     "cem": -5.248649187396761,
-     "n_trades": 7393,
-     "profit_per_entry_notional": -0.001498919871541839
-    }
-   ]
-  },
-  {
-   "horizon": "1d",
-   "split": "fold0",
    "case": "cb-plus-arima",
    "shard": "statfeat",
    "roc_auc": 0.5291680237425206,
@@ -577,42 +536,6 @@
      "cem": -9.235887287695308,
      "n_trades": 17096,
      "profit_per_entry_notional": -0.0021422527424879395
-    }
-   ]
-  },
-  {
-   "horizon": "1d",
-   "split": "fold0",
-   "case": "logistic-l1",
-   "shard": "linear",
-   "roc_auc": 0.5274129889434875,
-   "average_precision": 0.5013349886530827,
-   "brier": 0.25565912877554337,
-   "log_loss": 0.706914506001675,
-   "accuracy": 0.5233709501274117,
-   "ece": 0.058920078478972494,
-   "rows": 27470,
-   "economics": [
-    {
-     "commission_bps": 0,
-     "slippage_bps": 0,
-     "cem": 8.261234992878807,
-     "n_trades": 8428,
-     "profit_per_entry_notional": 0.0021774497382169274
-    },
-    {
-     "commission_bps": 5,
-     "slippage_bps": 5,
-     "cem": 0.6736596361800239,
-     "n_trades": 8428,
-     "profit_per_entry_notional": 0.00017755940845550795
-    },
-    {
-     "commission_bps": 10,
-     "slippage_bps": 10,
-     "cem": -6.913915720518759,
-     "n_trades": 8428,
-     "profit_per_entry_notional": -0.0018223309213059114
     }
    ]
   },
@@ -691,6 +614,42 @@
   {
    "horizon": "1d",
    "split": "fold0",
+   "case": "logistic-l2",
+   "shard": "linear5",
+   "roc_auc": 0.5265464553607455,
+   "average_precision": 0.5002833342184376,
+   "brier": 0.2561727659372295,
+   "log_loss": 0.7081246990634951,
+   "accuracy": 0.5237349836184929,
+   "ece": 0.059925409119740904,
+   "rows": 27470,
+   "economics": [
+    {
+     "commission_bps": 0,
+     "slippage_bps": 0,
+     "cem": 7.595017137069538,
+     "n_trades": 8649,
+     "profit_per_entry_notional": 0.001997527148818557
+    },
+    {
+     "commission_bps": 5,
+     "slippage_bps": 5,
+     "cem": -0.008937159020049627,
+     "n_trades": 8649,
+     "profit_per_entry_notional": -2.350517115850232e-06
+    },
+    {
+     "commission_bps": 10,
+     "slippage_bps": 10,
+     "cem": -7.612891455109639,
+     "n_trades": 8649,
+     "profit_per_entry_notional": -0.0020022281830502577
+    }
+   ]
+  },
+  {
+   "horizon": "1d",
+   "split": "fold0",
    "case": "cb-plus-es",
    "shard": "statfeat",
    "roc_auc": 0.5263262528225658,
@@ -721,42 +680,6 @@
      "cem": -13.744472714629294,
      "n_trades": 14270,
      "profit_per_entry_notional": -0.0031547916129865557
-    }
-   ]
-  },
-  {
-   "horizon": "1d",
-   "split": "fold0",
-   "case": "logistic-l2",
-   "shard": "linear",
-   "roc_auc": 0.5262730000472148,
-   "average_precision": 0.49996939035919213,
-   "brier": 0.2562658742023676,
-   "log_loss": 0.7083804676210683,
-   "accuracy": 0.5240262104113579,
-   "ece": 0.05963172133273,
-   "rows": 27470,
-   "economics": [
-    {
-     "commission_bps": 0,
-     "slippage_bps": 0,
-     "cem": 7.210716927504882,
-     "n_trades": 8613,
-     "profit_per_entry_notional": 0.0018899854567495996
-    },
-    {
-     "commission_bps": 5,
-     "slippage_bps": 5,
-     "cem": -0.41931764636085694,
-     "n_trades": 8613,
-     "profit_per_entry_notional": -0.00010990644361000047
-    },
-    {
-     "commission_bps": 10,
-     "slippage_bps": 10,
-     "cem": -8.049352220226593,
-     "n_trades": 8613,
-     "profit_per_entry_notional": -0.0021097983439695997
     }
    ]
   },
@@ -1231,6 +1154,42 @@
   {
    "horizon": "1d",
    "split": "fold0",
+   "case": "logistic-l1",
+   "shard": "linear5",
+   "roc_auc": 0.5083504646414939,
+   "average_precision": 0.4808135868036538,
+   "brier": 0.4208083190025355,
+   "log_loss": 2.5462587938275574,
+   "accuracy": 0.5177284310156535,
+   "ece": 0.3984422881801571,
+   "rows": 27470,
+   "economics": [
+    {
+     "commission_bps": 0,
+     "slippage_bps": 0,
+     "cem": 9.426546372665689,
+     "n_trades": 26141,
+     "profit_per_entry_notional": 0.0008272821114939527
+    },
+    {
+     "commission_bps": 5,
+     "slippage_bps": 5,
+     "cem": -13.355233159215757,
+     "n_trades": 26141,
+     "profit_per_entry_notional": -0.00117206716549846
+    },
+    {
+     "commission_bps": 10,
+     "slippage_bps": 10,
+     "cem": -36.137012691097205,
+     "n_trades": 26141,
+     "profit_per_entry_notional": -0.0031714164424908723
+    }
+   ]
+  },
+  {
+   "horizon": "1d",
+   "split": "fold0",
    "case": "sarima",
    "shard": "stat",
    "roc_auc": 0.5074327857517535,
@@ -1268,7 +1227,7 @@
    "horizon": "1d",
    "split": "fold0",
    "case": "time-series-ridge",
-   "shard": "linear",
+   "shard": "linear5",
    "roc_auc": 0.5071366877769796,
    "average_precision": 0.48312309934259967,
    "brier": 0.2501421246482975,
@@ -1405,6 +1364,42 @@
      "cem": -11.91484199607287,
      "n_trades": 15154,
      "profit_per_entry_notional": -0.0038461353288825415
+    }
+   ]
+  },
+  {
+   "horizon": "1d",
+   "split": "fold0",
+   "case": "logistic-elastic",
+   "shard": "linear5",
+   "roc_auc": 0.4957959354924188,
+   "average_precision": 0.47454607849744274,
+   "brier": 0.3957024279726058,
+   "log_loss": 1.8276358590104624,
+   "accuracy": 0.5066618128867856,
+   "ece": 0.3538965283048042,
+   "rows": 27470,
+   "economics": [
+    {
+     "commission_bps": 0,
+     "slippage_bps": 0,
+     "cem": 9.64516282867517,
+     "n_trades": 24978,
+     "profit_per_entry_notional": 0.0010005124083508905
+    },
+    {
+     "commission_bps": 5,
+     "slippage_bps": 5,
+     "cem": -9.631253285481433,
+     "n_trades": 24978,
+     "profit_per_entry_notional": -0.0009990695430714728
+    },
+    {
+     "commission_bps": 10,
+     "slippage_bps": 10,
+     "cem": -28.907669399638042,
+     "n_trades": 24978,
+     "profit_per_entry_notional": -0.0029986514944938363
     }
    ]
   },
@@ -1843,6 +1838,78 @@
   {
    "horizon": "1d",
    "split": "fold1",
+   "case": "logistic-l1",
+   "shard": "linear5",
+   "roc_auc": 0.5187077710647279,
+   "average_precision": 0.5111338269606589,
+   "brier": 0.3997894060605698,
+   "log_loss": 2.5111662346977073,
+   "accuracy": 0.5107345248474281,
+   "ece": 0.3622985024531442,
+   "rows": 36704,
+   "economics": [
+    {
+     "commission_bps": 0,
+     "slippage_bps": 0,
+     "cem": 15.682283235702831,
+     "n_trades": 33662,
+     "profit_per_entry_notional": 0.001078907209485758
+    },
+    {
+     "commission_bps": 5,
+     "slippage_bps": 5,
+     "cem": -13.408704010906414,
+     "n_trades": 33662,
+     "profit_per_entry_notional": -0.0009224898702436408
+    },
+    {
+     "commission_bps": 10,
+     "slippage_bps": 10,
+     "cem": -42.49969125751566,
+     "n_trades": 33662,
+     "profit_per_entry_notional": -0.002923886949973039
+    }
+   ]
+  },
+  {
+   "horizon": "1d",
+   "split": "fold1",
+   "case": "logistic-l2",
+   "shard": "linear5",
+   "roc_auc": 0.51870526804186,
+   "average_precision": 0.5171901369580776,
+   "brier": 0.2946303014603321,
+   "log_loss": 0.81316434793271,
+   "accuracy": 0.5056124673060157,
+   "ece": 0.17933091370491266,
+   "rows": 36704,
+   "economics": [
+    {
+     "commission_bps": 0,
+     "slippage_bps": 0,
+     "cem": 0.9436123333635744,
+     "n_trades": 24251,
+     "profit_per_entry_notional": 0.00010589370592792944
+    },
+    {
+     "commission_bps": 5,
+     "slippage_bps": 5,
+     "cem": -16.88368867748351,
+     "n_trades": 24251,
+     "profit_per_entry_notional": -0.0018947149168972134
+    },
+    {
+     "commission_bps": 10,
+     "slippage_bps": 10,
+     "cem": -34.7109896883306,
+     "n_trades": 24251,
+     "profit_per_entry_notional": -0.0038953235397223567
+    }
+   ]
+  },
+  {
+   "horizon": "1d",
+   "split": "fold1",
    "case": "cb-plus-sarima",
    "shard": "statfeat",
    "roc_auc": 0.5186037694253578,
@@ -1873,6 +1940,114 @@
      "cem": -57.553635935811265,
      "n_trades": 20816,
      "profit_per_entry_notional": -0.005702809647015358
+    }
+   ]
+  },
+  {
+   "horizon": "1d",
+   "split": "fold1",
+   "case": "time-series-ridge",
+   "shard": "linear5",
+   "roc_auc": 0.5178272444377428,
+   "average_precision": 0.5135107130252183,
+   "brier": 0.25036007839554464,
+   "log_loss": 0.6938636889813693,
+   "accuracy": 0.5029152136006975,
+   "ece": 0.023950770280825213,
+   "rows": 36704,
+   "economics": [
+    {
+     "commission_bps": 0,
+     "slippage_bps": 0,
+     "cem": 491.83321961796116,
+     "n_trades": 204,
+     "profit_per_entry_notional": 0.018807929907406526
+    },
+    {
+     "commission_bps": 5,
+     "slippage_bps": 5,
+     "cem": 440.04430687936843,
+     "n_trades": 204,
+     "profit_per_entry_notional": 0.01682749791965904
+    },
+    {
+     "commission_bps": 10,
+     "slippage_bps": 10,
+     "cem": 388.2553941407758,
+     "n_trades": 204,
+     "profit_per_entry_notional": 0.014847065931911556
+    }
+   ]
+  },
+  {
+   "horizon": "1d",
+   "split": "fold1",
+   "case": "logistic-elastic",
+   "shard": "linear5",
+   "roc_auc": 0.5146035484348642,
+   "average_precision": 0.5069975078781698,
+   "brier": 0.4217285769312806,
+   "log_loss": 2.6793739012199635,
+   "accuracy": 0.506102877070619,
+   "ece": 0.390535752334101,
+   "rows": 36704,
+   "economics": [
+    {
+     "commission_bps": 0,
+     "slippage_bps": 0,
+     "cem": 15.59740590743804,
+     "n_trades": 34192,
+     "profit_per_entry_notional": 0.0010415592496866063
+    },
+    {
+     "commission_bps": 5,
+     "slippage_bps": 5,
+     "cem": -14.372690240153938,
+     "n_trades": 34192,
+     "profit_per_entry_notional": -0.0009597755262222096
+    },
+    {
+     "commission_bps": 10,
+     "slippage_bps": 10,
+     "cem": -44.34278638774591,
+     "n_trades": 34192,
+     "profit_per_entry_notional": -0.0029611103021310254
+    }
+   ]
+  },
+  {
+   "horizon": "1d",
+   "split": "fold1",
+   "case": "logistic-temporal-smooth",
+   "shard": "linear5",
+   "roc_auc": 0.5137388579555247,
+   "average_precision": 0.5153937746667407,
+   "brier": 0.2513526874376993,
+   "log_loss": 0.6958896664267207,
+   "accuracy": 0.5045226678291195,
+   "ece": 0.039945111766996604,
+   "rows": 36704,
+   "economics": [
+    {
+     "commission_bps": 0,
+     "slippage_bps": 0,
+     "cem": -53.02746893164328,
+     "n_trades": 1045,
+     "profit_per_entry_notional": -0.002302438476697545
+    },
+    {
+     "commission_bps": 5,
+     "slippage_bps": 5,
+     "cem": -99.16918150293917,
+     "n_trades": 1045,
+     "profit_per_entry_notional": -0.0043058992592934575
+    },
+    {
+     "commission_bps": 10,
+     "slippage_bps": 10,
+     "cem": -145.31089407423505,
+     "n_trades": 1045,
+     "profit_per_entry_notional": -0.0063093600418893695
     }
    ]
   },
@@ -2635,6 +2810,42 @@
   {
    "horizon": "1d",
    "split": "fold2",
+   "case": "logistic-l2",
+   "shard": "linear5",
+   "roc_auc": 0.5524845376312411,
+   "average_precision": 0.5232958525489289,
+   "brier": 0.2596496450363666,
+   "log_loss": 0.8684093129313847,
+   "accuracy": 0.5394960334112663,
+   "ece": 0.06512437008057101,
+   "rows": 50043,
+   "economics": [
+    {
+     "commission_bps": 0,
+     "slippage_bps": 0,
+     "cem": 5.686571142012384,
+     "n_trades": 18211,
+     "profit_per_entry_notional": 0.000517053304898517
+    },
+    {
+     "commission_bps": 5,
+     "slippage_bps": 5,
+     "cem": -16.289301838934723,
+     "n_trades": 18211,
+     "profit_per_entry_notional": -0.001481109994049969
+    },
+    {
+     "commission_bps": 10,
+     "slippage_bps": 10,
+     "cem": -38.26517481988183,
+     "n_trades": 18211,
+     "profit_per_entry_notional": -0.0034792732929984555
+    }
+   ]
+  },
+  {
+   "horizon": "1d",
+   "split": "fold2",
    "case": "cb-plus-arima",
    "shard": "statfeat",
    "roc_auc": 0.5511485913352957,
@@ -3067,6 +3278,42 @@
   {
    "horizon": "1d",
    "split": "fold2",
+   "case": "logistic-temporal-smooth",
+   "shard": "linear5",
+   "roc_auc": 0.5369332785673653,
+   "average_precision": 0.5092911976909106,
+   "brier": 0.2502788720913395,
+   "log_loss": 0.7123628612922591,
+   "accuracy": 0.5186739404112464,
+   "ece": 0.010396199986832498,
+   "rows": 50043,
+   "economics": [
+    {
+     "commission_bps": 0,
+     "slippage_bps": 0,
+     "cem": 7.316978717570103,
+     "n_trades": 1302,
+     "profit_per_entry_notional": 0.00035923737361022906
+    },
+    {
+     "commission_bps": 5,
+     "slippage_bps": 5,
+     "cem": -33.430727814807454,
+     "n_trades": 1302,
+     "profit_per_entry_notional": -0.0016413286578559466
+    },
+    {
+     "commission_bps": 10,
+     "slippage_bps": 10,
+     "cem": -74.17843434718499,
+     "n_trades": 1302,
+     "profit_per_entry_notional": -0.0036418946893221208
+    }
+   ]
+  },
+  {
+   "horizon": "1d",
+   "split": "fold2",
    "case": "cb-no-causal-decomposition",
    "shard": "gpu_core",
    "roc_auc": 0.5352261775788327,
@@ -3391,6 +3638,78 @@
   {
    "horizon": "1d",
    "split": "fold2",
+   "case": "logistic-elastic",
+   "shard": "linear5",
+   "roc_auc": 0.5190168281038768,
+   "average_precision": 0.4972788047519368,
+   "brier": 0.4276631508557091,
+   "log_loss": 4.732109880132138,
+   "accuracy": 0.5162160541933937,
+   "ece": 0.40259008783751643,
+   "rows": 50043,
+   "economics": [
+    {
+     "commission_bps": 0,
+     "slippage_bps": 0,
+     "cem": 4.3477994119064665,
+     "n_trades": 47526,
+     "profit_per_entry_notional": 0.00019716828877469096
+    },
+    {
+     "commission_bps": 5,
+     "slippage_bps": 5,
+     "cem": -39.743006670463544,
+     "n_trades": 47526,
+     "profit_per_entry_notional": -0.001802304999287074
+    },
+    {
+     "commission_bps": 10,
+     "slippage_bps": 10,
+     "cem": -83.83381275283354,
+     "n_trades": 47526,
+     "profit_per_entry_notional": -0.003801778287348838
+    }
+   ]
+  },
+  {
+   "horizon": "1d",
+   "split": "fold2",
+   "case": "time-series-ridge",
+   "shard": "linear5",
+   "roc_auc": 0.5187941868990604,
+   "average_precision": 0.4952099488272138,
+   "brier": 0.25028324752428166,
+   "log_loss": 0.7040096839609964,
+   "accuracy": 0.5042663309553784,
+   "ece": 0.015926518997152812,
+   "rows": 50043,
+   "economics": [
+    {
+     "commission_bps": 0,
+     "slippage_bps": 0,
+     "cem": -163.78328677095067,
+     "n_trades": 577,
+     "profit_per_entry_notional": -0.008567638824613429
+    },
+    {
+     "commission_bps": 5,
+     "slippage_bps": 5,
+     "cem": -202.18829583444852,
+     "n_trades": 577,
+     "profit_per_entry_notional": -0.010576636526388792
+    },
+    {
+     "commission_bps": 10,
+     "slippage_bps": 10,
+     "cem": -240.5933048979463,
+     "n_trades": 577,
+     "profit_per_entry_notional": -0.012585634228164147
+    }
+   ]
+  },
+  {
+   "horizon": "1d",
+   "split": "fold2",
    "case": "cb-mrmr64",
    "shard": "selectors",
    "roc_auc": 0.5118510265535159,
@@ -3421,6 +3740,42 @@
      "cem": -15.733906724045369,
      "n_trades": 12856,
      "profit_per_entry_notional": -0.001794181530055032
+    }
+   ]
+  },
+  {
+   "horizon": "1d",
+   "split": "fold2",
+   "case": "logistic-l1",
+   "shard": "linear5",
+   "roc_auc": 0.5108635414059832,
+   "average_precision": 0.4914556321084687,
+   "brier": 0.40374131759098647,
+   "log_loss": 2.8814194261560195,
+   "accuracy": 0.5055652139160323,
+   "ece": 0.36521596209028356,
+   "rows": 50043,
+   "economics": [
+    {
+     "commission_bps": 0,
+     "slippage_bps": 0,
+     "cem": 5.8819309454357755,
+     "n_trades": 45882,
+     "profit_per_entry_notional": 0.00026689821989691416
+    },
+    {
+     "commission_bps": 5,
+     "slippage_bps": 5,
+     "cem": -38.18018673345434,
+     "n_trades": 45882,
+     "profit_per_entry_notional": -0.0017324623442575584
+    },
+    {
+     "commission_bps": 10,
+     "slippage_bps": 10,
+     "cem": -82.24230441234445,
+     "n_trades": 45882,
+     "profit_per_entry_notional": -0.0037318229084120306
     }
    ]
   },
@@ -3679,6 +4034,42 @@
   {
    "horizon": "1d",
    "split": "val",
+   "case": "logistic-l2",
+   "shard": "linear5",
+   "roc_auc": 0.550048134415599,
+   "average_precision": 0.5206692315599993,
+   "brier": 0.25011658954937727,
+   "log_loss": 0.694471430435579,
+   "accuracy": 0.5387610286037238,
+   "ece": 0.041290824213757606,
+   "rows": 63698,
+   "economics": [
+    {
+     "commission_bps": 0,
+     "slippage_bps": 0,
+     "cem": 31.206836723507195,
+     "n_trades": 16543,
+     "profit_per_entry_notional": 0.004449908396980379
+    },
+    {
+     "commission_bps": 5,
+     "slippage_bps": 5,
+     "cem": 17.18638450961184,
+     "n_trades": 16543,
+     "profit_per_entry_notional": 0.0024506757099621935
+    },
+    {
+     "commission_bps": 10,
+     "slippage_bps": 10,
+     "cem": 3.1659322957164897,
+     "n_trades": 16543,
+     "profit_per_entry_notional": 0.0004514430229440081
+    }
+   ]
+  },
+  {
+   "horizon": "1d",
+   "split": "val",
    "case": "catboost-current-default",
    "shard": "gpu_core",
    "roc_auc": 0.5426859461034336,
@@ -3745,6 +4136,78 @@
      "cem": -22.489734049434112,
      "n_trades": 34149,
      "profit_per_entry_notional": -0.002433584132002096
+    }
+   ]
+  },
+  {
+   "horizon": "1d",
+   "split": "val",
+   "case": "logistic-l1",
+   "shard": "linear5",
+   "roc_auc": 0.538079442002367,
+   "average_precision": 0.49689043123264176,
+   "brier": 0.36599351675441755,
+   "log_loss": 1.8537382929983734,
+   "accuracy": 0.5255267041351377,
+   "ece": 0.31551757154646193,
+   "rows": 63698,
+   "economics": [
+    {
+     "commission_bps": 0,
+     "slippage_bps": 0,
+     "cem": 36.19085146611164,
+     "n_trades": 56808,
+     "profit_per_entry_notional": 0.001999854268618584
+    },
+    {
+     "commission_bps": 5,
+     "slippage_bps": 5,
+     "cem": 0.015200378074904895,
+     "n_trades": 56808,
+     "profit_per_entry_notional": 8.399509750738927e-07
+    },
+    {
+     "commission_bps": 10,
+     "slippage_bps": 10,
+     "cem": -36.16045070996182,
+     "n_trades": 56808,
+     "profit_per_entry_notional": -0.001998174366668436
+    }
+   ]
+  },
+  {
+   "horizon": "1d",
+   "split": "val",
+   "case": "logistic-temporal-smooth",
+   "shard": "linear5",
+   "roc_auc": 0.537245735623157,
+   "average_precision": 0.5036391737782695,
+   "brier": 0.2478313948291264,
+   "log_loss": 0.6887780166077302,
+   "accuracy": 0.5408019090081321,
+   "ece": 0.016888975466452412,
+   "rows": 63698,
+   "economics": [
+    {
+     "commission_bps": 0,
+     "slippage_bps": 0,
+     "cem": 200.7312191592035,
+     "n_trades": 689,
+     "profit_per_entry_notional": 0.012828089263989137
+    },
+    {
+     "commission_bps": 5,
+     "slippage_bps": 5,
+     "cem": 169.63637470401906,
+     "n_trades": 689,
+     "profit_per_entry_notional": 0.010840917353253123
+    },
+    {
+     "commission_bps": 10,
+     "slippage_bps": 10,
+     "cem": 138.54153024883462,
+     "n_trades": 689,
+     "profit_per_entry_notional": 0.008853745442517113
     }
    ]
   },
@@ -4141,6 +4604,42 @@
      "cem": -34.52047163369721,
      "n_trades": 41134,
      "profit_per_entry_notional": -0.003346659566430719
+    }
+   ]
+  },
+  {
+   "horizon": "1d",
+   "split": "val",
+   "case": "logistic-elastic",
+   "shard": "linear5",
+   "roc_auc": 0.5242399866559169,
+   "average_precision": 0.4832647701269951,
+   "brier": 0.39517799880599713,
+   "log_loss": 2.206529920547452,
+   "accuracy": 0.5186348080002512,
+   "ece": 0.3564781721385394,
+   "rows": 63698,
+   "economics": [
+    {
+     "commission_bps": 0,
+     "slippage_bps": 0,
+     "cem": 37.437251501721036,
+     "n_trades": 58663,
+     "profit_per_entry_notional": 0.001923043689723021
+    },
+    {
+     "commission_bps": 5,
+     "slippage_bps": 5,
+     "cem": -1.4759329551515454,
+     "n_trades": 58663,
+     "profit_per_entry_notional": -7.581442125172972e-05
+    },
+    {
+     "commission_bps": 10,
+     "slippage_bps": 10,
+     "cem": -40.38911741202413,
+     "n_trades": 58663,
+     "profit_per_entry_notional": -0.0020746725322264804
     }
    ]
   },
@@ -4659,6 +5158,42 @@
    "log_loss": 0.6916663441820737,
    "accuracy": 0.5302207290652767,
    "ece": 0.013156978947623021,
+   "rows": 63698,
+   "economics": [
+    {
+     "commission_bps": 0,
+     "slippage_bps": 0,
+     "cem": null,
+     "n_trades": 0,
+     "profit_per_entry_notional": null
+    },
+    {
+     "commission_bps": 5,
+     "slippage_bps": 5,
+     "cem": null,
+     "n_trades": 0,
+     "profit_per_entry_notional": null
+    },
+    {
+     "commission_bps": 10,
+     "slippage_bps": 10,
+     "cem": null,
+     "n_trades": 0,
+     "profit_per_entry_notional": null
+    }
+   ]
+  },
+  {
+   "horizon": "1d",
+   "split": "val",
+   "case": "time-series-ridge",
+   "shard": "linear5",
+   "roc_auc": 0.46388160165441367,
+   "average_precision": 0.44313103639125784,
+   "brier": 0.24925880856449392,
+   "log_loss": 0.6916643333874766,
+   "accuracy": 0.5302207290652767,
+   "ece": 0.013020446219236481,
    "rows": 63698,
    "economics": [
     {
@@ -5443,6 +5978,42 @@
   {
    "horizon": "1w",
    "split": "fold0",
+   "case": "logistic-elastic",
+   "shard": "linear5",
+   "roc_auc": 0.5326612748898119,
+   "average_precision": 0.47606507557229094,
+   "brier": 0.441173793601507,
+   "log_loss": 9.797113629265294,
+   "accuracy": 0.5478839401219737,
+   "ece": 0.43756432924080785,
+   "rows": 27055,
+   "economics": [
+    {
+     "commission_bps": 0,
+     "slippage_bps": 0,
+     "cem": 64.95505644811371,
+     "n_trades": 26802,
+     "profit_per_entry_notional": 0.00534301901184964
+    },
+    {
+     "commission_bps": 5,
+     "slippage_bps": 5,
+     "cem": 40.69618007372155,
+     "n_trades": 26802,
+     "profit_per_entry_notional": 0.003347552534531978
+    },
+    {
+     "commission_bps": 10,
+     "slippage_bps": 10,
+     "cem": 16.43730369932938,
+     "n_trades": 26802,
+     "profit_per_entry_notional": 0.0013520860572143148
+    }
+   ]
+  },
+  {
+   "horizon": "1w",
+   "split": "fold0",
    "case": "cb-mi128",
    "shard": "selectors",
    "roc_auc": 0.5271069333846827,
@@ -5509,6 +6080,78 @@
      "cem": 25.20873971852934,
      "n_trades": 24948,
      "profit_per_entry_notional": 0.0035961106293438258
+    }
+   ]
+  },
+  {
+   "horizon": "1w",
+   "split": "fold0",
+   "case": "logistic-l2",
+   "shard": "linear5",
+   "roc_auc": 0.5251404066177507,
+   "average_precision": 0.4640104298100015,
+   "brier": 0.2669504399323156,
+   "log_loss": 0.7564629719079554,
+   "accuracy": 0.5270005544261689,
+   "ece": 0.09967465586505399,
+   "rows": 27055,
+   "economics": [
+    {
+     "commission_bps": 0,
+     "slippage_bps": 0,
+     "cem": 18.573117348591868,
+     "n_trades": 13722,
+     "profit_per_entry_notional": 0.0038609863221204235
+    },
+    {
+     "commission_bps": 5,
+     "slippage_bps": 5,
+     "cem": 8.971880985997212,
+     "n_trades": 13722,
+     "profit_per_entry_notional": 0.0018650778499094453
+    },
+    {
+     "commission_bps": 10,
+     "slippage_bps": 10,
+     "cem": -0.6293553765974488,
+     "n_trades": 13722,
+     "profit_per_entry_notional": -0.00013083062230153438
+    }
+   ]
+  },
+  {
+   "horizon": "1w",
+   "split": "fold0",
+   "case": "logistic-temporal-smooth",
+   "shard": "linear5",
+   "roc_auc": 0.5212009078746107,
+   "average_precision": 0.4616398898565943,
+   "brier": 0.24896647677095313,
+   "log_loss": 0.6910615830729373,
+   "accuracy": 0.5058214747736093,
+   "ece": 0.045513125845984416,
+   "rows": 27055,
+   "economics": [
+    {
+     "commission_bps": 0,
+     "slippage_bps": 0,
+     "cem": 30.73819301120378,
+     "n_trades": 60,
+     "profit_per_entry_notional": 0.03702959039595246
+    },
+    {
+     "commission_bps": 5,
+     "slippage_bps": 5,
+     "cem": 29.074797593749683,
+     "n_trades": 60,
+     "profit_per_entry_notional": 0.03502573639736579
+    },
+    {
+     "commission_bps": 10,
+     "slippage_bps": 10,
+     "cem": 27.411402176295592,
+     "n_trades": 60,
+     "profit_per_entry_notional": 0.03302188239877912
     }
    ]
   },
@@ -5595,6 +6238,114 @@
    "log_loss": 0.7108353948010808,
    "accuracy": 0.4466457216780632,
    "ece": 0.10793363490845026,
+   "rows": 27055,
+   "economics": [
+    {
+     "commission_bps": 0,
+     "slippage_bps": 0,
+     "cem": null,
+     "n_trades": 0,
+     "profit_per_entry_notional": null
+    },
+    {
+     "commission_bps": 5,
+     "slippage_bps": 5,
+     "cem": null,
+     "n_trades": 0,
+     "profit_per_entry_notional": null
+    },
+    {
+     "commission_bps": 10,
+     "slippage_bps": 10,
+     "cem": null,
+     "n_trades": 0,
+     "profit_per_entry_notional": null
+    }
+   ]
+  },
+  {
+   "horizon": "1w",
+   "split": "fold0",
+   "case": "logistic-l1",
+   "shard": "linear5",
+   "roc_auc": 0.5133867107213856,
+   "average_precision": 0.45609993657888137,
+   "brier": 0.435703169199876,
+   "log_loss": 4.295116422573695,
+   "accuracy": 0.5173165773424505,
+   "ece": 0.41769342465158416,
+   "rows": 27055,
+   "economics": [
+    {
+     "commission_bps": 0,
+     "slippage_bps": 0,
+     "cem": 19.873719735306047,
+     "n_trades": 26011,
+     "profit_per_entry_notional": 0.001741593796872482
+    },
+    {
+     "commission_bps": 5,
+     "slippage_bps": 5,
+     "cem": -2.8964443143110015,
+     "n_trades": 26011,
+     "profit_per_entry_notional": -0.00025382412140134404
+    },
+    {
+     "commission_bps": 10,
+     "slippage_bps": 10,
+     "cem": -25.666608363928056,
+     "n_trades": 26011,
+     "profit_per_entry_notional": -0.0022492420396751705
+    }
+   ]
+  },
+  {
+   "horizon": "1w",
+   "split": "fold0",
+   "case": "frozen-graph-catboost-hybrid",
+   "shard": "graph",
+   "roc_auc": 0.5081779092674171,
+   "average_precision": 0.4592965575695534,
+   "brier": 0.3768702576603315,
+   "log_loss": 1.2927874870153118,
+   "accuracy": 0.49887266678987247,
+   "ece": 0.3223738427193664,
+   "rows": 27055,
+   "economics": [
+    {
+     "commission_bps": 0,
+     "slippage_bps": 0,
+     "cem": -4.308451863645345,
+     "n_trades": 23908,
+     "profit_per_entry_notional": -0.00045385213500607536
+    },
+    {
+     "commission_bps": 5,
+     "slippage_bps": 5,
+     "cem": -23.240444246093855,
+     "n_trades": 23908,
+     "profit_per_entry_notional": -0.002448147402685616
+    },
+    {
+     "commission_bps": 10,
+     "slippage_bps": 10,
+     "cem": -42.17243662854236,
+     "n_trades": 23908,
+     "profit_per_entry_notional": -0.004442442670365156
+    }
+   ]
+  },
+  {
+   "horizon": "1w",
+   "split": "fold0",
+   "case": "time-series-ridge",
+   "shard": "linear5",
+   "roc_auc": 0.47737774106846004,
+   "average_precision": 0.43651718765832914,
+   "brier": 0.25942528440500756,
+   "log_loss": 0.7120959564726854,
+   "accuracy": 0.4466457216780632,
+   "ece": 0.11071486307371775,
    "rows": 27055,
    "economics": [
     {
@@ -6553,6 +7304,114 @@
      "cem": 337.6243856272371,
      "n_trades": 4130,
      "profit_per_entry_notional": 0.007331373017194904
+    }
+   ]
+  },
+  {
+   "horizon": "1w",
+   "split": "fold1",
+   "case": "rp-gcn-weighted",
+   "shard": "graph",
+   "roc_auc": 0.48862984117886854,
+   "average_precision": 0.49693930141956366,
+   "brier": 0.2519500146807247,
+   "log_loss": 0.6970637942417448,
+   "accuracy": 0.47334933303566445,
+   "ece": 0.050869870088213164,
+   "rows": 35834,
+   "economics": [
+    {
+     "commission_bps": 0,
+     "slippage_bps": 0,
+     "cem": 132.78108570081218,
+     "n_trades": 108,
+     "profit_per_entry_notional": 0.03251331451787922
+    },
+    {
+     "commission_bps": 5,
+     "slippage_bps": 5,
+     "cem": 124.74608914232442,
+     "n_trades": 108,
+     "profit_per_entry_notional": 0.03054583271218864
+    },
+    {
+     "commission_bps": 10,
+     "slippage_bps": 10,
+     "cem": 116.71109258383666,
+     "n_trades": 108,
+     "profit_per_entry_notional": 0.028578350906498056
+    }
+   ]
+  },
+  {
+   "horizon": "1w",
+   "split": "fold1",
+   "case": "rp-gcn-binary",
+   "shard": "graph",
+   "roc_auc": 0.48478844757428685,
+   "average_precision": 0.495234350807782,
+   "brier": 0.2520851168110469,
+   "log_loss": 0.6973345650757754,
+   "accuracy": 0.47019590333203104,
+   "ece": 0.0535606738004646,
+   "rows": 35834,
+   "economics": [
+    {
+     "commission_bps": 0,
+     "slippage_bps": 0,
+     "cem": 161.94991184524736,
+     "n_trades": 113,
+     "profit_per_entry_notional": 0.030778739462414335
+    },
+    {
+     "commission_bps": 5,
+     "slippage_bps": 5,
+     "cem": 151.59209709516577,
+     "n_trades": 113,
+     "profit_per_entry_notional": 0.02881022661816317
+    },
+    {
+     "commission_bps": 10,
+     "slippage_bps": 10,
+     "cem": 141.23428234508424,
+     "n_trades": 113,
+     "profit_per_entry_notional": 0.026841713773912014
+    }
+   ]
+  },
+  {
+   "horizon": "1w",
+   "split": "fold1",
+   "case": "frozen-graph-catboost-hybrid",
+   "shard": "graph",
+   "roc_auc": 0.4836913421090797,
+   "average_precision": 0.5062768699611392,
+   "brier": 0.3378538805087625,
+   "log_loss": 0.9871233075980821,
+   "accuracy": 0.49458614723447003,
+   "ece": 0.2509890282527858,
+   "rows": 35834,
+   "economics": [
+    {
+     "commission_bps": 0,
+     "slippage_bps": 0,
+     "cem": -108.8916088554695,
+     "n_trades": 28732,
+     "profit_per_entry_notional": -0.010146197742251107
+    },
+    {
+     "commission_bps": 5,
+     "slippage_bps": 5,
+     "cem": -130.4635315821333,
+     "n_trades": 28732,
+     "profit_per_entry_notional": -0.012156205638780572
+    },
+    {
+     "commission_bps": 10,
+     "slippage_bps": 10,
+     "cem": -152.0354543087971,
+     "n_trades": 28732,
+     "profit_per_entry_notional": -0.014166213535310038
     }
    ]
   },
