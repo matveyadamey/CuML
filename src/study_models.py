@@ -73,8 +73,8 @@ def logistic_fit(x, y, weights, params):
     import sklearn
     from sklearn.linear_model import LogisticRegression
     ratio = float(params.get('l1_ratio', 0))
-    # L2 -> lbfgs; pure L1 -> liblinear; ElasticNet keeps saga (dense saga is slow but honest).
-    solver = params.get('solver') or ('lbfgs' if ratio == 0 else 'liblinear' if ratio == 1 else 'saga')
+    # Dense tabular logistic: liblinear wins for both L2 and L1; ElasticNet keeps saga.
+    solver = params.get('solver') or ('saga' if 0 < ratio < 1 else 'liblinear')
     if solver == 'saga' and 'tol' not in params:
         params = {**params, 'tol': 1e-3}
     settings = {'solver': solver, 'C': float(params.get('C', 1)),
