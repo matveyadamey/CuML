@@ -4,20 +4,20 @@
 
 Победитель по ROC-AUC (val): **catboost-current-default** — 0.5427
 Δ к baseline: +0.0255
-Валидированных кейсов: 25
+Валидированных кейсов: 28
 
 | место | arm | ROC-AUC | AP | Brier |
 |---:|---|---:|---:|---:|
 | 1 | catboost-current-default | 0.5427 | 0.5131 | 0.2536 |
-| 2 | cb-mrmr128 | 0.5338 | 0.4858 | 0.2520 |
-| 3 | cb-mrmr256 | 0.5337 | 0.4861 | 0.2581 |
-| 4 | cb-winsorized | 0.5328 | 0.5045 | 0.2562 |
-| 5 | cb-price-only | 0.5324 | 0.4931 | 0.2490 |
-| 6 | cb-shap256 | 0.5301 | 0.4996 | 0.2608 |
-| 7 | cb-no-causal-decomposition | 0.5299 | 0.5003 | 0.2557 |
-| 8 | xgboost-additional | 0.5292 | 0.4980 | 0.2718 |
-| 9 | cb-mi256 | 0.5252 | 0.5016 | 0.2632 |
-| 10 | lightgbm | 0.5246 | 0.4957 | 0.2732 |
+| 2 | frozen-graph-catboost-hybrid | 0.5395 | 0.5002 | 0.2585 |
+| 3 | cb-mrmr128 | 0.5338 | 0.4858 | 0.2520 |
+| 4 | cb-mrmr256 | 0.5337 | 0.4861 | 0.2581 |
+| 5 | cb-winsorized | 0.5328 | 0.5045 | 0.2562 |
+| 6 | cb-price-only | 0.5324 | 0.4931 | 0.2490 |
+| 7 | cb-shap256 | 0.5301 | 0.4996 | 0.2608 |
+| 8 | cb-no-causal-decomposition | 0.5299 | 0.5003 | 0.2557 |
+| 9 | xgboost-additional | 0.5292 | 0.4980 | 0.2718 |
+| 10 | rp-gcn-weighted | 0.5284 | 0.4959 | 0.2491 |
 
 Лучший представитель по семействам:
 
@@ -28,7 +28,9 @@
 | catboost | catboost-current-default | 0.5426859461034336 |
 | cb | cb-mrmr128 | 0.5338397383119686 |
 | exponential | exponential-smoothing | 0.4963255975559315 |
+| frozen | frozen-graph-catboost-hybrid | 0.5395201409825678 |
 | lightgbm | lightgbm | 0.5246192290202628 |
+| rp | rp-gcn-weighted | 0.5284137602116435 |
 | sarima | sarima | 0.4923599399048443 |
 | sarimax | sarimax | 0.49442114403447934 |
 | xgboost | xgboost-additional | 0.5292094901604505 |
