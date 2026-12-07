@@ -1,0 +1,6346 @@
+{
+ "predictions": [
+  {
+   "horizon": "1d",
+   "split": "fold0",
+   "case": "baseline-reference-current-protocol",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1d\\fold0\\baseline-reference-current-protocol\\predictions.csv",
+   "rows": 27470,
+   "evaluated_rows": 27470,
+   "total_rows": 27470,
+   "evaluated_row_id_sha256": "d24ff6149b53880f1a75677039cf0014362939cd704f917118492001de38951a",
+   "prediction_sha256": "04bffb74adf2698f2c4ded8cfff1997258e8778379d8e636d61e0ac824491024",
+   "metrics": {
+    "roc_auc": 0.5161639288066043,
+    "accuracy": 0.5107389879868948,
+    "brier": 0.25707662640029266,
+    "log_loss": 0.708373380376021,
+    "ece": 0.07579240614773804,
+    "average_precision": 0.4939747280464436
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 27470,
+      "n_trades": 9625,
+      "cumulative_profit": 50680.85918568706,
+      "cem": 5.265543811499954,
+      "enough_trades": true,
+      "mean_profit_per_signal": 1.8449530100359324,
+      "profit_per_entry_notional": 0.0014761817738241814,
+      "profit_per_turnover": 0.0007381875357406989,
+      "win_rate": 0.5096103896103896,
+      "brier": 0.25707662640029266
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 27470,
+      "n_trades": 9625,
+      "cumulative_profit": -17974.945378709683,
+      "cem": -1.8675267925932137,
+      "enough_trades": true,
+      "mean_profit_per_signal": -0.6543482118205199,
+      "profit_per_entry_notional": -0.000523556371771812,
+      "profit_per_turnover": -0.0002618124642593011,
+      "win_rate": 0.4556883116883117,
+      "brier": 0.25707662640029266
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 27470,
+      "n_trades": 9625,
+      "cumulative_profit": -86630.74994310642,
+      "cem": -9.00059739668638,
+      "enough_trades": true,
+      "mean_profit_per_signal": -3.153649433676972,
+      "profit_per_entry_notional": -0.002523294517367805,
+      "profit_per_turnover": -0.001261812464259301,
+      "win_rate": 0.40103896103896103,
+      "brier": 0.25707662640029266
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1d",
+   "split": "fold0",
+   "case": "catboost-current-default",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1d\\fold0\\catboost-current-default\\predictions.csv",
+   "rows": 27470,
+   "evaluated_rows": 27470,
+   "total_rows": 27470,
+   "evaluated_row_id_sha256": "d24ff6149b53880f1a75677039cf0014362939cd704f917118492001de38951a",
+   "prediction_sha256": "b53c564e1a0cd4100b6192b21dabdd2958d423a86dfbdc8e86decbe454ab42d3",
+   "metrics": {
+    "roc_auc": 0.5199156370585293,
+    "accuracy": 0.5292318893338187,
+    "brier": 0.2652517601751751,
+    "log_loss": 0.7296615004030054,
+    "ece": 0.10592492889715245,
+    "average_precision": 0.5020428786680681
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 27470,
+      "n_trades": 16408,
+      "cumulative_profit": 86412.74252471549,
+      "cem": 5.266500641438048,
+      "enough_trades": true,
+      "mean_profit_per_signal": 3.1457132335171276,
+      "profit_per_entry_notional": 0.0012063874649185116,
+      "profit_per_turnover": 0.0006033083158437743,
+      "win_rate": 0.5200511945392492,
+      "brier": 0.2652517601751751
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 27470,
+      "n_trades": 16408,
+      "cumulative_profit": -56818.73672957001,
+      "cem": -3.4628679137963196,
+      "enough_trades": true,
+      "mean_profit_per_signal": -2.068392309048781,
+      "profit_per_entry_notional": -0.0007932326849070107,
+      "profit_per_turnover": -0.0003966916841562256,
+      "win_rate": 0.46020234032179425,
+      "brier": 0.2652517601751751
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 27470,
+      "n_trades": 16408,
+      "cumulative_profit": -200050.2159838555,
+      "cem": -12.192236469030687,
+      "enough_trades": true,
+      "mean_profit_per_signal": -7.282497851614689,
+      "profit_per_entry_notional": -0.002792852834732533,
+      "profit_per_turnover": -0.0013966916841562254,
+      "win_rate": 0.40242564602632863,
+      "brier": 0.2652517601751751
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1d",
+   "split": "fold0",
+   "case": "lightgbm",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1d\\fold0\\lightgbm\\predictions.csv",
+   "rows": 27470,
+   "evaluated_rows": 27470,
+   "total_rows": 27470,
+   "evaluated_row_id_sha256": "d24ff6149b53880f1a75677039cf0014362939cd704f917118492001de38951a",
+   "prediction_sha256": "f6d46e28351c7c9dc008309832666763a945c3ac05b1e4ea9c4607c5f1e9727e",
+   "metrics": {
+    "roc_auc": 0.5327749358964202,
+    "accuracy": 0.5183108846013833,
+    "brier": 0.280296925060486,
+    "log_loss": 0.7718558821328179,
+    "ece": 0.1550725781843397,
+    "average_precision": 0.5128056793438773
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 27470,
+      "n_trades": 18771,
+      "cumulative_profit": 62650.27475997817,
+      "cem": 3.337609864150987,
+      "enough_trades": true,
+      "mean_profit_per_signal": 2.2806798238069956,
+      "profit_per_entry_notional": 0.0006043711805667895,
+      "profit_per_turnover": 0.0003021016983031391,
+      "win_rate": 0.5166480208832774,
+      "brier": 0.28029692506048604
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 27470,
+      "n_trades": 18771,
+      "cumulative_profit": -144731.13061402523,
+      "cem": -7.710358031752449,
+      "enough_trades": true,
+      "mean_profit_per_signal": -5.268697874554977,
+      "profit_per_entry_notional": -0.0013961842084345092,
+      "profit_per_turnover": -0.0006978983016968608,
+      "win_rate": 0.4570347877044377,
+      "brier": 0.28029692506048604
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 27470,
+      "n_trades": 18771,
+      "cumulative_profit": -352112.5359880287,
+      "cem": -18.75832592765589,
+      "enough_trades": true,
+      "mean_profit_per_signal": -12.818075572916953,
+      "profit_per_entry_notional": -0.0033967395974358085,
+      "profit_per_turnover": -0.001697898301696861,
+      "win_rate": 0.3995525011986575,
+      "brier": 0.28029692506048604
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1d",
+   "split": "fold0",
+   "case": "xgboost-additional",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1d\\fold0\\xgboost-additional\\predictions.csv",
+   "rows": 27470,
+   "evaluated_rows": 27470,
+   "total_rows": 27470,
+   "evaluated_row_id_sha256": "d24ff6149b53880f1a75677039cf0014362939cd704f917118492001de38951a",
+   "prediction_sha256": "23115de6cdceba2e020be6dc5b4c1e75da9e93a8adf3c15522d0df3e784d24ac",
+   "metrics": {
+    "roc_auc": 0.526626975002805,
+    "accuracy": 0.5100837277029486,
+    "brier": 0.2847594601327096,
+    "log_loss": 0.7827238910359203,
+    "ece": 0.16278491904765832,
+    "average_precision": 0.5094298706561546
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 27470,
+      "n_trades": 18750,
+      "cumulative_profit": 62048.271392461575,
+      "cem": 3.309241140931284,
+      "enough_trades": true,
+      "mean_profit_per_signal": 2.2587648850550264,
+      "profit_per_entry_notional": 0.0005982701834740165,
+      "profit_per_turnover": 0.0002990965287191661,
+      "win_rate": 0.5080533333333334,
+      "brier": 0.2847594601327096
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 27470,
+      "n_trades": 18750,
+      "cumulative_profit": -145404.05731952164,
+      "cem": -7.754883057041154,
+      "enough_trades": true,
+      "mean_profit_per_signal": -5.293194660339339,
+      "profit_per_entry_notional": -0.0014019876798853966,
+      "profit_per_turnover": -0.0007009034712808339,
+      "win_rate": 0.44842666666666664,
+      "brier": 0.2847594601327096
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 27470,
+      "n_trades": 18750,
+      "cumulative_profit": -352856.38603150484,
+      "cem": -18.81900725501359,
+      "enough_trades": true,
+      "mean_profit_per_signal": -12.845154205733703,
+      "profit_per_entry_notional": -0.0034022455432448097,
+      "profit_per_turnover": -0.001700903471280834,
+      "win_rate": 0.39141333333333334,
+      "brier": 0.2847594601327096
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1d",
+   "split": "fold0",
+   "case": "cb-price-only",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1d\\fold0\\cb-price-only\\predictions.csv",
+   "rows": 27470,
+   "evaluated_rows": 27470,
+   "total_rows": 27470,
+   "evaluated_row_id_sha256": "d24ff6149b53880f1a75677039cf0014362939cd704f917118492001de38951a",
+   "prediction_sha256": "b6a7c9a86f1683603cff894b80a3e37498c01554de4ea9b9e64edd8584581363",
+   "metrics": {
+    "roc_auc": 0.5416241689339403,
+    "accuracy": 0.5277029486712778,
+    "brier": 0.24968285683663843,
+    "log_loss": 0.6926065712598121,
+    "ece": 0.03526221376172288,
+    "average_precision": 0.5156112739491471
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 27470,
+      "n_trades": 5324,
+      "cumulative_profit": 32695.124483666375,
+      "cem": 6.141082735474526,
+      "enough_trades": true,
+      "mean_profit_per_signal": 1.1902120307122817,
+      "profit_per_entry_notional": 0.0018059817192204927,
+      "profit_per_turnover": 0.0009024778068830337,
+      "win_rate": 0.560480841472577,
+      "brier": 0.2496828568366384
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 27470,
+      "n_trades": 5324,
+      "cumulative_profit": -3533.0511393867546,
+      "cem": -0.663608403340863,
+      "enough_trades": true,
+      "mean_profit_per_signal": -0.1286148940439299,
+      "profit_per_entry_notional": -0.0001951552676910958,
+      "profit_per_turnover": -9.752219311696619e-05,
+      "win_rate": 0.5065740045078888,
+      "brier": 0.2496828568366384
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 27470,
+      "n_trades": 5324,
+      "cumulative_profit": -39761.226762439896,
+      "cem": -7.468299542156254,
+      "enough_trades": true,
+      "mean_profit_per_signal": -1.4474418188001419,
+      "profit_per_entry_notional": -0.002196292254602685,
+      "profit_per_turnover": -0.0010975221931169663,
+      "win_rate": 0.45398196844477834,
+      "brier": 0.2496828568366384
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1d",
+   "split": "fold0",
+   "case": "cb-price-peer",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1d\\fold0\\cb-price-peer\\predictions.csv",
+   "rows": 27470,
+   "evaluated_rows": 27470,
+   "total_rows": 27470,
+   "evaluated_row_id_sha256": "d24ff6149b53880f1a75677039cf0014362939cd704f917118492001de38951a",
+   "prediction_sha256": "fad56bd95e5e03d301a5668d65749c60b1089745c4c13dd77e8979c92d65d28e",
+   "metrics": {
+    "roc_auc": 0.5362594926367474,
+    "accuracy": 0.5287222424463051,
+    "brier": 0.2827933972074265,
+    "log_loss": 0.7797669192475176,
+    "ece": 0.16880565764187888,
+    "average_precision": 0.5064386898218074
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 27470,
+      "n_trades": 21688,
+      "cumulative_profit": 186980.1746074195,
+      "cem": 8.621365483558627,
+      "enough_trades": true,
+      "mean_profit_per_signal": 6.806704572530743,
+      "profit_per_entry_notional": 0.0014816695600128797,
+      "profit_per_turnover": 0.000741352988912022,
+      "win_rate": 0.5210254518627813,
+      "brier": 0.2827933972074266
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 27470,
+      "n_trades": 21688,
+      "cumulative_profit": -65234.59676866091,
+      "cem": -3.0078659520776885,
+      "enough_trades": true,
+      "mean_profit_per_signal": -2.374757800096866,
+      "profit_per_entry_notional": -0.0005169324314450826,
+      "profit_per_turnover": -0.000258647011087978,
+      "win_rate": 0.4607617115455551,
+      "brier": 0.2827933972074266
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 27470,
+      "n_trades": 21688,
+      "cumulative_profit": -317449.3681447414,
+      "cem": -14.637097387714007,
+      "enough_trades": true,
+      "mean_profit_per_signal": -11.556220172724478,
+      "profit_per_entry_notional": -0.0025155344229030457,
+      "profit_per_turnover": -0.0012586470110879783,
+      "win_rate": 0.3981003319808189,
+      "brier": 0.2827933972074266
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1d",
+   "split": "fold0",
+   "case": "cb-price-peer-macro",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1d\\fold0\\cb-price-peer-macro\\predictions.csv",
+   "rows": 27470,
+   "evaluated_rows": 27470,
+   "total_rows": 27470,
+   "evaluated_row_id_sha256": "d24ff6149b53880f1a75677039cf0014362939cd704f917118492001de38951a",
+   "prediction_sha256": "b813d80bff250144221a144706e70f9d72ad784b3d3dca26c0eefadf56129493",
+   "metrics": {
+    "roc_auc": 0.5148867338874835,
+    "accuracy": 0.5137604659628686,
+    "brier": 0.2625634272200839,
+    "log_loss": 0.7213707336899609,
+    "ece": 0.09922631642251724,
+    "average_precision": 0.4848672953539147
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 27470,
+      "n_trades": 13842,
+      "cumulative_profit": 45839.037525659674,
+      "cem": 3.311590631820523,
+      "enough_trades": true,
+      "mean_profit_per_signal": 1.668694485826708,
+      "profit_per_entry_notional": 0.0008230535512384643,
+      "profit_per_turnover": 0.0004118011939214439,
+      "win_rate": 0.5140153157058228,
+      "brier": 0.2625634272200839
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 27470,
+      "n_trades": 13842,
+      "cumulative_profit": -65474.475407972175,
+      "cem": -4.730131152143634,
+      "enough_trades": true,
+      "mean_profit_per_signal": -2.383490185947294,
+      "profit_per_entry_notional": -0.0011756136779669758,
+      "profit_per_turnover": -0.0005881988060785563,
+      "win_rate": 0.45333044357751767,
+      "brier": 0.2625634272200839
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 27470,
+      "n_trades": 13842,
+      "cumulative_profit": -176787.98834160404,
+      "cem": -12.771852936107791,
+      "enough_trades": true,
+      "mean_profit_per_signal": -6.435674857721297,
+      "profit_per_entry_notional": -0.0031742809071724164,
+      "profit_per_turnover": -0.0015881988060785564,
+      "win_rate": 0.3933680104031209,
+      "brier": 0.2625634272200839
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1d",
+   "split": "fold0",
+   "case": "cb-winsorized",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1d\\fold0\\cb-winsorized\\predictions.csv",
+   "rows": 27470,
+   "evaluated_rows": 27470,
+   "total_rows": 27470,
+   "evaluated_row_id_sha256": "d24ff6149b53880f1a75677039cf0014362939cd704f917118492001de38951a",
+   "prediction_sha256": "a465efb7ba3be404e60cebbca41e4cf5a7d360d12e0f72174daaa7d436a0c1d8",
+   "metrics": {
+    "roc_auc": 0.5304739259417761,
+    "accuracy": 0.5184564979978158,
+    "brier": 0.261056294831953,
+    "log_loss": 0.7185948920822642,
+    "ece": 0.09432140350934652,
+    "average_precision": 0.5111311811007104
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 27470,
+      "n_trades": 13370,
+      "cumulative_profit": 73316.51943424072,
+      "cem": 5.4836588956051395,
+      "enough_trades": true,
+      "mean_profit_per_signal": 2.668966852356779,
+      "profit_per_entry_notional": 0.0012962665943320661,
+      "profit_per_turnover": 0.0006479329461414762,
+      "win_rate": 0.524981301421092,
+      "brier": 0.261056294831953
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 27470,
+      "n_trades": 13370,
+      "cumulative_profit": -39837.96649034452,
+      "cem": -2.979653439816344,
+      "enough_trades": true,
+      "mean_profit_per_signal": -1.450235401905516,
+      "profit_per_entry_notional": -0.0007043518370218261,
+      "profit_per_turnover": -0.0003520670538585237,
+      "win_rate": 0.46993268511593117,
+      "brier": 0.261056294831953
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 27470,
+      "n_trades": 13370,
+      "cumulative_profit": -152992.45241492975,
+      "cem": -11.442965775237827,
+      "enough_trades": true,
+      "mean_profit_per_signal": -5.5694376561678105,
+      "profit_per_entry_notional": -0.002704970268375718,
+      "profit_per_turnover": -0.0013520670538585235,
+      "win_rate": 0.4167539267015707,
+      "brier": 0.261056294831953
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1d",
+   "split": "fold0",
+   "case": "cb-no-causal-decomposition",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1d\\fold0\\cb-no-causal-decomposition\\predictions.csv",
+   "rows": 27470,
+   "evaluated_rows": 27470,
+   "total_rows": 27470,
+   "evaluated_row_id_sha256": "d24ff6149b53880f1a75677039cf0014362939cd704f917118492001de38951a",
+   "prediction_sha256": "f6b98e94a77a1b427ad95877db30822a6136315c305357a4fe0aa18802059cc7",
+   "metrics": {
+    "roc_auc": 0.534574464056314,
+    "accuracy": 0.5201310520567892,
+    "brier": 0.2631298252172011,
+    "log_loss": 0.7234142416964005,
+    "ece": 0.09836300256028183,
+    "average_precision": 0.5133091794855982
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 27470,
+      "n_trades": 13940,
+      "cumulative_profit": 93159.45736555076,
+      "cem": 6.682887902837214,
+      "enough_trades": true,
+      "mean_profit_per_signal": 3.391316249200974,
+      "profit_per_entry_notional": 0.0015000448173003208,
+      "profit_per_turnover": 0.00074998314925591,
+      "win_rate": 0.5205164992826399,
+      "brier": 0.2631298252172011
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 27470,
+      "n_trades": 13940,
+      "cumulative_profit": -31055.94328442144,
+      "cem": -2.227829503903977,
+      "enough_trades": true,
+      "mean_profit_per_signal": -1.1305403452647047,
+      "profit_per_entry_notional": -0.0005000598767699109,
+      "profit_per_turnover": -0.00025001685074409,
+      "win_rate": 0.4656384505021521,
+      "brier": 0.2631298252172011
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 27470,
+      "n_trades": 13940,
+      "cumulative_profit": -155271.34393439366,
+      "cem": -11.13854691064517,
+      "enough_trades": true,
+      "mean_profit_per_signal": -5.652396939730385,
+      "profit_per_entry_notional": -0.002500164570840143,
+      "profit_per_turnover": -0.0012500168507440903,
+      "win_rate": 0.41348637015781925,
+      "brier": 0.2631298252172011
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1d",
+   "split": "fold1",
+   "case": "baseline-reference-current-protocol",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1d\\fold1\\baseline-reference-current-protocol\\predictions.csv",
+   "rows": 36704,
+   "evaluated_rows": 36704,
+   "total_rows": 36704,
+   "evaluated_row_id_sha256": "d3273adb2a63bcea537e9dac1aabd0266f3f25e713f3e5567dd4dec56c444503",
+   "prediction_sha256": "080fac41d3610a39d72126a5661cd54e0c35fbc2136c897aa488c4c0f84dc715",
+   "metrics": {
+    "roc_auc": 0.5222861970717851,
+    "accuracy": 0.5159110723626853,
+    "brier": 0.263329711154007,
+    "log_loss": 0.7237208616943916,
+    "ece": 0.09399162132313428,
+    "average_precision": 0.5187673128670077
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 36704,
+      "n_trades": 17072,
+      "cumulative_profit": -234254.5615824743,
+      "cem": -13.721565228589169,
+      "enough_trades": true,
+      "mean_profit_per_signal": -6.382262466828529,
+      "profit_per_entry_notional": -0.0015205789251285906,
+      "profit_per_turnover": -0.0007596315343470362,
+      "win_rate": 0.4940253045923149,
+      "brier": 0.26332971115400694
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 36704,
+      "n_trades": 17072,
+      "cumulative_profit": -542633.7572721775,
+      "cem": -31.785013898323424,
+      "enough_trades": true,
+      "mean_profit_per_signal": -14.784049620536658,
+      "profit_per_entry_notional": -0.003522311154999285,
+      "profit_per_turnover": -0.0017596315343470358,
+      "win_rate": 0.4438261480787254,
+      "brier": 0.26332971115400694
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 36704,
+      "n_trades": 17072,
+      "cumulative_profit": -851012.952961881,
+      "cem": -49.84846256805769,
+      "enough_trades": true,
+      "mean_profit_per_signal": -23.185836774244795,
+      "profit_per_entry_notional": -0.005524043384869981,
+      "profit_per_turnover": -0.002759631534347036,
+      "win_rate": 0.3892924086223055,
+      "brier": 0.26332971115400694
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1d",
+   "split": "fold1",
+   "case": "catboost-current-default",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1d\\fold1\\catboost-current-default\\predictions.csv",
+   "rows": 36704,
+   "evaluated_rows": 36704,
+   "total_rows": 36704,
+   "evaluated_row_id_sha256": "d3273adb2a63bcea537e9dac1aabd0266f3f25e713f3e5567dd4dec56c444503",
+   "prediction_sha256": "2195ab0d0c03930fd774972aaa5a3f1e15c704747229478edbc9713e9d410969",
+   "metrics": {
+    "roc_auc": 0.5215757423864873,
+    "accuracy": 0.511197689625109,
+    "brier": 0.26898414457762077,
+    "log_loss": 0.7402378377203278,
+    "ece": 0.11853456246565608,
+    "average_precision": 0.5183750801590885
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 36704,
+      "n_trades": 19912,
+      "cumulative_profit": -224289.64869963904,
+      "cem": -11.264044229592157,
+      "enough_trades": true,
+      "mean_profit_per_signal": -6.110768545652764,
+      "profit_per_entry_notional": -0.0012180146832192768,
+      "profit_per_turnover": -0.0006085513877703481,
+      "win_rate": 0.4952290076335878,
+      "brier": 0.26898414457762077
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 36704,
+      "n_trades": 19912,
+      "cumulative_profit": -592852.8517537094,
+      "cem": -29.773646632870097,
+      "enough_trades": true,
+      "mean_profit_per_signal": -16.15226819294108,
+      "profit_per_entry_notional": -0.0032195131724132987,
+      "profit_per_turnover": -0.0016085513877703483,
+      "win_rate": 0.4394335074327039,
+      "brier": 0.26898414457762077
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 36704,
+      "n_trades": 19912,
+      "cumulative_profit": -961416.0548077796,
+      "cem": -48.283249036148035,
+      "enough_trades": true,
+      "mean_profit_per_signal": -26.19376784022939,
+      "profit_per_entry_notional": -0.00522101166160732,
+      "profit_per_turnover": -0.0026085513877703486,
+      "win_rate": 0.381428284451587,
+      "brier": 0.26898414457762077
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1d",
+   "split": "fold1",
+   "case": "lightgbm",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1d\\fold1\\lightgbm\\predictions.csv",
+   "rows": 36704,
+   "evaluated_rows": 36704,
+   "total_rows": 36704,
+   "evaluated_row_id_sha256": "d3273adb2a63bcea537e9dac1aabd0266f3f25e713f3e5567dd4dec56c444503",
+   "prediction_sha256": "6ff4aa85aae7251aeb1e43d24be5d14407f940c7b144d3ee51643144967fc381",
+   "metrics": {
+    "roc_auc": 0.5087979769209295,
+    "accuracy": 0.5055034873583261,
+    "brier": 0.2900688436554991,
+    "log_loss": 0.7986097650387326,
+    "ece": 0.16908306047636795,
+    "average_precision": 0.5073999623694291
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 36704,
+      "n_trades": 25022,
+      "cumulative_profit": -423874.5381805458,
+      "cem": -16.940074261871384,
+      "enough_trades": true,
+      "mean_profit_per_signal": -11.54845624946997,
+      "profit_per_entry_notional": -0.0019920582581861653,
+      "profit_per_turnover": -0.0009952135548780025,
+      "win_rate": 0.4915274558388618,
+      "brier": 0.2900688436554991
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 36704,
+      "n_trades": 25022,
+      "cumulative_profit": -849787.6862711647,
+      "cem": -33.96162122416932,
+      "enough_trades": true,
+      "mean_profit_per_signal": -23.15245439927977,
+      "profit_per_entry_notional": -0.0039936972515682055,
+      "profit_per_turnover": -0.001995213554878003,
+      "win_rate": 0.4315802094157142,
+      "brier": 0.2900688436554991
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 36704,
+      "n_trades": 25022,
+      "cumulative_profit": -1275700.8343617832,
+      "cem": -50.98316818646724,
+      "enough_trades": true,
+      "mean_profit_per_signal": -34.75645254908956,
+      "profit_per_entry_notional": -0.005995336244950243,
+      "profit_per_turnover": -0.0029952135548780025,
+      "win_rate": 0.37147310366877145,
+      "brier": 0.2900688436554991
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1d",
+   "split": "fold1",
+   "case": "xgboost-additional",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1d\\fold1\\xgboost-additional\\predictions.csv",
+   "rows": 36704,
+   "evaluated_rows": 36704,
+   "total_rows": 36704,
+   "evaluated_row_id_sha256": "d3273adb2a63bcea537e9dac1aabd0266f3f25e713f3e5567dd4dec56c444503",
+   "prediction_sha256": "c567f65ef2502125cc9b3bbeba360f2eaba0cf220ce21ddd67e38f331655ec09",
+   "metrics": {
+    "roc_auc": 0.5237532490602649,
+    "accuracy": 0.5181179163034002,
+    "brier": 0.29706729373398383,
+    "log_loss": 0.833994522600969,
+    "ece": 0.18353507369669284,
+    "average_precision": 0.5124527878963424
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 36704,
+      "n_trades": 26933,
+      "cumulative_profit": -123041.2529907873,
+      "cem": -4.568419893468507,
+      "enough_trades": true,
+      "mean_profit_per_signal": -3.352257328650482,
+      "profit_per_entry_notional": -0.000493600552021971,
+      "profit_per_turnover": -0.0002466148433852536,
+      "win_rate": 0.5091152118219285,
+      "brier": 0.29706729373398383
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 36704,
+      "n_trades": 26933,
+      "cumulative_profit": -621961.963933463,
+      "cem": -23.09293297937337,
+      "enough_trades": true,
+      "mean_profit_per_signal": -16.945345573601323,
+      "profit_per_entry_notional": -0.0024951043757430948,
+      "profit_per_turnover": -0.0012466148433852538,
+      "win_rate": 0.44840901496305646,
+      "brier": 0.29706729373398383
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 36704,
+      "n_trades": 26933,
+      "cumulative_profit": -1120882.6748761386,
+      "cem": -41.61744606527823,
+      "enough_trades": true,
+      "mean_profit_per_signal": -30.53843381855216,
+      "profit_per_entry_notional": -0.004496608199464219,
+      "profit_per_turnover": -0.002246614843385254,
+      "win_rate": 0.3882968848624364,
+      "brier": 0.29706729373398383
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1d",
+   "split": "fold1",
+   "case": "cb-price-only",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1d\\fold1\\cb-price-only\\predictions.csv",
+   "rows": 36704,
+   "evaluated_rows": 36704,
+   "total_rows": 36704,
+   "evaluated_row_id_sha256": "d3273adb2a63bcea537e9dac1aabd0266f3f25e713f3e5567dd4dec56c444503",
+   "prediction_sha256": "88349d945faeb407a8f65b781bde019ad007f9e59e95e1752239418853d82b9d",
+   "metrics": {
+    "roc_auc": 0.5430516162389805,
+    "accuracy": 0.5259644725370531,
+    "brier": 0.2507743966497715,
+    "log_loss": 0.6950123624514237,
+    "ece": 0.03790558192461013,
+    "average_precision": 0.5295132199559576
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 36704,
+      "n_trades": 6484,
+      "cumulative_profit": 75589.48058494786,
+      "cem": 11.657847098233784,
+      "enough_trades": true,
+      "mean_profit_per_signal": 2.0594344100083877,
+      "profit_per_entry_notional": 0.001465803245003233,
+      "profit_per_turnover": 0.0007333015223280236,
+      "win_rate": 0.507248611967921,
+      "brier": 0.2507743966497715
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 36704,
+      "n_trades": 6484,
+      "cumulative_profit": -27491.555364592772,
+      "cem": -4.2399067496287435,
+      "enough_trades": true,
+      "mean_profit_per_signal": -0.7490070663849382,
+      "profit_per_entry_notional": -0.0005331060717942083,
+      "profit_per_turnover": -0.00026669847767197657,
+      "win_rate": 0.48272671190623073,
+      "brier": 0.2507743966497715
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 36704,
+      "n_trades": 6484,
+      "cumulative_profit": -130572.5913141334,
+      "cem": -20.137660597491273,
+      "enough_trades": true,
+      "mean_profit_per_signal": -3.557448542778264,
+      "profit_per_entry_notional": -0.0025320153885916496,
+      "profit_per_turnover": -0.0012666984776719768,
+      "win_rate": 0.44231955582973476,
+      "brier": 0.2507743966497715
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1d",
+   "split": "fold1",
+   "case": "cb-price-peer",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1d\\fold1\\cb-price-peer\\predictions.csv",
+   "rows": 36704,
+   "evaluated_rows": 36704,
+   "total_rows": 36704,
+   "evaluated_row_id_sha256": "d3273adb2a63bcea537e9dac1aabd0266f3f25e713f3e5567dd4dec56c444503",
+   "prediction_sha256": "d93a78a16027b79822eecd3a84e7ad4eb7e493b02ea9b505c80b9a4432426af3",
+   "metrics": {
+    "roc_auc": 0.5300128950512382,
+    "accuracy": 0.5200795553618134,
+    "brier": 0.25844412128364785,
+    "log_loss": 0.712177836153297,
+    "ece": 0.07889726666680341,
+    "average_precision": 0.5313872517728258
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 36704,
+      "n_trades": 14884,
+      "cumulative_profit": -47007.37981239785,
+      "cem": -3.1582491139745934,
+      "enough_trades": true,
+      "mean_profit_per_signal": -1.2807154482453642,
+      "profit_per_entry_notional": -0.0004140186572468918,
+      "profit_per_turnover": -0.00020680127022811492,
+      "win_rate": 0.5093388873958613,
+      "brier": 0.25844412128364785
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 36704,
+      "n_trades": 14884,
+      "cumulative_profit": -274314.39664331835,
+      "cem": -18.43015295910497,
+      "enough_trades": true,
+      "mean_profit_per_signal": -7.473692149174977,
+      "profit_per_entry_notional": -0.0024160308150552217,
+      "profit_per_turnover": -0.001206801270228115,
+      "win_rate": 0.46042730448804087,
+      "brier": 0.25844412128364785
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 36704,
+      "n_trades": 14884,
+      "cumulative_profit": -501621.41347423877,
+      "cem": -33.70205680423534,
+      "enough_trades": true,
+      "mean_profit_per_signal": -13.666668850104587,
+      "profit_per_entry_notional": -0.004418042972863551,
+      "profit_per_turnover": -0.002206801270228115,
+      "win_rate": 0.4092985756517065,
+      "brier": 0.25844412128364785
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1d",
+   "split": "fold1",
+   "case": "cb-price-peer-macro",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1d\\fold1\\cb-price-peer-macro\\predictions.csv",
+   "rows": 36704,
+   "evaluated_rows": 36704,
+   "total_rows": 36704,
+   "evaluated_row_id_sha256": "d3273adb2a63bcea537e9dac1aabd0266f3f25e713f3e5567dd4dec56c444503",
+   "prediction_sha256": "b2c9d60a29a91642bd7efb632107dd57c525831c3cdee762351db3773c3981a1",
+   "metrics": {
+    "roc_auc": 0.501700520481485,
+    "accuracy": 0.5027789886660854,
+    "brier": 0.26774559515334245,
+    "log_loss": 0.7335809700337822,
+    "ece": 0.10534999564081136,
+    "average_precision": 0.504580378747291
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 36704,
+      "n_trades": 16369,
+      "cumulative_profit": 67100.28515006212,
+      "cem": 4.099229345107344,
+      "enough_trades": true,
+      "mean_profit_per_signal": 1.8281463914031746,
+      "profit_per_entry_notional": 0.0006383830143446512,
+      "profit_per_turnover": 0.0003190950193386319,
+      "win_rate": 0.482986132323294,
+      "brier": 0.2677455951533425
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 36704,
+      "n_trades": 16369,
+      "cumulative_profit": -143182.80008623085,
+      "cem": -8.747192869828996,
+      "enough_trades": true,
+      "mean_profit_per_signal": -3.901013515862872,
+      "profit_per_entry_notional": -0.0013622217449141647,
+      "profit_per_turnover": -0.0006809049806613677,
+      "win_rate": 0.43252489461787524,
+      "brier": 0.2677455951533425
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 36704,
+      "n_trades": 16369,
+      "cumulative_profit": -353465.88532252394,
+      "cem": -21.593615084765347,
+      "enough_trades": true,
+      "mean_profit_per_signal": -9.630173423128921,
+      "profit_per_entry_notional": -0.0033628265041729818,
+      "profit_per_turnover": -0.0016809049806613679,
+      "win_rate": 0.3793145580059869,
+      "brier": 0.2677455951533425
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1d",
+   "split": "fold1",
+   "case": "cb-winsorized",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1d\\fold1\\cb-winsorized\\predictions.csv",
+   "rows": 36704,
+   "evaluated_rows": 36704,
+   "total_rows": 36704,
+   "evaluated_row_id_sha256": "d3273adb2a63bcea537e9dac1aabd0266f3f25e713f3e5567dd4dec56c444503",
+   "prediction_sha256": "c65a8bb0df5d12b4575e9ab46cc7774dcc0979525d5e89c194644dd85977a9ea",
+   "metrics": {
+    "roc_auc": 0.5211898344563028,
+    "accuracy": 0.5092360505666957,
+    "brier": 0.268121946426885,
+    "log_loss": 0.7368032356021069,
+    "ece": 0.11675560678153216,
+    "average_precision": 0.5212630777008609
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 36704,
+      "n_trades": 19320,
+      "cumulative_profit": -273746.6428217667,
+      "cem": -14.169080891395794,
+      "enough_trades": true,
+      "mean_profit_per_signal": -7.458223703731656,
+      "profit_per_entry_notional": -0.0016301149241205997,
+      "profit_per_turnover": -0.000814275338984204,
+      "win_rate": 0.4951345755693582,
+      "brier": 0.268121946426885
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 36704,
+      "n_trades": 19320,
+      "cumulative_profit": -609931.0140238487,
+      "cem": -31.569928262103968,
+      "enough_trades": true,
+      "mean_profit_per_signal": -16.617562500649758,
+      "profit_per_entry_notional": -0.003632035952644125,
+      "profit_per_turnover": -0.0018142753389842042,
+      "win_rate": 0.44078674948240165,
+      "brier": 0.268121946426885
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 36704,
+      "n_trades": 19320,
+      "cumulative_profit": -946115.3852259306,
+      "cem": -48.97077563281214,
+      "enough_trades": true,
+      "mean_profit_per_signal": -25.776901297567857,
+      "profit_per_entry_notional": -0.0056339569811676505,
+      "profit_per_turnover": -0.002814275338984204,
+      "win_rate": 0.38203933747412006,
+      "brier": 0.268121946426885
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1d",
+   "split": "fold1",
+   "case": "cb-no-causal-decomposition",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1d\\fold1\\cb-no-causal-decomposition\\predictions.csv",
+   "rows": 36704,
+   "evaluated_rows": 36704,
+   "total_rows": 36704,
+   "evaluated_row_id_sha256": "d3273adb2a63bcea537e9dac1aabd0266f3f25e713f3e5567dd4dec56c444503",
+   "prediction_sha256": "d2414f17188433bd9fc783baf0dc74f41b8f0cff70d0712bb7c5ad30f9d34ae7",
+   "metrics": {
+    "roc_auc": 0.5096584170120897,
+    "accuracy": 0.502615518744551,
+    "brier": 0.2696564275015052,
+    "log_loss": 0.7387700346378001,
+    "ece": 0.12050614002475221,
+    "average_precision": 0.5103859300023152
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 36704,
+      "n_trades": 19161,
+      "cumulative_profit": -263403.0911783195,
+      "cem": -13.74683425595321,
+      "enough_trades": true,
+      "mean_profit_per_signal": -7.176413774474702,
+      "profit_per_entry_notional": -0.0016530074249619707,
+      "profit_per_turnover": -0.0008257247810038482,
+      "win_rate": 0.48525651062053127,
+      "brier": 0.2696564275015052
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 36704,
+      "n_trades": 19161,
+      "cumulative_profit": -582399.3199921085,
+      "cem": -30.39503783686178,
+      "enough_trades": true,
+      "mean_profit_per_signal": -15.867461856803304,
+      "profit_per_entry_notional": -0.003654894086220193,
+      "profit_per_turnover": -0.0018257247810038479,
+      "win_rate": 0.4318146234538907,
+      "brier": 0.2696564275015052
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 36704,
+      "n_trades": 19161,
+      "cumulative_profit": -901395.5488058976,
+      "cem": -47.043241417770346,
+      "enough_trades": true,
+      "mean_profit_per_signal": -24.55850993913191,
+      "profit_per_entry_notional": -0.005656780747478415,
+      "profit_per_turnover": -0.002825724781003848,
+      "win_rate": 0.3750326183393351,
+      "brier": 0.2696564275015052
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1d",
+   "split": "fold2",
+   "case": "baseline-reference-current-protocol",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1d\\fold2\\baseline-reference-current-protocol\\predictions.csv",
+   "rows": 50043,
+   "evaluated_rows": 50043,
+   "total_rows": 50043,
+   "evaluated_row_id_sha256": "118f38b3575c918bec7f204431599878600721b8efd79059819bdd39729f5715",
+   "prediction_sha256": "1315de9f73c4cbb82fffbee3ef302e8c6811f964d3f3abfbe5a75d55df8d76dd",
+   "metrics": {
+    "roc_auc": 0.5389424965004566,
+    "accuracy": 0.5272865335811202,
+    "brier": 0.2540957338296124,
+    "log_loss": 0.7025685372722562,
+    "ece": 0.05764113222386352,
+    "average_precision": 0.5220170457815225
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 50043,
+      "n_trades": 16914,
+      "cumulative_profit": -58127.441695350455,
+      "cem": -3.436646665209321,
+      "enough_trades": true,
+      "mean_profit_per_signal": -1.161549900992156,
+      "profit_per_entry_notional": -0.00044032873140198154,
+      "profit_per_turnover": -0.00022028191473282823,
+      "win_rate": 0.5305072720822986,
+      "brier": 0.2540957338296124
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 50043,
+      "n_trades": 16914,
+      "cumulative_profit": -322004.945056673,
+      "cem": -19.037776105987525,
+      "enough_trades": true,
+      "mean_profit_per_signal": -6.43456517508289,
+      "profit_per_entry_notional": -0.0024392614714593753,
+      "profit_per_turnover": -0.0012202819147328283,
+      "win_rate": 0.5003547357218872,
+      "brier": 0.2540957338296124
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 50043,
+      "n_trades": 16914,
+      "cumulative_profit": -585882.4484179956,
+      "cem": -34.638905546765734,
+      "enough_trades": true,
+      "mean_profit_per_signal": -11.707580449173623,
+      "profit_per_entry_notional": -0.004438194211516769,
+      "profit_per_turnover": -0.0022202819147328283,
+      "win_rate": 0.4558945252453589,
+      "brier": 0.2540957338296124
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1d",
+   "split": "fold2",
+   "case": "catboost-current-default",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1d\\fold2\\catboost-current-default\\predictions.csv",
+   "rows": 50043,
+   "evaluated_rows": 50043,
+   "total_rows": 50043,
+   "evaluated_row_id_sha256": "118f38b3575c918bec7f204431599878600721b8efd79059819bdd39729f5715",
+   "prediction_sha256": "972cab51d7f2aceb0dac51994c94b3a178c7ddf21673fde625998a5c908a3c0c",
+   "metrics": {
+    "roc_auc": 0.5416831152585335,
+    "accuracy": 0.5256279599544392,
+    "brier": 0.25945647549885914,
+    "log_loss": 0.716334000060983,
+    "ece": 0.08088669145924883,
+    "average_precision": 0.5204388943273516
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 50043,
+      "n_trades": 22240,
+      "cumulative_profit": 362823.3627046503,
+      "cem": 16.314000121611976,
+      "enough_trades": true,
+      "mean_profit_per_signal": 7.250232054526114,
+      "profit_per_entry_notional": 0.001994664371491122,
+      "profit_per_turnover": 0.0009975091937572647,
+      "win_rate": 0.5310251798561151,
+      "brier": 0.25945647549885914
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 50043,
+      "n_trades": 22240,
+      "cumulative_profit": -905.9793157705062,
+      "cem": -0.04073648002565226,
+      "enough_trades": true,
+      "mean_profit_per_signal": -0.018104016860909743,
+      "profit_per_entry_notional": -4.980728498308941e-06,
+      "profit_per_turnover": -2.4908062427354075e-06,
+      "win_rate": 0.4927607913669065,
+      "brier": 0.25945647549885914
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 50043,
+      "n_trades": 22240,
+      "cumulative_profit": -364635.32133619126,
+      "cem": -16.395473081663276,
+      "enough_trades": true,
+      "mean_profit_per_signal": -7.286440088247932,
+      "profit_per_entry_notional": -0.0020046258284877392,
+      "profit_per_turnover": -0.0010024908062427353,
+      "win_rate": 0.4472571942446043,
+      "brier": 0.25945647549885914
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1d",
+   "split": "fold2",
+   "case": "lightgbm",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1d\\fold2\\lightgbm\\predictions.csv",
+   "rows": 50043,
+   "evaluated_rows": 50043,
+   "total_rows": 50043,
+   "evaluated_row_id_sha256": "118f38b3575c918bec7f204431599878600721b8efd79059819bdd39729f5715",
+   "prediction_sha256": "3ed650a1c84e2d75fa73076f7878b9128eb593b8ad65f270a6ffe9b2e056b544",
+   "metrics": {
+    "roc_auc": 0.5251090991836588,
+    "accuracy": 0.5182942669304398,
+    "brier": 0.2727044685275868,
+    "log_loss": 0.7537910797466146,
+    "ece": 0.11941571800736801,
+    "average_precision": 0.5044374746065181
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 50043,
+      "n_trades": 27829,
+      "cumulative_profit": -32328.401568875146,
+      "cem": -1.1616803179731627,
+      "enough_trades": true,
+      "mean_profit_per_signal": -0.6460124606613342,
+      "profit_per_entry_notional": -0.00011202672382575648,
+      "profit_per_turnover": -5.603554240879334e-05,
+      "win_rate": 0.509720076179525,
+      "brier": 0.2727044685275868
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 50043,
+      "n_trades": 27829,
+      "cumulative_profit": -609255.1194907138,
+      "cem": -21.89281395273685,
+      "enough_trades": true,
+      "mean_profit_per_signal": -12.174632206117016,
+      "profit_per_entry_notional": -0.0021112350657115798,
+      "profit_per_turnover": -0.001056035542408793,
+      "win_rate": 0.47565489237845415,
+      "brier": 0.2727044685275868
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 50043,
+      "n_trades": 27829,
+      "cumulative_profit": -1186181.8374125524,
+      "cem": -42.62394758750054,
+      "enough_trades": true,
+      "mean_profit_per_signal": -23.703251951572696,
+      "profit_per_entry_notional": -0.004110443407597403,
+      "profit_per_turnover": -0.002056035542408793,
+      "win_rate": 0.43095332207409537,
+      "brier": 0.2727044685275868
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1d",
+   "split": "fold2",
+   "case": "xgboost-additional",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1d\\fold2\\xgboost-additional\\predictions.csv",
+   "rows": 50043,
+   "evaluated_rows": 50043,
+   "total_rows": 50043,
+   "evaluated_row_id_sha256": "118f38b3575c918bec7f204431599878600721b8efd79059819bdd39729f5715",
+   "prediction_sha256": "a2f30dff28dae469ce5db75d4cab9ffe8adc6edd535052f7f2d1450ea6510199",
+   "metrics": {
+    "roc_auc": 0.5273712880176584,
+    "accuracy": 0.5179145934496333,
+    "brier": 0.277473545338422,
+    "log_loss": 0.7699149021351761,
+    "ece": 0.13700326361821275,
+    "average_precision": 0.506881084545665
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 50043,
+      "n_trades": 30652,
+      "cumulative_profit": -269702.32742086344,
+      "cem": -8.798849256846648,
+      "enough_trades": true,
+      "mean_profit_per_signal": -5.38941165439449,
+      "profit_per_entry_notional": -0.0007598801382973701,
+      "profit_per_turnover": -0.0003800862869358043,
+      "win_rate": 0.511353255904998,
+      "brier": 0.277473545338422
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 50043,
+      "n_trades": 30652,
+      "cumulative_profit": -979284.1689420642,
+      "cem": -31.948459119863767,
+      "enough_trades": true,
+      "mean_profit_per_signal": -19.56885416426002,
+      "profit_per_entry_notional": -0.002759110745703399,
+      "profit_per_turnover": -0.0013800862869358045,
+      "win_rate": 0.47677149941276264,
+      "brier": 0.277473545338422
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 50043,
+      "n_trades": 30652,
+      "cumulative_profit": -1688866.0104632645,
+      "cem": -55.098068982880875,
+      "enough_trades": true,
+      "mean_profit_per_signal": -33.74829667412554,
+      "profit_per_entry_notional": -0.004758341353109427,
+      "profit_per_turnover": -0.002380086286935804,
+      "win_rate": 0.43037974683544306,
+      "brier": 0.277473545338422
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1d",
+   "split": "fold2",
+   "case": "cb-price-only",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1d\\fold2\\cb-price-only\\predictions.csv",
+   "rows": 50043,
+   "evaluated_rows": 50043,
+   "total_rows": 50043,
+   "evaluated_row_id_sha256": "118f38b3575c918bec7f204431599878600721b8efd79059819bdd39729f5715",
+   "prediction_sha256": "e1fb58c383498a2149ea3690536d34d735fe5d2107bb9de2a55116a9cf9af6d0",
+   "metrics": {
+    "roc_auc": 0.5347308063907449,
+    "accuracy": 0.5184741122634534,
+    "brier": 0.2505740196613784,
+    "log_loss": 0.6945138352597815,
+    "ece": 0.04338720420819385,
+    "average_precision": 0.5099972926186414
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 50043,
+      "n_trades": 9100,
+      "cumulative_profit": 365878.55737482937,
+      "cem": 40.20643487635488,
+      "enough_trades": true,
+      "mean_profit_per_signal": 7.311283443734975,
+      "profit_per_entry_notional": 0.003968161527533488,
+      "profit_per_turnover": 0.0019863464539352565,
+      "win_rate": 0.531978021978022,
+      "brier": 0.25057401966137843
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 50043,
+      "n_trades": 9100,
+      "cumulative_profit": 181681.80929497254,
+      "cem": 19.965033988458522,
+      "enough_trades": true,
+      "mean_profit_per_signal": 3.6305139439076903,
+      "profit_per_entry_notional": 0.001970442791372456,
+      "profit_per_turnover": 0.0009863464539352565,
+      "win_rate": 0.5148351648351648,
+      "brier": 0.25057401966137843
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 50043,
+      "n_trades": 9100,
+      "cumulative_profit": -2514.938784884216,
+      "cem": -0.27636689943782594,
+      "enough_trades": true,
+      "mean_profit_per_signal": -0.05025555591959347,
+      "profit_per_entry_notional": -2.7275944788575132e-05,
+      "profit_per_turnover": -1.365354606474316e-05,
+      "win_rate": 0.4694505494505494,
+      "brier": 0.25057401966137843
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1d",
+   "split": "fold2",
+   "case": "cb-price-peer",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1d\\fold2\\cb-price-peer\\predictions.csv",
+   "rows": 50043,
+   "evaluated_rows": 50043,
+   "total_rows": 50043,
+   "evaluated_row_id_sha256": "118f38b3575c918bec7f204431599878600721b8efd79059819bdd39729f5715",
+   "prediction_sha256": "303b8ae0221f4b165d5442c524c5f1b8b6d39c4b227d1183b17e4b174793f6d4",
+   "metrics": {
+    "roc_auc": 0.551017741342267,
+    "accuracy": 0.5346601922346782,
+    "brier": 0.26085629699276325,
+    "log_loss": 0.7210450006632588,
+    "ece": 0.09365154395045697,
+    "average_precision": 0.5319312607234385
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 50043,
+      "n_trades": 26313,
+      "cumulative_profit": 765920.949095785,
+      "cem": 29.108081522281193,
+      "enough_trades": true,
+      "mean_profit_per_signal": 15.305256461358931,
+      "profit_per_entry_notional": 0.0028674939788402177,
+      "profit_per_turnover": 0.0014336209516290575,
+      "win_rate": 0.5317903697791966,
+      "brier": 0.26085629699276325
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 50043,
+      "n_trades": 26313,
+      "cumulative_profit": 231664.70219492126,
+      "cem": 8.804191927751349,
+      "enough_trades": true,
+      "mean_profit_per_signal": 4.629312834860445,
+      "profit_per_entry_notional": 0.0008673181474380495,
+      "profit_per_turnover": 0.0004336209516290575,
+      "win_rate": 0.4992209174172462,
+      "brier": 0.26085629699276325
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 50043,
+      "n_trades": 26313,
+      "cumulative_profit": -302591.54470594256,
+      "cem": -11.499697666778497,
+      "enough_trades": true,
+      "mean_profit_per_signal": -6.046630791638043,
+      "profit_per_entry_notional": -0.001132857683964119,
+      "profit_per_turnover": -0.0005663790483709426,
+      "win_rate": 0.4546801961007867,
+      "brier": 0.26085629699276325
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1d",
+   "split": "fold2",
+   "case": "cb-price-peer-macro",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1d\\fold2\\cb-price-peer-macro\\predictions.csv",
+   "rows": 50043,
+   "evaluated_rows": 50043,
+   "total_rows": 50043,
+   "evaluated_row_id_sha256": "118f38b3575c918bec7f204431599878600721b8efd79059819bdd39729f5715",
+   "prediction_sha256": "4a0a4870020ebaf42d8d0a08d1f8f6d913ae9bf8753eeb23d795ea789bb82446",
+   "metrics": {
+    "roc_auc": 0.5236420328570882,
+    "accuracy": 0.5152768618987671,
+    "brier": 0.2613444801981526,
+    "log_loss": 0.7192214493199507,
+    "ece": 0.08558294106891033,
+    "average_precision": 0.5096623585770285
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 50043,
+      "n_trades": 20797,
+      "cumulative_profit": -285660.71006107156,
+      "cem": -13.735669089824087,
+      "enough_trades": true,
+      "mean_profit_per_signal": -5.708305058870803,
+      "profit_per_entry_notional": -0.001624164149299533,
+      "profit_per_turnover": -0.0008131340286696297,
+      "win_rate": 0.5112756647593403,
+      "brier": 0.2613444801981526
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 50043,
+      "n_trades": 20797,
+      "cumulative_profit": -636968.9815011953,
+      "cem": -30.627926215376995,
+      "enough_trades": true,
+      "mean_profit_per_signal": -12.728433177491265,
+      "profit_per_entry_notional": -0.003621576743084142,
+      "profit_per_turnover": -0.00181313402866963,
+      "win_rate": 0.47800163485118047,
+      "brier": 0.2613444801981526
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 50043,
+      "n_trades": 20797,
+      "cumulative_profit": -988277.252941319,
+      "cem": -47.5201833409299,
+      "enough_trades": true,
+      "mean_profit_per_signal": -19.748561296111724,
+      "profit_per_entry_notional": -0.00561898933686875,
+      "profit_per_turnover": -0.00281313402866963,
+      "win_rate": 0.4339087368370438,
+      "brier": 0.2613444801981526
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1d",
+   "split": "fold2",
+   "case": "cb-winsorized",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1d\\fold2\\cb-winsorized\\predictions.csv",
+   "rows": 50043,
+   "evaluated_rows": 50043,
+   "total_rows": 50043,
+   "evaluated_row_id_sha256": "118f38b3575c918bec7f204431599878600721b8efd79059819bdd39729f5715",
+   "prediction_sha256": "1c1e7bbe6df4f45cf23b3e158e04c222f9ac7fd268c1702c8dfbed1dc269849c",
+   "metrics": {
+    "roc_auc": 0.5417036924429642,
+    "accuracy": 0.5287452790600083,
+    "brier": 0.2549711883033116,
+    "log_loss": 0.7054336163837893,
+    "ece": 0.06237783524581774,
+    "average_precision": 0.5175284599553305
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 50043,
+      "n_trades": 17681,
+      "cumulative_profit": 160135.83618942153,
+      "cem": 9.056944527426138,
+      "enough_trades": true,
+      "mean_profit_per_signal": 3.1999647540999048,
+      "profit_per_entry_notional": 0.0009506683515014928,
+      "profit_per_turnover": 0.00047579486200498874,
+      "win_rate": 0.5311351167920366,
+      "brier": 0.25497118830331156
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 50043,
+      "n_trades": 17681,
+      "cumulative_profit": -176429.0344664168,
+      "cem": -9.97845339440172,
+      "enough_trades": true,
+      "mean_profit_per_signal": -3.525548717431345,
+      "profit_per_entry_notional": -0.001047395157413668,
+      "profit_per_turnover": -0.000524205137995011,
+      "win_rate": 0.5026864996323738,
+      "brier": 0.25497118830331156
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 50043,
+      "n_trades": 17681,
+      "cumulative_profit": -512993.9051222552,
+      "cem": -29.01385131622958,
+      "enough_trades": true,
+      "mean_profit_per_signal": -10.251062188962596,
+      "profit_per_entry_notional": -0.0030454586663288294,
+      "profit_per_turnover": -0.0015242051379950109,
+      "win_rate": 0.46185170522029295,
+      "brier": 0.25497118830331156
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1d",
+   "split": "fold2",
+   "case": "cb-no-causal-decomposition",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1d\\fold2\\cb-no-causal-decomposition\\predictions.csv",
+   "rows": 50043,
+   "evaluated_rows": 50043,
+   "total_rows": 50043,
+   "evaluated_row_id_sha256": "118f38b3575c918bec7f204431599878600721b8efd79059819bdd39729f5715",
+   "prediction_sha256": "7ccb90a47063cb28a6039309384da9590f2ee10562e33f9f47f4d4852cb65d64",
+   "metrics": {
+    "roc_auc": 0.5352261775788327,
+    "accuracy": 0.5220910017385049,
+    "brier": 0.25736048130601513,
+    "log_loss": 0.7107445817943535,
+    "ece": 0.07445315432486938,
+    "average_precision": 0.5149297986985713
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 50043,
+      "n_trades": 19402,
+      "cumulative_profit": 213201.85310395432,
+      "cem": 10.988653391606757,
+      "enough_trades": true,
+      "mean_profit_per_signal": 4.2603731411776735,
+      "profit_per_entry_notional": 0.0012493550257966371,
+      "profit_per_turnover": 0.000625253365412175,
+      "win_rate": 0.527729100092774,
+      "brier": 0.2573604813060152
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 50043,
+      "n_trades": 19402,
+      "cumulative_profit": -127782.88188169248,
+      "cem": -6.586067512714796,
+      "enough_trades": true,
+      "mean_profit_per_signal": -2.5534616606057288,
+      "profit_per_entry_notional": -0.0007488029928699974,
+      "profit_per_turnover": -0.0003747466345878248,
+      "win_rate": 0.497113699618596,
+      "brier": 0.2573604813060152
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 50043,
+      "n_trades": 19402,
+      "cumulative_profit": -468767.6168673394,
+      "cem": -24.160788417036358,
+      "enough_trades": true,
+      "mean_profit_per_signal": -9.367296462389133,
+      "profit_per_entry_notional": -0.0027469610115366328,
+      "profit_per_turnover": -0.001374746634587825,
+      "win_rate": 0.4573239872178126,
+      "brier": 0.2573604813060152
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1d",
+   "split": "val",
+   "case": "baseline-reference-current-protocol",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1d\\val\\baseline-reference-current-protocol\\predictions.csv",
+   "rows": 63698,
+   "evaluated_rows": 63698,
+   "total_rows": 63698,
+   "evaluated_row_id_sha256": "ac7fbc5689239b7cd49b91dd4ad86c36cda85a8c8eb2a3650f6c860453a6b5c7",
+   "prediction_sha256": "f5c1f1dce261948910c8c4f548e1c601c9f4e0cf6bcc8101d1cfb4fcf63ee7a6",
+   "metrics": {
+    "roc_auc": 0.5172262155934688,
+    "accuracy": 0.523375930170492,
+    "brier": 0.26152631347115934,
+    "log_loss": 0.7192676873239752,
+    "ece": 0.08825628687272738,
+    "average_precision": 0.47827463376572443
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 63698,
+      "n_trades": 31486,
+      "cumulative_profit": 291018.1300045715,
+      "cem": 9.242778695438338,
+      "enough_trades": true,
+      "mean_profit_per_signal": 4.568716914260597,
+      "profit_per_entry_notional": 0.0010528837786466742,
+      "profit_per_turnover": 0.0005268214368767497,
+      "win_rate": 0.5144191069046561,
+      "brier": 0.26152631347115934
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 63698,
+      "n_trades": 31486,
+      "cumulative_profit": -261385.6061263397,
+      "cem": -8.301645370207067,
+      "enough_trades": true,
+      "mean_profit_per_signal": -4.103513550289486,
+      "profit_per_entry_notional": -0.000945675324962842,
+      "profit_per_turnover": -0.00047317856312325044,
+      "win_rate": 0.4564885981070952,
+      "brier": 0.26152631347115934
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 63698,
+      "n_trades": 31486,
+      "cumulative_profit": -813789.3422572508,
+      "cem": -25.846069435852467,
+      "enough_trades": true,
+      "mean_profit_per_signal": -12.775744014839567,
+      "profit_per_entry_notional": -0.0029442344285723577,
+      "profit_per_turnover": -0.0014731785631232504,
+      "win_rate": 0.40119418154100234,
+      "brier": 0.26152631347115934
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": 0.0
+  },
+  {
+   "horizon": "1d",
+   "split": "val",
+   "case": "catboost-current-default",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1d\\val\\catboost-current-default\\predictions.csv",
+   "rows": 63698,
+   "evaluated_rows": 63698,
+   "total_rows": 63698,
+   "evaluated_row_id_sha256": "ac7fbc5689239b7cd49b91dd4ad86c36cda85a8c8eb2a3650f6c860453a6b5c7",
+   "prediction_sha256": "20fc15aac5725c2ce1d115ee6feaac16c5d43efa99ea9c4bdc25608c879c2154",
+   "metrics": {
+    "roc_auc": 0.5426859461034336,
+    "accuracy": 0.5364375647587052,
+    "brier": 0.253583905660241,
+    "log_loss": 0.7019069655162756,
+    "ece": 0.06352915001487704,
+    "average_precision": 0.5130840103583167
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 63698,
+      "n_trades": 27313,
+      "cumulative_profit": 569500.0487898644,
+      "cem": 20.85087865814317,
+      "enough_trades": true,
+      "mean_profit_per_signal": 8.940626845267738,
+      "profit_per_entry_notional": 0.0022557738530446484,
+      "profit_per_turnover": 0.00112879520481106,
+      "win_rate": 0.5515322373961118,
+      "brier": 0.253583905660241
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 63698,
+      "n_trades": 27313,
+      "cumulative_profit": 64979.790055075995,
+      "cem": 2.379079195074726,
+      "enough_trades": true,
+      "mean_profit_per_signal": 1.020122924661308,
+      "profit_per_entry_notional": 0.0002573831410445699,
+      "profit_per_turnover": 0.0001287952048110599,
+      "win_rate": 0.4977483249734559,
+      "brier": 0.253583905660241
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 63698,
+      "n_trades": 27313,
+      "cumulative_profit": -439540.46867971245,
+      "cem": -16.09272026799372,
+      "enough_trades": true,
+      "mean_profit_per_signal": -6.900380995945123,
+      "profit_per_entry_notional": -0.0017410075709555087,
+      "profit_per_turnover": -0.0008712047951889403,
+      "win_rate": 0.4465639072968916,
+      "brier": 0.253583905660241
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": 0.02545973050996475
+  },
+  {
+   "horizon": "1d",
+   "split": "val",
+   "case": "lightgbm",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1d\\val\\lightgbm\\predictions.csv",
+   "rows": 63698,
+   "evaluated_rows": 63698,
+   "total_rows": 63698,
+   "evaluated_row_id_sha256": "ac7fbc5689239b7cd49b91dd4ad86c36cda85a8c8eb2a3650f6c860453a6b5c7",
+   "prediction_sha256": "4df7ba92060499927365529b7ace319b480dbaef98c51a747e7ec4c0e8a35317",
+   "metrics": {
+    "roc_auc": 0.5246192290202628,
+    "accuracy": 0.5256522967754089,
+    "brier": 0.27323776156299806,
+    "log_loss": 0.7511208302951206,
+    "ece": 0.13248208189939922,
+    "average_precision": 0.4957042390280058
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 63698,
+      "n_trades": 41134,
+      "cumulative_profit": 276178.0459047843,
+      "cem": 6.714106235833722,
+      "enough_trades": true,
+      "mean_profit_per_signal": 4.335741246268082,
+      "profit_per_entry_notional": 0.0006509131191084629,
+      "profit_per_turnover": 0.00032565417582678394,
+      "win_rate": 0.522949384937035,
+      "brier": 0.27323776156299806
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 63698,
+      "n_trades": 41134,
+      "cumulative_profit": -571893.5171378584,
+      "cem": -13.903182698931746,
+      "enough_trades": true,
+      "mean_profit_per_signal": -8.978202096421526,
+      "profit_per_entry_notional": -0.0013478732236611281,
+      "profit_per_turnover": -0.0006743458241732159,
+      "win_rate": 0.4682744201876793,
+      "brier": 0.27323776156299806
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 63698,
+      "n_trades": 41134,
+      "cumulative_profit": -1419965.080180501,
+      "cem": -34.52047163369721,
+      "enough_trades": true,
+      "mean_profit_per_signal": -22.292145439111135,
+      "profit_per_entry_notional": -0.003346659566430719,
+      "profit_per_turnover": -0.0016743458241732158,
+      "win_rate": 0.41561725093596535,
+      "brier": 0.27323776156299806
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": 0.007393013426793993
+  },
+  {
+   "horizon": "1d",
+   "split": "val",
+   "case": "xgboost-additional",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1d\\val\\xgboost-additional\\predictions.csv",
+   "rows": 63698,
+   "evaluated_rows": 63698,
+   "total_rows": 63698,
+   "evaluated_row_id_sha256": "ac7fbc5689239b7cd49b91dd4ad86c36cda85a8c8eb2a3650f6c860453a6b5c7",
+   "prediction_sha256": "0f1d0578baccb1103c2c397908ba68f662a5c4e01e79b8f797fa0c16145e0702",
+   "metrics": {
+    "roc_auc": 0.5292094901604505,
+    "accuracy": 0.5196709472824892,
+    "brier": 0.2717816614774552,
+    "log_loss": 0.7472040721868749,
+    "ece": 0.13390068109697142,
+    "average_precision": 0.4980325863414775
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 63698,
+      "n_trades": 40427,
+      "cumulative_profit": 411952.3860266519,
+      "cem": 10.190031069004672,
+      "enough_trades": true,
+      "mean_profit_per_signal": 6.467273478392601,
+      "profit_per_entry_notional": 0.0009792135840950306,
+      "profit_per_turnover": 0.0004899432452314063,
+      "win_rate": 0.5210626561456453,
+      "brier": 0.27178166147745514
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 63698,
+      "n_trades": 40427,
+      "cumulative_profit": -428864.15759582754,
+      "cem": -10.608359700097152,
+      "enough_trades": true,
+      "mean_profit_per_signal": -6.732772733772293,
+      "profit_per_entry_notional": -0.0010194129785235351,
+      "profit_per_turnover": -0.0005100567547685937,
+      "win_rate": 0.46827615207658246,
+      "brier": 0.27178166147745514
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 63698,
+      "n_trades": 40427,
+      "cumulative_profit": -1269680.701218307,
+      "cem": -31.406750469198975,
+      "enough_trades": true,
+      "mean_profit_per_signal": -19.93281894593719,
+      "profit_per_entry_notional": -0.0030180395411421013,
+      "profit_per_turnover": -0.0015100567547685936,
+      "win_rate": 0.4147723056373216,
+      "brier": 0.27178166147745514
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": 0.011983274566981672
+  },
+  {
+   "horizon": "1d",
+   "split": "val",
+   "case": "cb-price-only",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1d\\val\\cb-price-only\\predictions.csv",
+   "rows": 63698,
+   "evaluated_rows": 63698,
+   "total_rows": 63698,
+   "evaluated_row_id_sha256": "ac7fbc5689239b7cd49b91dd4ad86c36cda85a8c8eb2a3650f6c860453a6b5c7",
+   "prediction_sha256": "ba523a416f28c1f7b7c36de05a765f2aabe4e7f1b6884a8783f1545dac51a835",
+   "metrics": {
+    "roc_auc": 0.5324161337222176,
+    "accuracy": 0.522842161449339,
+    "brier": 0.24895234838727728,
+    "log_loss": 0.6911250088908153,
+    "ece": 0.02219607727662103,
+    "average_precision": 0.49310828719080074
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 63698,
+      "n_trades": 4522,
+      "cumulative_profit": 489572.5388859382,
+      "cem": 108.2646039110876,
+      "enough_trades": true,
+      "mean_profit_per_signal": 7.685838470374866,
+      "profit_per_entry_notional": 0.0068752150215480356,
+      "profit_per_turnover": 0.0034494890786540286,
+      "win_rate": 0.5835913312693498,
+      "brier": 0.24895234838727728
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 63698,
+      "n_trades": 4522,
+      "cumulative_profit": 347646.4368682542,
+      "cem": 76.8789112932893,
+      "enough_trades": true,
+      "mean_profit_per_signal": 5.457729235898367,
+      "profit_per_entry_notional": 0.004882103907182453,
+      "profit_per_turnover": 0.002449489078654028,
+      "win_rate": 0.550641309155241,
+      "brier": 0.24895234838727728
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 63698,
+      "n_trades": 4522,
+      "cumulative_profit": 205720.33485057016,
+      "cem": 45.493218675490965,
+      "enough_trades": true,
+      "mean_profit_per_signal": 3.229620001421868,
+      "profit_per_entry_notional": 0.002888992792816869,
+      "profit_per_turnover": 0.0014494890786540273,
+      "win_rate": 0.5152587350729766,
+      "brier": 0.24895234838727728
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": 0.015189918128748814
+  },
+  {
+   "horizon": "1d",
+   "split": "val",
+   "case": "cb-price-peer",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1d\\val\\cb-price-peer\\predictions.csv",
+   "rows": 63698,
+   "evaluated_rows": 63698,
+   "total_rows": 63698,
+   "evaluated_row_id_sha256": "ac7fbc5689239b7cd49b91dd4ad86c36cda85a8c8eb2a3650f6c860453a6b5c7",
+   "prediction_sha256": "658c810d8c3102cd6fe3e943ee8857162a4360b7ecc76d75c147a6e1cf48cbc8",
+   "metrics": {
+    "roc_auc": 0.4940607033722912,
+    "accuracy": 0.5022606675248831,
+    "brier": 0.26812947849193985,
+    "log_loss": 0.7348349998315035,
+    "ece": 0.10492391895352245,
+    "average_precision": 0.46491461048432303
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 63698,
+      "n_trades": 28513,
+      "cumulative_profit": 246720.86485304846,
+      "cem": 8.652925502509328,
+      "enough_trades": true,
+      "mean_profit_per_signal": 3.873290603363504,
+      "profit_per_entry_notional": 0.0008567976283301152,
+      "profit_per_turnover": 0.0004287299113562547,
+      "win_rate": 0.4888998000911865,
+      "brier": 0.2681294784919398
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 63698,
+      "n_trades": 28513,
+      "cumulative_profit": -328748.34855584486,
+      "cem": -11.529770580291265,
+      "enough_trades": true,
+      "mean_profit_per_signal": -5.161046634993953,
+      "profit_per_entry_notional": -0.0011416578226079838,
+      "profit_per_turnover": -0.0005712700886437453,
+      "win_rate": 0.4324343282011714,
+      "brier": 0.2681294784919398
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 63698,
+      "n_trades": 28513,
+      "cumulative_profit": -904217.5619647381,
+      "cem": -31.712466663091856,
+      "enough_trades": true,
+      "mean_profit_per_signal": -14.195383873351409,
+      "profit_per_entry_notional": -0.0031401132735460824,
+      "profit_per_turnover": -0.001571270088643745,
+      "win_rate": 0.3765300038578894,
+      "brier": 0.2681294784919398
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": -0.02316551222117763
+  },
+  {
+   "horizon": "1d",
+   "split": "val",
+   "case": "cb-price-peer-macro",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1d\\val\\cb-price-peer-macro\\predictions.csv",
+   "rows": 63698,
+   "evaluated_rows": 63698,
+   "total_rows": 63698,
+   "evaluated_row_id_sha256": "ac7fbc5689239b7cd49b91dd4ad86c36cda85a8c8eb2a3650f6c860453a6b5c7",
+   "prediction_sha256": "b32c8727dc526ff04a646cfb5b524f1c01a1594fb151fd849ed9e9dc6427e5a0",
+   "metrics": {
+    "roc_auc": 0.5089128191687392,
+    "accuracy": 0.5140192784702816,
+    "brier": 0.26103905898998525,
+    "log_loss": 0.7172258404518623,
+    "ece": 0.0890708229174863,
+    "average_precision": 0.47961955387526
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 63698,
+      "n_trades": 29587,
+      "cumulative_profit": 476760.9437466434,
+      "cem": 16.113865675690114,
+      "enough_trades": true,
+      "mean_profit_per_signal": 7.484708212921023,
+      "profit_per_entry_notional": 0.0019642636257916533,
+      "profit_per_turnover": 0.0009828096191777103,
+      "win_rate": 0.5080609727245073,
+      "brier": 0.2610390589899852
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 63698,
+      "n_trades": 29587,
+      "cumulative_profit": -8339.05369287719,
+      "cem": -0.2818485717672353,
+      "enough_trades": true,
+      "mean_profit_per_signal": -0.13091547133155187,
+      "profit_per_entry_notional": -3.435705054553884e-05,
+      "profit_per_turnover": -1.7190380822289854e-05,
+      "win_rate": 0.4509750904113293,
+      "brier": 0.2610390589899852
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 63698,
+      "n_trades": 29587,
+      "cumulative_profit": -493439.0511323976,
+      "cem": -16.67756281922458,
+      "enough_trades": true,
+      "mean_profit_per_signal": -7.746539155584125,
+      "profit_per_entry_notional": -0.0020329777268827303,
+      "profit_per_turnover": -0.0010171903808222898,
+      "win_rate": 0.3933146314259641,
+      "brier": 0.2610390589899852
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": -0.008313396424729613
+  },
+  {
+   "horizon": "1d",
+   "split": "val",
+   "case": "cb-winsorized",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1d\\val\\cb-winsorized\\predictions.csv",
+   "rows": 63698,
+   "evaluated_rows": 63698,
+   "total_rows": 63698,
+   "evaluated_row_id_sha256": "ac7fbc5689239b7cd49b91dd4ad86c36cda85a8c8eb2a3650f6c860453a6b5c7",
+   "prediction_sha256": "3e39a9778565426415c320f69554fea509003fab457b6c2a360521b11d4cb0e5",
+   "metrics": {
+    "roc_auc": 0.5328471683346295,
+    "accuracy": 0.5316650444283965,
+    "brier": 0.25617687530012345,
+    "log_loss": 0.7076085661982848,
+    "ece": 0.07047892795228784,
+    "average_precision": 0.5044667312265914
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 63698,
+      "n_trades": 27992,
+      "cumulative_profit": 444133.7070878686,
+      "cem": 15.86645138210448,
+      "enough_trades": true,
+      "mean_profit_per_signal": 6.972490613329596,
+      "profit_per_entry_notional": 0.001627135779345397,
+      "profit_per_turnover": 0.0008141287244207355,
+      "win_rate": 0.5371177479279794,
+      "brier": 0.2561768753001234
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 63698,
+      "n_trades": 27992,
+      "cumulative_profit": -101398.82820484714,
+      "cem": -3.6224216992300353,
+      "enough_trades": true,
+      "mean_profit_per_signal": -1.5918683193325873,
+      "profit_per_entry_notional": -0.00037148646617619137,
+      "profit_per_turnover": -0.00018587127557926437,
+      "win_rate": 0.48378108030865963,
+      "brier": 0.2561768753001234
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 63698,
+      "n_trades": 27992,
+      "cumulative_profit": -646931.3634975628,
+      "cem": -23.11129478056455,
+      "enough_trades": true,
+      "mean_profit_per_signal": -10.15622725199477,
+      "profit_per_entry_notional": -0.00237010871169778,
+      "profit_per_turnover": -0.001185871275579264,
+      "win_rate": 0.4298728208059446,
+      "brier": 0.2561768753001234
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": 0.01562095274116071
+  },
+  {
+   "horizon": "1d",
+   "split": "val",
+   "case": "cb-no-causal-decomposition",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1d\\val\\cb-no-causal-decomposition\\predictions.csv",
+   "rows": 63698,
+   "evaluated_rows": 63698,
+   "total_rows": 63698,
+   "evaluated_row_id_sha256": "ac7fbc5689239b7cd49b91dd4ad86c36cda85a8c8eb2a3650f6c860453a6b5c7",
+   "prediction_sha256": "0779564a1744c76c39412cb148043ec71892460c973d558b7efa4e3554cb227e",
+   "metrics": {
+    "roc_auc": 0.529859785450276,
+    "accuracy": 0.5290432980627335,
+    "brier": 0.255734085856077,
+    "log_loss": 0.7063839194481765,
+    "ece": 0.06737129942903913,
+    "average_precision": 0.500268542007434
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 63698,
+      "n_trades": 26113,
+      "cumulative_profit": 389714.24146414304,
+      "cem": 14.924146649720178,
+      "enough_trades": true,
+      "mean_profit_per_signal": 6.118155067100114,
+      "profit_per_entry_notional": 0.0015585997421405417,
+      "profit_per_turnover": 0.0007798482509559287,
+      "win_rate": 0.5363994945046529,
+      "brier": 0.255734085856077
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 63698,
+      "n_trades": 26113,
+      "cumulative_profit": -110016.62410673688,
+      "cem": -4.213097848073254,
+      "enough_trades": true,
+      "mean_profit_per_signal": -1.727159786912256,
+      "profit_per_entry_notional": -0.00043999388197803354,
+      "profit_per_turnover": -0.0002201517490440713,
+      "win_rate": 0.48301612223796575,
+      "brier": 0.255734085856077
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 63698,
+      "n_trades": 26113,
+      "cumulative_profit": -609747.4896776167,
+      "cem": -23.350342345866686,
+      "enough_trades": true,
+      "mean_profit_per_signal": -9.572474640924625,
+      "profit_per_entry_notional": -0.0024385875060966085,
+      "profit_per_turnover": -0.0012201517490440712,
+      "win_rate": 0.43139432466587524,
+      "brier": 0.255734085856077
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": 0.012633569856807192
+  },
+  {
+   "horizon": "1w",
+   "split": "fold0",
+   "case": "baseline-reference-current-protocol",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1w\\fold0\\baseline-reference-current-protocol\\predictions.csv",
+   "rows": 27055,
+   "evaluated_rows": 27055,
+   "total_rows": 27055,
+   "evaluated_row_id_sha256": "3f87577a2d55ba18b0d84c56f6b83ff7346d879e9b7af30b5f09fc5167df8fe3",
+   "prediction_sha256": "9f5be00bbf776bd6142b479ee98079f8b59e931558c868c094c1f6167db34f57",
+   "metrics": {
+    "roc_auc": 0.5265189241183512,
+    "accuracy": 0.5621881352799852,
+    "brier": 0.29475508734162803,
+    "log_loss": 0.8269822168774598,
+    "ece": 0.20741501059232356,
+    "average_precision": 0.49200837097181643
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 27055,
+      "n_trades": 24948,
+      "cumulative_profit": 1326228.8263753355,
+      "cem": 53.159725283603315,
+      "enough_trades": true,
+      "mean_profit_per_signal": 49.019731154142875,
+      "profit_per_entry_notional": 0.007583411756393676,
+      "profit_per_turnover": 0.0038037818136923804,
+      "win_rate": 0.5564774731441398,
+      "brier": 0.294755087341628
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 27055,
+      "n_trades": 24948,
+      "cumulative_profit": 977568.2324366028,
+      "cem": 39.18423250106633,
+      "enough_trades": true,
+      "mean_profit_per_signal": 36.13262733086686,
+      "profit_per_entry_notional": 0.005589761192868752,
+      "profit_per_turnover": 0.002803781813692381,
+      "win_rate": 0.5317861151194484,
+      "brier": 0.294755087341628
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 27055,
+      "n_trades": 24948,
+      "cumulative_profit": 628907.63849787,
+      "cem": 25.20873971852934,
+      "enough_trades": true,
+      "mean_profit_per_signal": 23.245523507590832,
+      "profit_per_entry_notional": 0.0035961106293438258,
+      "profit_per_turnover": 0.0018037818136923806,
+      "win_rate": 0.5040083373416707,
+      "brier": 0.294755087341628
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1w",
+   "split": "fold0",
+   "case": "catboost-current-default",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1w\\fold0\\catboost-current-default\\predictions.csv",
+   "rows": 27055,
+   "evaluated_rows": 27055,
+   "total_rows": 27055,
+   "evaluated_row_id_sha256": "3f87577a2d55ba18b0d84c56f6b83ff7346d879e9b7af30b5f09fc5167df8fe3",
+   "prediction_sha256": "aaf9d477f36cafa5a238a9a6cd970b682cfa69a164781bbfca3f83f719fc8c26",
+   "metrics": {
+    "roc_auc": 0.5704257846754857,
+    "accuracy": 0.5857697283311772,
+    "brier": 0.25940993870193124,
+    "log_loss": 0.7294167007224803,
+    "ece": 0.09560850070379309,
+    "average_precision": 0.5271769221501732
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 27055,
+      "n_trades": 18976,
+      "cumulative_profit": 1138627.2292132382,
+      "cem": 60.00354285482916,
+      "enough_trades": true,
+      "mean_profit_per_signal": 42.085648834346266,
+      "profit_per_entry_notional": 0.012961728234640691,
+      "profit_per_turnover": 0.006504691792420307,
+      "win_rate": 0.5970172849915683,
+      "brier": 0.25940993870193124
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 27055,
+      "n_trades": 18976,
+      "cumulative_profit": 963580.1607971697,
+      "cem": 50.77888705718643,
+      "enough_trades": true,
+      "mean_profit_per_signal": 35.61560379956273,
+      "profit_per_entry_notional": 0.010969054538748668,
+      "profit_per_turnover": 0.005504691792420308,
+      "win_rate": 0.5729342327150084,
+      "brier": 0.25940993870193124
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 27055,
+      "n_trades": 18976,
+      "cumulative_profit": 788533.0923811008,
+      "cem": 41.55423125954368,
+      "enough_trades": true,
+      "mean_profit_per_signal": 29.14555876477918,
+      "profit_per_entry_notional": 0.008976380842856641,
+      "profit_per_turnover": 0.004504691792420307,
+      "win_rate": 0.5456365935919055,
+      "brier": 0.25940993870193124
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1w",
+   "split": "fold0",
+   "case": "lightgbm",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1w\\fold0\\lightgbm\\predictions.csv",
+   "rows": 27055,
+   "evaluated_rows": 27055,
+   "total_rows": 27055,
+   "evaluated_row_id_sha256": "3f87577a2d55ba18b0d84c56f6b83ff7346d879e9b7af30b5f09fc5167df8fe3",
+   "prediction_sha256": "82ef201d3ac7dc01a849877547cc37c088ff0bd5823e8f4db88fd4bfe4b55d75",
+   "metrics": {
+    "roc_auc": 0.5421733535325971,
+    "accuracy": 0.5323230456477546,
+    "brier": 0.29300634476966886,
+    "log_loss": 0.8216303966744694,
+    "ece": 0.20321568877161955,
+    "average_precision": 0.5171234929968581
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 27055,
+      "n_trades": 20900,
+      "cumulative_profit": 778195.7427559106,
+      "cem": 37.2342460648761,
+      "enough_trades": true,
+      "mean_profit_per_signal": 28.763472288150457,
+      "profit_per_entry_notional": 0.005934110569591631,
+      "profit_per_turnover": 0.002968104244448516,
+      "win_rate": 0.5336842105263158,
+      "brier": 0.29300634476966886
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 27055,
+      "n_trades": 20900,
+      "cumulative_profit": 516009.62034749717,
+      "cem": 24.689455519019003,
+      "enough_trades": true,
+      "mean_profit_per_signal": 19.072615795509044,
+      "profit_per_entry_notional": 0.003934817390893251,
+      "profit_per_turnover": 0.001968104244448517,
+      "win_rate": 0.5072248803827751,
+      "brier": 0.29300634476966886
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 27055,
+      "n_trades": 20900,
+      "cumulative_profit": 253823.49793908343,
+      "cem": 12.144664973161888,
+      "enough_trades": true,
+      "mean_profit_per_signal": 9.38175930286762,
+      "profit_per_entry_notional": 0.0019355242121948685,
+      "profit_per_turnover": 0.0009681042444485162,
+      "win_rate": 0.4767464114832536,
+      "brier": 0.29300634476966886
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1w",
+   "split": "fold0",
+   "case": "xgboost-additional",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1w\\fold0\\xgboost-additional\\predictions.csv",
+   "rows": 27055,
+   "evaluated_rows": 27055,
+   "total_rows": 27055,
+   "evaluated_row_id_sha256": "3f87577a2d55ba18b0d84c56f6b83ff7346d879e9b7af30b5f09fc5167df8fe3",
+   "prediction_sha256": "8480fee03b2e0ee6589636c7c04faba7920fd7b3a76518b4c969c22f28953539",
+   "metrics": {
+    "roc_auc": 0.5435393620206834,
+    "accuracy": 0.529366106080207,
+    "brier": 0.29019725821290576,
+    "log_loss": 0.8167147133896012,
+    "ece": 0.1965818713760963,
+    "average_precision": 0.5164196872928758
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 27055,
+      "n_trades": 20824,
+      "cumulative_profit": 941130.3463576577,
+      "cem": 45.19450376285333,
+      "enough_trades": true,
+      "mean_profit_per_signal": 34.785819492059055,
+      "profit_per_entry_notional": 0.007154245277512669,
+      "profit_per_turnover": 0.0035797896844579438,
+      "win_rate": 0.5378409527468305,
+      "brier": 0.2901972582129057
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 27055,
+      "n_trades": 20824,
+      "cumulative_profit": 678229.3300092169,
+      "cem": 32.56959902080373,
+      "enough_trades": true,
+      "mean_profit_per_signal": 25.068539272194304,
+      "profit_per_entry_notional": 0.005155735334715297,
+      "profit_per_turnover": 0.0025797896844579437,
+      "win_rate": 0.511381098732232,
+      "brier": 0.2901972582129057
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 27055,
+      "n_trades": 20824,
+      "cumulative_profit": 415328.3136607761,
+      "cem": 19.944694278754135,
+      "enough_trades": true,
+      "mean_profit_per_signal": 15.351259052329556,
+      "profit_per_entry_notional": 0.0031572253919179252,
+      "profit_per_turnover": 0.0015797896844579442,
+      "win_rate": 0.4820399538993469,
+      "brier": 0.2901972582129057
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1w",
+   "split": "fold0",
+   "case": "cb-price-only",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1w\\fold0\\cb-price-only\\predictions.csv",
+   "rows": 27055,
+   "evaluated_rows": 27055,
+   "total_rows": 27055,
+   "evaluated_row_id_sha256": "3f87577a2d55ba18b0d84c56f6b83ff7346d879e9b7af30b5f09fc5167df8fe3",
+   "prediction_sha256": "df5a3179d8e54b2bef34b50f857a22f6fce25f486d35349a2a91c7fc432f54cf",
+   "metrics": {
+    "roc_auc": 0.5532555592251607,
+    "accuracy": 0.5321382369247829,
+    "brier": 0.2597159781744283,
+    "log_loss": 0.7159593384261935,
+    "ece": 0.10534939133714172,
+    "average_precision": 0.4830153319188365
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 27055,
+      "n_trades": 14494,
+      "cumulative_profit": 358816.1375382891,
+      "cem": 24.756184458278536,
+      "enough_trades": true,
+      "mean_profit_per_signal": 13.262470432019558,
+      "profit_per_entry_notional": 0.004924785896178683,
+      "profit_per_turnover": 0.002468384880421543,
+      "win_rate": 0.5422243687042915,
+      "brier": 0.2597159781744283
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 27055,
+      "n_trades": 14494,
+      "cumulative_profit": 213451.39301068062,
+      "cem": 14.726879606090838,
+      "enough_trades": true,
+      "mean_profit_per_signal": 7.889535871767904,
+      "profit_per_entry_notional": 0.0029296408378692825,
+      "profit_per_turnover": 0.0014683848804215433,
+      "win_rate": 0.5169035462950187,
+      "brier": 0.2597159781744283
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 27055,
+      "n_trades": 14494,
+      "cumulative_profit": 68086.64848307213,
+      "cem": 4.697574753903141,
+      "enough_trades": true,
+      "mean_profit_per_signal": 2.5166013115162493,
+      "profit_per_entry_notional": 0.0009344957795598821,
+      "profit_per_turnover": 0.00046838488042154347,
+      "win_rate": 0.4902028425555402,
+      "brier": 0.2597159781744283
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1w",
+   "split": "fold0",
+   "case": "cb-price-peer",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1w\\fold0\\cb-price-peer\\predictions.csv",
+   "rows": 27055,
+   "evaluated_rows": 27055,
+   "total_rows": 27055,
+   "evaluated_row_id_sha256": "3f87577a2d55ba18b0d84c56f6b83ff7346d879e9b7af30b5f09fc5167df8fe3",
+   "prediction_sha256": "518cea541bae2ec1676ad1ddef9b94cb0a54a17aec49217f90c3d2c49de3d757",
+   "metrics": {
+    "roc_auc": 0.5570738205969034,
+    "accuracy": 0.550693032711144,
+    "brier": 0.2971130634969303,
+    "log_loss": 0.8347767799379944,
+    "ece": 0.2195276424371319,
+    "average_precision": 0.48219969383276073
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 27055,
+      "n_trades": 24531,
+      "cumulative_profit": 1119407.4685718706,
+      "cem": 45.6323618512034,
+      "enough_trades": true,
+      "mean_profit_per_signal": 41.375252950355595,
+      "profit_per_entry_notional": 0.006324320071672225,
+      "profit_per_turnover": 0.0031719627704880175,
+      "win_rate": 0.5477559006970771,
+      "brier": 0.29711306349693034
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 27055,
+      "n_trades": 24531,
+      "cumulative_profit": 766500.5936908497,
+      "cem": 31.24620250665891,
+      "enough_trades": true,
+      "mean_profit_per_signal": 28.331199175414884,
+      "profit_per_entry_notional": 0.004330500935295915,
+      "profit_per_turnover": 0.002171962770488017,
+      "win_rate": 0.5237862296685826,
+      "brier": 0.29711306349693034
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 27055,
+      "n_trades": 24531,
+      "cumulative_profit": 413593.7188098288,
+      "cem": 16.86004316211442,
+      "enough_trades": true,
+      "mean_profit_per_signal": 15.287145400474175,
+      "profit_per_entry_notional": 0.002336681798919604,
+      "profit_per_turnover": 0.0011719627704880164,
+      "win_rate": 0.49647384941502587,
+      "brier": 0.29711306349693034
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1w",
+   "split": "fold0",
+   "case": "cb-price-peer-macro",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1w\\fold0\\cb-price-peer-macro\\predictions.csv",
+   "rows": 27055,
+   "evaluated_rows": 27055,
+   "total_rows": 27055,
+   "evaluated_row_id_sha256": "3f87577a2d55ba18b0d84c56f6b83ff7346d879e9b7af30b5f09fc5167df8fe3",
+   "prediction_sha256": "5448f901791b9a001cdf7999458a69682c423b4b004c67fe2a5f118edb129bd8",
+   "metrics": {
+    "roc_auc": 0.5163143503015684,
+    "accuracy": 0.5581223433746073,
+    "brier": 0.30985550005033136,
+    "log_loss": 0.8892746927714554,
+    "ece": 0.23167417533437312,
+    "average_precision": 0.4768889619657902
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 27055,
+      "n_trades": 24864,
+      "cumulative_profit": 1397199.1543386094,
+      "cem": 56.19365968221563,
+      "enough_trades": true,
+      "mean_profit_per_signal": 51.642918290098294,
+      "profit_per_entry_notional": 0.007077462967474974,
+      "profit_per_turnover": 0.0035495568080116577,
+      "win_rate": 0.5547779922779923,
+      "brier": 0.30985550005033136
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 27055,
+      "n_trades": 24864,
+      "cumulative_profit": 1003572.7863410586,
+      "cem": 40.36248336313781,
+      "enough_trades": true,
+      "mean_profit_per_signal": 37.09380101057322,
+      "profit_per_entry_notional": 0.005083562503197145,
+      "profit_per_turnover": 0.002549556808011658,
+      "win_rate": 0.529520592020592,
+      "brier": 0.30985550005033136
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 27055,
+      "n_trades": 24864,
+      "cumulative_profit": 609946.4183435075,
+      "cem": 24.531307044059986,
+      "enough_trades": true,
+      "mean_profit_per_signal": 22.544683731048142,
+      "profit_per_entry_notional": 0.003089662038919316,
+      "profit_per_turnover": 0.0015495568080116581,
+      "win_rate": 0.501729407979408,
+      "brier": 0.30985550005033136
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1w",
+   "split": "fold0",
+   "case": "cb-winsorized",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1w\\fold0\\cb-winsorized\\predictions.csv",
+   "rows": 27055,
+   "evaluated_rows": 27055,
+   "total_rows": 27055,
+   "evaluated_row_id_sha256": "3f87577a2d55ba18b0d84c56f6b83ff7346d879e9b7af30b5f09fc5167df8fe3",
+   "prediction_sha256": "65aa6ebeebef176a6d351e1b4698b6d6609937b750aeb2115251fe51cf5ae09c",
+   "metrics": {
+    "roc_auc": 0.5555335592981696,
+    "accuracy": 0.559157272223249,
+    "brier": 0.2748220285359045,
+    "log_loss": 0.7706233434655505,
+    "ece": 0.1540568098872278,
+    "average_precision": 0.5086346554186051
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 27055,
+      "n_trades": 20164,
+      "cumulative_profit": 780033.1498471263,
+      "cem": 38.684445043003684,
+      "enough_trades": true,
+      "mean_profit_per_signal": 28.83138605977181,
+      "profit_per_entry_notional": 0.007274477005704627,
+      "profit_per_turnover": 0.0036423342308388807,
+      "win_rate": 0.5649672683991271,
+      "brier": 0.2748220285359045
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 27055,
+      "n_trades": 20164,
+      "cumulative_profit": 565875.6617059367,
+      "cem": 28.06366106456738,
+      "enough_trades": true,
+      "mean_profit_per_signal": 20.91575168013072,
+      "profit_per_entry_notional": 0.005277275061931001,
+      "profit_per_turnover": 0.0026423342308388802,
+      "win_rate": 0.539625074390002,
+      "brier": 0.2748220285359045
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 27055,
+      "n_trades": 20164,
+      "cumulative_profit": 351718.1735647472,
+      "cem": 17.442877086131084,
+      "enough_trades": true,
+      "mean_profit_per_signal": 13.00011730048964,
+      "profit_per_entry_notional": 0.0032800731181573755,
+      "profit_per_turnover": 0.0016423342308388804,
+      "win_rate": 0.5097698869271969,
+      "brier": 0.2748220285359045
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1w",
+   "split": "fold0",
+   "case": "cb-no-causal-decomposition",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1w\\fold0\\cb-no-causal-decomposition\\predictions.csv",
+   "rows": 27055,
+   "evaluated_rows": 27055,
+   "total_rows": 27055,
+   "evaluated_row_id_sha256": "3f87577a2d55ba18b0d84c56f6b83ff7346d879e9b7af30b5f09fc5167df8fe3",
+   "prediction_sha256": "a09b00ea4c2f65103c9c2e620c5398a0f95397af2271994b9632d8f40120464d",
+   "metrics": {
+    "roc_auc": 0.5505609753169269,
+    "accuracy": 0.5688412493069673,
+    "brier": 0.2736847237659021,
+    "log_loss": 0.7697996582034666,
+    "ece": 0.14783189402587338,
+    "average_precision": 0.5185557606520818
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 27055,
+      "n_trades": 20466,
+      "cumulative_profit": 967860.322425755,
+      "cem": 47.29113272870883,
+      "enough_trades": true,
+      "mean_profit_per_signal": 35.773806040501015,
+      "profit_per_entry_notional": 0.008317938180670096,
+      "profit_per_turnover": 0.0041657057385637315,
+      "win_rate": 0.5743672432326786,
+      "brier": 0.2736847237659021
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 27055,
+      "n_trades": 20466,
+      "cumulative_profit": 735520.2621411663,
+      "cem": 35.938642731416316,
+      "enough_trades": true,
+      "mean_profit_per_signal": 27.18611207322736,
+      "profit_per_entry_notional": 0.006321172517731555,
+      "profit_per_turnover": 0.003165705738563732,
+      "win_rate": 0.5482263265904427,
+      "brier": 0.2736847237659021
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 27055,
+      "n_trades": 20466,
+      "cumulative_profit": 503180.2018565774,
+      "cem": 24.586152734123786,
+      "enough_trades": true,
+      "mean_profit_per_signal": 18.5984181059537,
+      "profit_per_entry_notional": 0.0043244068547930135,
+      "profit_per_turnover": 0.002165705738563732,
+      "win_rate": 0.5195446105736343,
+      "brier": 0.2736847237659021
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1w",
+   "split": "fold1",
+   "case": "baseline-reference-current-protocol",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1w\\fold1\\baseline-reference-current-protocol\\predictions.csv",
+   "rows": 35834,
+   "evaluated_rows": 35834,
+   "total_rows": 35834,
+   "evaluated_row_id_sha256": "cb66eac92de164dfe455c40789afdaa9fa8b515982bdd2f57d0e2a131a1b1026",
+   "prediction_sha256": "9e56a1f826aea52b0c641b13496e862c1fc07e2730b59b34152e62a80ce6ae70",
+   "metrics": {
+    "roc_auc": 0.5163308874996306,
+    "accuracy": 0.5080928726907407,
+    "brier": 0.27736216513086737,
+    "log_loss": 0.7639790549040657,
+    "ece": 0.14136036508119468,
+    "average_precision": 0.5195856651699611
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 35834,
+      "n_trades": 21728,
+      "cumulative_profit": -907974.1902479198,
+      "cem": -41.78820831406111,
+      "enough_trades": true,
+      "mean_profit_per_signal": -25.338343200533565,
+      "profit_per_entry_notional": -0.0053889340519009225,
+      "profit_per_turnover": -0.002689537558005315,
+      "win_rate": 0.5140832106038291,
+      "brier": 0.27736216513086737
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 35834,
+      "n_trades": 21728,
+      "cumulative_profit": -1245569.1004009186,
+      "cem": -57.32552928943845,
+      "enough_trades": true,
+      "mean_profit_per_signal": -34.75942123125854,
+      "profit_per_entry_notional": -0.007392599713999952,
+      "profit_per_turnover": -0.0036895375580053152,
+      "win_rate": 0.4901509572901325,
+      "brier": 0.27736216513086737
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 35834,
+      "n_trades": 21728,
+      "cumulative_profit": -1583164.0105539174,
+      "cem": -72.86285026481579,
+      "enough_trades": true,
+      "mean_profit_per_signal": -44.18049926198352,
+      "profit_per_entry_notional": -0.009396265376098981,
+      "profit_per_turnover": -0.004689537558005315,
+      "win_rate": 0.4652061855670103,
+      "brier": 0.27736216513086737
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1w",
+   "split": "fold1",
+   "case": "catboost-current-default",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1w\\fold1\\catboost-current-default\\predictions.csv",
+   "rows": 35834,
+   "evaluated_rows": 35834,
+   "total_rows": 35834,
+   "evaluated_row_id_sha256": "cb66eac92de164dfe455c40789afdaa9fa8b515982bdd2f57d0e2a131a1b1026",
+   "prediction_sha256": "3e1b65f3e09503b00b837b513bd96a94bcb83d9af86aa354c9c4a0db987171e9",
+   "metrics": {
+    "roc_auc": 0.5134567492028765,
+    "accuracy": 0.5147346095886588,
+    "brier": 0.30052595248176933,
+    "log_loss": 0.8441867473285163,
+    "ece": 0.1827707459975804,
+    "average_precision": 0.5332500471333397
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 35834,
+      "n_trades": 26052,
+      "cumulative_profit": -2985969.81981911,
+      "cem": -114.61576154687202,
+      "enough_trades": true,
+      "mean_profit_per_signal": -83.3278400351373,
+      "profit_per_entry_notional": -0.011940776009802185,
+      "profit_per_turnover": -0.005933068286413627,
+      "win_rate": 0.511054813450023,
+      "brier": 0.30052595248176933
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 35834,
+      "n_trades": 26052,
+      "cumulative_profit": -3489245.641986335,
+      "cem": -133.9338876856416,
+      "enough_trades": true,
+      "mean_profit_per_signal": -97.37248540454137,
+      "profit_per_entry_notional": -0.013953356252161075,
+      "profit_per_turnover": -0.006933068286413626,
+      "win_rate": 0.4865653308767081,
+      "brier": 0.30052595248176933
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 35834,
+      "n_trades": 26052,
+      "cumulative_profit": -3992521.464153561,
+      "cem": -153.25201382441122,
+      "enough_trades": true,
+      "mean_profit_per_signal": -111.41713077394543,
+      "profit_per_entry_notional": -0.015965936494519967,
+      "profit_per_turnover": -0.007933068286413627,
+      "win_rate": 0.4599646860125902,
+      "brier": 0.30052595248176933
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1w",
+   "split": "fold1",
+   "case": "lightgbm",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1w\\fold1\\lightgbm\\predictions.csv",
+   "rows": 35834,
+   "evaluated_rows": 35834,
+   "total_rows": 35834,
+   "evaluated_row_id_sha256": "cb66eac92de164dfe455c40789afdaa9fa8b515982bdd2f57d0e2a131a1b1026",
+   "prediction_sha256": "9b02b301338e459c6f56ad1fcc800742d324a8e5b23a81ce5d9e24762697155b",
+   "metrics": {
+    "roc_auc": 0.502348800315046,
+    "accuracy": 0.504520846123793,
+    "brier": 0.33731502415382925,
+    "log_loss": 1.0147282019904669,
+    "ece": 0.2556814904744162,
+    "average_precision": 0.5223739778380867
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 35834,
+      "n_trades": 29262,
+      "cumulative_profit": -3470132.3219312327,
+      "cem": -118.58835082807849,
+      "enough_trades": true,
+      "mean_profit_per_signal": -96.8391003497023,
+      "profit_per_entry_notional": -0.010708285059108221,
+      "profit_per_turnover": -0.005327364955096882,
+      "win_rate": 0.49624085845123367,
+      "brier": 0.3373150241538293
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 35834,
+      "n_trades": 29262,
+      "cumulative_profit": -4121511.0713092405,
+      "cem": -140.84857738053586,
+      "enough_trades": true,
+      "mean_profit_per_signal": -115.01677377097842,
+      "profit_per_entry_notional": -0.012718337899370878,
+      "profit_per_turnover": -0.006327364955096882,
+      "win_rate": 0.4700977376802679,
+      "brier": 0.3373150241538293
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 35834,
+      "n_trades": 29262,
+      "cumulative_profit": -4772889.820687247,
+      "cem": -163.10880393299323,
+      "enough_trades": true,
+      "mean_profit_per_signal": -133.1944471922545,
+      "profit_per_entry_notional": -0.01472839073963353,
+      "profit_per_turnover": -0.007327364955096881,
+      "win_rate": 0.4427927004305926,
+      "brier": 0.3373150241538293
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1w",
+   "split": "fold1",
+   "case": "xgboost-additional",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1w\\fold1\\xgboost-additional\\predictions.csv",
+   "rows": 35834,
+   "evaluated_rows": 35834,
+   "total_rows": 35834,
+   "evaluated_row_id_sha256": "cb66eac92de164dfe455c40789afdaa9fa8b515982bdd2f57d0e2a131a1b1026",
+   "prediction_sha256": "c8c66d0846f1592c966a319e441c58dcc281e053b4f121bfa6b0b328db66b1ab",
+   "metrics": {
+    "roc_auc": 0.5000295028261734,
+    "accuracy": 0.49854886420717753,
+    "brier": 0.3407520152780457,
+    "log_loss": 1.0233737950084731,
+    "ece": 0.2638088220290623,
+    "average_precision": 0.5223933542472607
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 35834,
+      "n_trades": 29100,
+      "cumulative_profit": -2931924.349701398,
+      "cem": -100.75341407908584,
+      "enough_trades": true,
+      "mean_profit_per_signal": -81.81962241729637,
+      "profit_per_entry_notional": -0.009710985980184569,
+      "profit_per_turnover": -0.004832902665015704,
+      "win_rate": 0.48989690721649487,
+      "brier": 0.34075201527804566
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 35834,
+      "n_trades": 29100,
+      "cumulative_profit": -3538583.4431950324,
+      "cem": -121.60080560807671,
+      "enough_trades": true,
+      "mean_profit_per_signal": -98.74932865979328,
+      "profit_per_entry_notional": -0.011720334533897479,
+      "profit_per_turnover": -0.005832902665015703,
+      "win_rate": 0.4638487972508591,
+      "brier": 0.34075201527804566
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 35834,
+      "n_trades": 29100,
+      "cumulative_profit": -4145242.5366886677,
+      "cem": -142.4481971370676,
+      "enough_trades": true,
+      "mean_profit_per_signal": -115.67903490229023,
+      "profit_per_entry_notional": -0.013729683087610389,
+      "profit_per_turnover": -0.006832902665015704,
+      "win_rate": 0.4361168384879725,
+      "brier": 0.34075201527804566
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1w",
+   "split": "fold1",
+   "case": "cb-price-only",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1w\\fold1\\cb-price-only\\predictions.csv",
+   "rows": 35834,
+   "evaluated_rows": 35834,
+   "total_rows": 35834,
+   "evaluated_row_id_sha256": "cb66eac92de164dfe455c40789afdaa9fa8b515982bdd2f57d0e2a131a1b1026",
+   "prediction_sha256": "56cdb034bf0674471d4701ea7c654f471daecad4476ff511086a637fa239af72",
+   "metrics": {
+    "roc_auc": 0.532838266651054,
+    "accuracy": 0.5059719819166155,
+    "brier": 0.25730581673413455,
+    "log_loss": 0.7100285396874888,
+    "ece": 0.08533780590433265,
+    "average_precision": 0.5377000186263551
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 35834,
+      "n_trades": 12730,
+      "cumulative_profit": 1101038.5876783736,
+      "cem": 86.4916408231244,
+      "enough_trades": true,
+      "mean_profit_per_signal": 30.726086612668794,
+      "profit_per_entry_notional": 0.013300314366726322,
+      "profit_per_turnover": 0.0066297193880110895,
+      "win_rate": 0.525451688923802,
+      "brier": 0.25730581673413455
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 35834,
+      "n_trades": 12730,
+      "cumulative_profit": 934962.3899935294,
+      "cem": 73.44559230114135,
+      "enough_trades": true,
+      "mean_profit_per_signal": 26.091488251200797,
+      "profit_per_entry_notional": 0.011294148858307058,
+      "profit_per_turnover": 0.0056297193880110894,
+      "win_rate": 0.5091123330714847,
+      "brier": 0.25730581673413455
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 35834,
+      "n_trades": 12730,
+      "cumulative_profit": 768886.1923086853,
+      "cem": 60.39954377915831,
+      "enough_trades": true,
+      "mean_profit_per_signal": 21.456889889732803,
+      "profit_per_entry_notional": 0.009287983349887794,
+      "profit_per_turnover": 0.004629719388011089,
+      "win_rate": 0.4868813825608798,
+      "brier": 0.25730581673413455
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1w",
+   "split": "fold1",
+   "case": "cb-price-peer",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1w\\fold1\\cb-price-peer\\predictions.csv",
+   "rows": 35834,
+   "evaluated_rows": 35834,
+   "total_rows": 35834,
+   "evaluated_row_id_sha256": "cb66eac92de164dfe455c40789afdaa9fa8b515982bdd2f57d0e2a131a1b1026",
+   "prediction_sha256": "72282a75e9b9797e52d8dab6c2b20961fa1baa9f26b698925e61c5333c677b9b",
+   "metrics": {
+    "roc_auc": 0.5416408316246105,
+    "accuracy": 0.5241669922420048,
+    "brier": 0.2647123653380604,
+    "log_loss": 0.7310836028081154,
+    "ece": 0.10274664738385313,
+    "average_precision": 0.5478610156738386
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 35834,
+      "n_trades": 18643,
+      "cumulative_profit": 1442322.7347577685,
+      "cem": 77.36537760863426,
+      "enough_trades": true,
+      "mean_profit_per_signal": 40.25011817708792,
+      "profit_per_entry_notional": 0.012811338877352757,
+      "profit_per_turnover": 0.0063692903166746645,
+      "win_rate": 0.5382717373813227,
+      "brier": 0.2647123653380604
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 35834,
+      "n_trades": 18643,
+      "cumulative_profit": 1215873.2147882045,
+      "cem": 65.21875313995626,
+      "enough_trades": true,
+      "mean_profit_per_signal": 33.93071425987064,
+      "profit_per_entry_notional": 0.010799915588354145,
+      "profit_per_turnover": 0.005369290316674664,
+      "win_rate": 0.51906881939602,
+      "brier": 0.2647123653380604
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 35834,
+      "n_trades": 18643,
+      "cumulative_profit": 989423.6948186408,
+      "cem": 53.07212867127827,
+      "enough_trades": true,
+      "mean_profit_per_signal": 27.61131034265337,
+      "profit_per_entry_notional": 0.008788492299355534,
+      "profit_per_turnover": 0.0043692903166746636,
+      "win_rate": 0.4940728423536984,
+      "brier": 0.2647123653380604
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1w",
+   "split": "fold1",
+   "case": "cb-price-peer-macro",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1w\\fold1\\cb-price-peer-macro\\predictions.csv",
+   "rows": 35834,
+   "evaluated_rows": 35834,
+   "total_rows": 35834,
+   "evaluated_row_id_sha256": "cb66eac92de164dfe455c40789afdaa9fa8b515982bdd2f57d0e2a131a1b1026",
+   "prediction_sha256": "8001c19aba76f0ebaab697ff26688299710c71d94fa9fc0f66bad6a45fb8d074",
+   "metrics": {
+    "roc_auc": 0.5231814244083566,
+    "accuracy": 0.5277669252665067,
+    "brier": 0.28943393383217425,
+    "log_loss": 0.8001254948446309,
+    "ece": 0.1668809467673837,
+    "average_precision": 0.5420783574473709
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 35834,
+      "n_trades": 26123,
+      "cumulative_profit": 334024.4020469814,
+      "cem": 12.786601923476683,
+      "enough_trades": true,
+      "mean_profit_per_signal": 9.321437797817195,
+      "profit_per_entry_notional": 0.0016898525916959233,
+      "profit_per_turnover": 0.0008424108552481122,
+      "win_rate": 0.5250162691880718,
+      "brier": 0.28943393383217425
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 35834,
+      "n_trades": 26123,
+      "cumulative_profit": -62485.685597369506,
+      "cem": -2.39197969595259,
+      "enough_trades": true,
+      "mean_profit_per_signal": -1.743754132872956,
+      "profit_per_entry_notional": -0.0003161194125444756,
+      "profit_per_turnover": -0.00015758914475188832,
+      "win_rate": 0.49726294835968304,
+      "brier": 0.28943393383217425
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 35834,
+      "n_trades": 26123,
+      "cumulative_profit": -458995.77324172005,
+      "cem": -17.57056131538185,
+      "enough_trades": true,
+      "mean_profit_per_signal": -12.808946063563099,
+      "profit_per_entry_notional": -0.0023220914167848728,
+      "profit_per_turnover": -0.0011575891447518879,
+      "win_rate": 0.4675956054051985,
+      "brier": 0.28943393383217425
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1w",
+   "split": "fold1",
+   "case": "cb-winsorized",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1w\\fold1\\cb-winsorized\\predictions.csv",
+   "rows": 35834,
+   "evaluated_rows": 35834,
+   "total_rows": 35834,
+   "evaluated_row_id_sha256": "cb66eac92de164dfe455c40789afdaa9fa8b515982bdd2f57d0e2a131a1b1026",
+   "prediction_sha256": "b97171953ee7113bdccc5c2e09c17798094d0e4a0bf33fc2e53c04055013308e",
+   "metrics": {
+    "roc_auc": 0.5074479399118136,
+    "accuracy": 0.5095998213986717,
+    "brier": 0.3092248060703789,
+    "log_loss": 0.8758873441117809,
+    "ece": 0.20118417737774721,
+    "average_precision": 0.5252433327096602
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 35834,
+      "n_trades": 26653,
+      "cumulative_profit": -2850237.375592423,
+      "cem": -106.93870767239797,
+      "enough_trades": true,
+      "mean_profit_per_signal": -79.54002834158685,
+      "profit_per_entry_notional": -0.010949117316118083,
+      "profit_per_turnover": -0.0054444152589779166,
+      "win_rate": 0.505459047761978,
+      "brier": 0.3092248060703789
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 35834,
+      "n_trades": 26653,
+      "cumulative_profit": -3373753.169302748,
+      "cem": -126.58061641476561,
+      "enough_trades": true,
+      "mean_profit_per_signal": -94.14949961775822,
+      "profit_per_entry_notional": -0.01296019046085348,
+      "profit_per_turnover": -0.006444415258977918,
+      "win_rate": 0.47919558773871607,
+      "brier": 0.3092248060703789
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 35834,
+      "n_trades": 26653,
+      "cumulative_profit": -3897268.9630130716,
+      "cem": -146.22252515713322,
+      "enough_trades": true,
+      "mean_profit_per_signal": -108.75897089392956,
+      "profit_per_entry_notional": -0.014971263605588873,
+      "profit_per_turnover": -0.0074444152589779175,
+      "win_rate": 0.45221926237196564,
+      "brier": 0.3092248060703789
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1w",
+   "split": "fold1",
+   "case": "cb-no-causal-decomposition",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1w\\fold1\\cb-no-causal-decomposition\\predictions.csv",
+   "rows": 35834,
+   "evaluated_rows": 35834,
+   "total_rows": 35834,
+   "evaluated_row_id_sha256": "cb66eac92de164dfe455c40789afdaa9fa8b515982bdd2f57d0e2a131a1b1026",
+   "prediction_sha256": "61a87b12b646194fdbed8b1e7142941835fe864012fd0c1fc9610f6097c95d30",
+   "metrics": {
+    "roc_auc": 0.5015175148927935,
+    "accuracy": 0.5053301333928671,
+    "brier": 0.3106879441053219,
+    "log_loss": 0.8717880845714315,
+    "ece": 0.20664883193175423,
+    "average_precision": 0.5183136195655709
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 35834,
+      "n_trades": 27137,
+      "cumulative_profit": -2889018.1318266992,
+      "cem": -106.46048317156279,
+      "enough_trades": true,
+      "mean_profit_per_signal": -80.62226186936148,
+      "profit_per_entry_notional": -0.010834404639808809,
+      "profit_per_turnover": -0.005390028954191199,
+      "win_rate": 0.5002395253712644,
+      "brier": 0.31068794410532186
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 35834,
+      "n_trades": 27137,
+      "cumulative_profit": -3425011.195385337,
+      "cem": -126.21185817832983,
+      "enough_trades": true,
+      "mean_profit_per_signal": -95.57992954694807,
+      "profit_per_entry_notional": -0.01284448746717176,
+      "profit_per_turnover": -0.0063900289541912,
+      "win_rate": 0.4743339352175996,
+      "brier": 0.31068794410532186
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 35834,
+      "n_trades": 27137,
+      "cumulative_profit": -3961004.258943974,
+      "cem": -145.96323318509687,
+      "enough_trades": true,
+      "mean_profit_per_signal": -110.53759722453464,
+      "profit_per_entry_notional": -0.014854570294534708,
+      "profit_per_turnover": -0.007390028954191199,
+      "win_rate": 0.4458856911228212,
+      "brier": 0.31068794410532186
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1w",
+   "split": "fold2",
+   "case": "baseline-reference-current-protocol",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1w\\fold2\\baseline-reference-current-protocol\\predictions.csv",
+   "rows": 48084,
+   "evaluated_rows": 48084,
+   "total_rows": 48084,
+   "evaluated_row_id_sha256": "1cd7bb07919e307e1c94e7b6a7a3593a3f0f3f6dde8895527f5c8d8dbfc2d7bb",
+   "prediction_sha256": "3304803a9e3e1cefa964ffadad61987457bcd1623156c8b1c750034cb2068b90",
+   "metrics": {
+    "roc_auc": 0.46159364702723477,
+    "accuracy": 0.4710090674652691,
+    "brier": 0.30815797221369196,
+    "log_loss": 0.8411410847925715,
+    "ece": 0.20174027219213056,
+    "average_precision": 0.4662482940251833
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 48084,
+      "n_trades": 32120,
+      "cumulative_profit": -6541681.630466903,
+      "cem": -203.6638116583718,
+      "enough_trades": true,
+      "mean_profit_per_signal": -136.04695180240626,
+      "profit_per_entry_notional": -0.021494521547067925,
+      "profit_per_turnover": -0.010837349387405007,
+      "win_rate": 0.4514632627646326,
+      "brier": 0.30815797221369196
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 48084,
+      "n_trades": 32120,
+      "cumulative_profit": -7145305.394601474,
+      "cem": -222.45658140104214,
+      "enough_trades": true,
+      "mean_profit_per_signal": -148.60047821731706,
+      "profit_per_entry_notional": -0.023477895966282324,
+      "profit_per_turnover": -0.011837349387405006,
+      "win_rate": 0.43443337484433375,
+      "brier": 0.30815797221369196
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 48084,
+      "n_trades": 32120,
+      "cumulative_profit": -7748929.158736045,
+      "cem": -241.24935114371246,
+      "enough_trades": true,
+      "mean_profit_per_signal": -161.15400463222787,
+      "profit_per_entry_notional": -0.02546127038549672,
+      "profit_per_turnover": -0.012837349387405007,
+      "win_rate": 0.41164383561643836,
+      "brier": 0.30815797221369196
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1w",
+   "split": "fold2",
+   "case": "catboost-current-default",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1w\\fold2\\catboost-current-default\\predictions.csv",
+   "rows": 48084,
+   "evaluated_rows": 48084,
+   "total_rows": 48084,
+   "evaluated_row_id_sha256": "1cd7bb07919e307e1c94e7b6a7a3593a3f0f3f6dde8895527f5c8d8dbfc2d7bb",
+   "prediction_sha256": "528eee735a04914e986cba29a12df051d760f00508f886933e0b5b5ad474bc37",
+   "metrics": {
+    "roc_auc": 0.48494901898312615,
+    "accuracy": 0.4849222194492971,
+    "brier": 0.30268692873986586,
+    "log_loss": 0.8297830618212895,
+    "ece": 0.19801563670045833,
+    "average_precision": 0.49056476030823176
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 48084,
+      "n_trades": 34316,
+      "cumulative_profit": -808783.3317619839,
+      "cem": -23.56869482929199,
+      "enough_trades": true,
+      "mean_profit_per_signal": -16.82021736465319,
+      "profit_per_entry_notional": -0.0022716900234585335,
+      "profit_per_turnover": -0.0011359040112660808,
+      "win_rate": 0.47651241403426975,
+      "brier": 0.30268692873986586
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 48084,
+      "n_trades": 34316,
+      "cumulative_profit": -1520800.6534197468,
+      "cem": -44.317538565676266,
+      "enough_trades": true,
+      "mean_profit_per_signal": -31.62799794983252,
+      "profit_per_entry_notional": -0.004271586142256902,
+      "profit_per_turnover": -0.002135904011266081,
+      "win_rate": 0.4606888914791934,
+      "brier": 0.30268692873986586
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 48084,
+      "n_trades": 34316,
+      "cumulative_profit": -2232817.975077509,
+      "cem": -65.06638230206052,
+      "enough_trades": true,
+      "mean_profit_per_signal": -46.435778535011835,
+      "profit_per_entry_notional": -0.0062714822610552695,
+      "profit_per_turnover": -0.0031359040112660806,
+      "win_rate": 0.4382795197575475,
+      "brier": 0.30268692873986586
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1w",
+   "split": "fold2",
+   "case": "lightgbm",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1w\\fold2\\lightgbm\\predictions.csv",
+   "rows": 48084,
+   "evaluated_rows": 48084,
+   "total_rows": 48084,
+   "evaluated_row_id_sha256": "1cd7bb07919e307e1c94e7b6a7a3593a3f0f3f6dde8895527f5c8d8dbfc2d7bb",
+   "prediction_sha256": "6d6ef34637dfdff11cbd24574289e5883e610c65b8464b1ff6c4f0f9ed64c453",
+   "metrics": {
+    "roc_auc": 0.4781207111378856,
+    "accuracy": 0.49107811330172196,
+    "brier": 0.3227734565811702,
+    "log_loss": 0.9215139420483707,
+    "ece": 0.2236054891318378,
+    "average_precision": 0.4792997381238713
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 48084,
+      "n_trades": 34409,
+      "cumulative_profit": -4290044.431065808,
+      "cem": -124.6779746887677,
+      "enough_trades": true,
+      "mean_profit_per_signal": -89.21979101293171,
+      "profit_per_entry_notional": -0.008864145696285118,
+      "profit_per_turnover": -0.004458180923278408,
+      "win_rate": 0.4802522595832486,
+      "brier": 0.3227734565811702
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 48084,
+      "n_trades": 34409,
+      "cumulative_profit": -5252330.283724979,
+      "cem": -152.6440839235368,
+      "enough_trades": true,
+      "mean_profit_per_signal": -109.23239089354003,
+      "profit_per_entry_notional": -0.010852433262184689,
+      "profit_per_turnover": -0.0054581809232784086,
+      "win_rate": 0.46438431805632246,
+      "brier": 0.3227734565811702
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 48084,
+      "n_trades": 34409,
+      "cumulative_profit": -6214616.136384148,
+      "cem": -180.61019315830592,
+      "enough_trades": true,
+      "mean_profit_per_signal": -129.24499077414833,
+      "profit_per_entry_notional": -0.012840720828084256,
+      "profit_per_turnover": -0.006458180923278408,
+      "win_rate": 0.4420355139643698,
+      "brier": 0.3227734565811702
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1w",
+   "split": "fold2",
+   "case": "xgboost-additional",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1w\\fold2\\xgboost-additional\\predictions.csv",
+   "rows": 48084,
+   "evaluated_rows": 48084,
+   "total_rows": 48084,
+   "evaluated_row_id_sha256": "1cd7bb07919e307e1c94e7b6a7a3593a3f0f3f6dde8895527f5c8d8dbfc2d7bb",
+   "prediction_sha256": "6581d6751c138e783a7de0830aa284cb95678cc354c156ca7587aab9021ef9ab",
+   "metrics": {
+    "roc_auc": 0.49807747958516024,
+    "accuracy": 0.5051160469178937,
+    "brier": 0.32174133767740365,
+    "log_loss": 0.934742663401966,
+    "ece": 0.22145760496874345,
+    "average_precision": 0.4907345021248586
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 48084,
+      "n_trades": 36043,
+      "cumulative_profit": -4337695.61288764,
+      "cem": -120.3477960460461,
+      "enough_trades": true,
+      "mean_profit_per_signal": -90.21078971981615,
+      "profit_per_entry_notional": -0.009677701097419993,
+      "profit_per_turnover": -0.00486664058786354,
+      "win_rate": 0.4978220458896318,
+      "brier": 0.32174133767740365
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 48084,
+      "n_trades": 36043,
+      "cumulative_profit": -5229007.706841119,
+      "cem": -145.07692774855363,
+      "enough_trades": true,
+      "mean_profit_per_signal": -108.747352691979,
+      "profit_per_entry_notional": -0.011666280472185063,
+      "profit_per_turnover": -0.005866640587863541,
+      "win_rate": 0.4814804539022834,
+      "brier": 0.32174133767740365
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 48084,
+      "n_trades": 36043,
+      "cumulative_profit": -6120319.800794595,
+      "cem": -169.8060594510611,
+      "enough_trades": true,
+      "mean_profit_per_signal": -127.28391566414182,
+      "profit_per_entry_notional": -0.013654859846950128,
+      "profit_per_turnover": -0.0068666405878635385,
+      "win_rate": 0.46067197514080405,
+      "brier": 0.32174133767740365
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1w",
+   "split": "fold2",
+   "case": "cb-price-only",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1w\\fold2\\cb-price-only\\predictions.csv",
+   "rows": 48084,
+   "evaluated_rows": 48084,
+   "total_rows": 48084,
+   "evaluated_row_id_sha256": "1cd7bb07919e307e1c94e7b6a7a3593a3f0f3f6dde8895527f5c8d8dbfc2d7bb",
+   "prediction_sha256": "9180a76942ec30e6f5b0062df609b02befd0f0eec0a557c5c0cedc49e0a0ca09",
+   "metrics": {
+    "roc_auc": 0.5123760519470877,
+    "accuracy": 0.4974835704184344,
+    "brier": 0.26599857143239275,
+    "log_loss": 0.7286961868062021,
+    "ece": 0.11760409246080127,
+    "average_precision": 0.48982699565018306
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 48084,
+      "n_trades": 25504,
+      "cumulative_profit": 1793297.8448825777,
+      "cem": 70.31437597563432,
+      "enough_trades": true,
+      "mean_profit_per_signal": 37.295105334052444,
+      "profit_per_entry_notional": 0.005942664782332537,
+      "profit_per_turnover": 0.0029797326917532694,
+      "win_rate": 0.5090574027603513,
+      "brier": 0.2659985714323928
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 48084,
+      "n_trades": 25504,
+      "cumulative_profit": 1191466.059821548,
+      "cem": 46.716831078322926,
+      "enough_trades": true,
+      "mean_profit_per_signal": 24.778846598068963,
+      "profit_per_entry_notional": 0.003948303073720385,
+      "profit_per_turnover": 0.00197973269175327,
+      "win_rate": 0.4907857590966123,
+      "brier": 0.2659985714323928
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 48084,
+      "n_trades": 25504,
+      "cumulative_profit": 589634.2747605185,
+      "cem": 23.119286181011546,
+      "enough_trades": true,
+      "mean_profit_per_signal": 12.262587862085486,
+      "profit_per_entry_notional": 0.0019539413651082347,
+      "profit_per_turnover": 0.0009797326917532704,
+      "win_rate": 0.46651505646173147,
+      "brier": 0.2659985714323928
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1w",
+   "split": "fold2",
+   "case": "cb-price-peer",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1w\\fold2\\cb-price-peer\\predictions.csv",
+   "rows": 48084,
+   "evaluated_rows": 48084,
+   "total_rows": 48084,
+   "evaluated_row_id_sha256": "1cd7bb07919e307e1c94e7b6a7a3593a3f0f3f6dde8895527f5c8d8dbfc2d7bb",
+   "prediction_sha256": "9f55649cfeb85fdfc254aae2eeaf9d307aa63a7d42e7d7c7849effa78de46d39",
+   "metrics": {
+    "roc_auc": 0.5344199644090992,
+    "accuracy": 0.5282422427418684,
+    "brier": 0.2761402413765212,
+    "log_loss": 0.7614532569434486,
+    "ece": 0.1361004888703585,
+    "average_precision": 0.5196225920793032
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 48084,
+      "n_trades": 32100,
+      "cumulative_profit": 2571654.9766554264,
+      "cem": 80.11386220110363,
+      "enough_trades": true,
+      "mean_profit_per_signal": 53.4825508829429,
+      "profit_per_entry_notional": 0.00721314776503453,
+      "profit_per_turnover": 0.003612002428875242,
+      "win_rate": 0.5245171339563863,
+      "brier": 0.2761402413765212
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 48084,
+      "n_trades": 32100,
+      "cumulative_profit": 1859680.1019717946,
+      "cem": 57.933959562984256,
+      "enough_trades": true,
+      "mean_profit_per_signal": 38.67565306488218,
+      "profit_per_entry_notional": 0.005216153602635625,
+      "profit_per_turnover": 0.002612002428875243,
+      "win_rate": 0.5085046728971963,
+      "brier": 0.2761402413765212
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 48084,
+      "n_trades": 32100,
+      "cumulative_profit": 1147705.2272881626,
+      "cem": 35.75405692486488,
+      "enough_trades": true,
+      "mean_profit_per_signal": 23.86875524682145,
+      "profit_per_entry_notional": 0.0032191594402367196,
+      "profit_per_turnover": 0.0016120024288752437,
+      "win_rate": 0.48623052959501556,
+      "brier": 0.2761402413765212
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1w",
+   "split": "fold2",
+   "case": "cb-price-peer-macro",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1w\\fold2\\cb-price-peer-macro\\predictions.csv",
+   "rows": 48084,
+   "evaluated_rows": 48084,
+   "total_rows": 48084,
+   "evaluated_row_id_sha256": "1cd7bb07919e307e1c94e7b6a7a3593a3f0f3f6dde8895527f5c8d8dbfc2d7bb",
+   "prediction_sha256": "f1fe4bdfc90c119b77098af95ca06fedcd9f0f83f292fbd04930f03d713b3251",
+   "metrics": {
+    "roc_auc": 0.4654269421933629,
+    "accuracy": 0.4699900174694285,
+    "brier": 0.31785288557770996,
+    "log_loss": 0.8675350447224096,
+    "ece": 0.2243758090481078,
+    "average_precision": 0.4691615901368378
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 48084,
+      "n_trades": 35608,
+      "cumulative_profit": -6495589.913131513,
+      "cem": -182.41939769522335,
+      "enough_trades": true,
+      "mean_profit_per_signal": -135.08838518283656,
+      "profit_per_entry_notional": -0.01785660679760763,
+      "profit_per_turnover": -0.00898008386690184,
+      "win_rate": 0.45383059986519886,
+      "brier": 0.3178528855777099
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 48084,
+      "n_trades": 35608,
+      "cumulative_profit": -7218922.79168875,
+      "cem": -202.73317208741713,
+      "enough_trades": true,
+      "mean_profit_per_signal": -150.13149471110452,
+      "profit_per_entry_notional": -0.01984507450707104,
+      "profit_per_turnover": -0.009980083866901841,
+      "win_rate": 0.43661536733318357,
+      "brier": 0.3178528855777099
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 48084,
+      "n_trades": 35608,
+      "cumulative_profit": -7942255.670245986,
+      "cem": -223.04694647961094,
+      "enough_trades": true,
+      "mean_profit_per_signal": -165.17460423937248,
+      "profit_per_entry_notional": -0.021833542216534448,
+      "profit_per_turnover": -0.01098008386690184,
+      "win_rate": 0.41451359245113456,
+      "brier": 0.3178528855777099
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1w",
+   "split": "fold2",
+   "case": "cb-winsorized",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1w\\fold2\\cb-winsorized\\predictions.csv",
+   "rows": 48084,
+   "evaluated_rows": 48084,
+   "total_rows": 48084,
+   "evaluated_row_id_sha256": "1cd7bb07919e307e1c94e7b6a7a3593a3f0f3f6dde8895527f5c8d8dbfc2d7bb",
+   "prediction_sha256": "7c16e1c3ca475b2959076fbc65d155cad5a39ac35871bcd82410b09fc640999f",
+   "metrics": {
+    "roc_auc": 0.46180062649019216,
+    "accuracy": 0.4735254970468347,
+    "brier": 0.3201000290444245,
+    "log_loss": 0.8826513102657116,
+    "ece": 0.22498863258918325,
+    "average_precision": 0.47047696044162807
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 48084,
+      "n_trades": 35161,
+      "cumulative_profit": -5634262.295466898,
+      "cem": -160.24181039978663,
+      "enough_trades": true,
+      "mean_profit_per_signal": -117.1754075257237,
+      "profit_per_entry_notional": -0.013671401283141362,
+      "profit_per_turnover": -0.006869182752965124,
+      "win_rate": 0.45795057023406616,
+      "brier": 0.3201000290444245
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 48084,
+      "n_trades": 35161,
+      "cumulative_profit": -6454485.384310304,
+      "cem": -183.56944865931868,
+      "enough_trades": true,
+      "mean_profit_per_signal": -134.23353681703486,
+      "profit_per_entry_notional": -0.015661652783909782,
+      "profit_per_turnover": -0.007869182752965125,
+      "win_rate": 0.442222917436933,
+      "brier": 0.3201000290444245
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 48084,
+      "n_trades": 35161,
+      "cumulative_profit": -7274708.473153709,
+      "cem": -206.8970869188507,
+      "enough_trades": true,
+      "mean_profit_per_signal": -151.29166610834602,
+      "profit_per_entry_notional": -0.017651904284678197,
+      "profit_per_turnover": -0.008869182752965126,
+      "win_rate": 0.41998236682688206,
+      "brier": 0.3201000290444245
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1w",
+   "split": "fold2",
+   "case": "cb-no-causal-decomposition",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1w\\fold2\\cb-no-causal-decomposition\\predictions.csv",
+   "rows": 48084,
+   "evaluated_rows": 48084,
+   "total_rows": 48084,
+   "evaluated_row_id_sha256": "1cd7bb07919e307e1c94e7b6a7a3593a3f0f3f6dde8895527f5c8d8dbfc2d7bb",
+   "prediction_sha256": "fd5904e319840babb5ada27ea9496bb2c5084db3b33932a86f7c2926973e7086",
+   "metrics": {
+    "roc_auc": 0.46599085518667227,
+    "accuracy": 0.4738582480658847,
+    "brier": 0.3264056125260481,
+    "log_loss": 0.9067309086077892,
+    "ece": 0.23680987094660494,
+    "average_precision": 0.47925401785203864
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 48084,
+      "n_trades": 36543,
+      "cumulative_profit": -5616597.85422168,
+      "cem": -153.6983240079271,
+      "enough_trades": true,
+      "mean_profit_per_signal": -116.80804122414276,
+      "profit_per_entry_notional": -0.013710435455110935,
+      "profit_per_turnover": -0.006872402703921102,
+      "win_rate": 0.46578003995293216,
+      "brier": 0.3264056125260481
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 48084,
+      "n_trades": 36543,
+      "cumulative_profit": -6433866.296744278,
+      "cem": -176.06289294103598,
+      "enough_trades": true,
+      "mean_profit_per_signal": -133.80472291706758,
+      "profit_per_entry_notional": -0.01570543429988008,
+      "profit_per_turnover": -0.007872402703921103,
+      "win_rate": 0.4483211558985305,
+      "brier": 0.3264056125260481
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 48084,
+      "n_trades": 36543,
+      "cumulative_profit": -7251134.739266874,
+      "cem": -198.42746187414483,
+      "enough_trades": true,
+      "mean_profit_per_signal": -150.8014046099924,
+      "profit_per_entry_notional": -0.017700433144649225,
+      "profit_per_turnover": -0.008872402703921103,
+      "win_rate": 0.4241852064690912,
+      "brier": 0.3264056125260481
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": null
+  },
+  {
+   "horizon": "1w",
+   "split": "val",
+   "case": "baseline-reference-current-protocol",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1w\\val\\baseline-reference-current-protocol\\predictions.csv",
+   "rows": 62681,
+   "evaluated_rows": 62681,
+   "total_rows": 62681,
+   "evaluated_row_id_sha256": "8295c28302d701e18fddc5556fab611002b708e576782e1bd40fa761d10a141e",
+   "prediction_sha256": "2ab6855e7de64ab694c947b2e97f259c0865a62962501bad9df4e317202a474e",
+   "metrics": {
+    "roc_auc": 0.5031754535432758,
+    "accuracy": 0.49978462372967886,
+    "brier": 0.27476841774744404,
+    "log_loss": 0.7522332696605454,
+    "ece": 0.1294499977430019,
+    "average_precision": 0.5009432969551881
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 62681,
+      "n_trades": 33753,
+      "cumulative_profit": 3117196.5191243766,
+      "cem": 92.35316917383274,
+      "enough_trades": true,
+      "mean_profit_per_signal": 49.73112297385774,
+      "profit_per_entry_notional": 0.009921575715963684,
+      "profit_per_turnover": 0.004972230163554898,
+      "win_rate": 0.49820756673480876,
+      "brier": 0.27476841774744404
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 62681,
+      "n_trades": 33753,
+      "cumulative_profit": 2490275.3154414534,
+      "cem": 73.77937710548554,
+      "enough_trades": true,
+      "mean_profit_per_signal": 39.729348852785584,
+      "profit_per_entry_notional": 0.007926178200240027,
+      "profit_per_turnover": 0.003972230163554899,
+      "win_rate": 0.4806091310402038,
+      "brier": 0.27476841774744404
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 62681,
+      "n_trades": 33753,
+      "cumulative_profit": 1863354.1117585297,
+      "cem": 55.20558503713832,
+      "enough_trades": true,
+      "mean_profit_per_signal": 29.727574731713432,
+      "profit_per_entry_notional": 0.005930780684516367,
+      "profit_per_turnover": 0.0029722301635548985,
+      "win_rate": 0.4633365923029064,
+      "brier": 0.27476841774744404
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": 0.0
+  },
+  {
+   "horizon": "1w",
+   "split": "val",
+   "case": "catboost-current-default",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1w\\val\\catboost-current-default\\predictions.csv",
+   "rows": 62681,
+   "evaluated_rows": 62681,
+   "total_rows": 62681,
+   "evaluated_row_id_sha256": "8295c28302d701e18fddc5556fab611002b708e576782e1bd40fa761d10a141e",
+   "prediction_sha256": "734d36e920736333527b4f2b3a0b9019a3c8637643720e7c991979fad99428b9",
+   "metrics": {
+    "roc_auc": 0.5444952468817831,
+    "accuracy": 0.5386799827698984,
+    "brier": 0.27055535415198617,
+    "log_loss": 0.7491675592547168,
+    "ece": 0.10985231680027836,
+    "average_precision": 0.5475654642488721
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 62681,
+      "n_trades": 36722,
+      "cumulative_profit": 4955970.693319225,
+      "cem": 134.9591714318181,
+      "enough_trades": true,
+      "mean_profit_per_signal": 79.06655435170507,
+      "profit_per_entry_notional": 0.01167998364160156,
+      "profit_per_turnover": 0.005860855299954015,
+      "win_rate": 0.5443058656935896,
+      "brier": 0.27055535415198617
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 62681,
+      "n_trades": 36722,
+      "cumulative_profit": 4110365.326921916,
+      "cem": 111.93195705358957,
+      "enough_trades": true,
+      "mean_profit_per_signal": 65.5759373162827,
+      "profit_per_entry_notional": 0.009687103243804809,
+      "profit_per_turnover": 0.0048608552999540155,
+      "win_rate": 0.5259789771798922,
+      "brier": 0.27055535415198617
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 62681,
+      "n_trades": 36722,
+      "cumulative_profit": 3264759.960524607,
+      "cem": 88.904742675361,
+      "enough_trades": true,
+      "mean_profit_per_signal": 52.08532028086034,
+      "profit_per_entry_notional": 0.007694222846008056,
+      "profit_per_turnover": 0.003860855299954015,
+      "win_rate": 0.507161919285442,
+      "brier": 0.27055535415198617
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": 0.04131979333850733
+  },
+  {
+   "horizon": "1w",
+   "split": "val",
+   "case": "lightgbm",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1w\\val\\lightgbm\\predictions.csv",
+   "rows": 62681,
+   "evaluated_rows": 62681,
+   "total_rows": 62681,
+   "evaluated_row_id_sha256": "8295c28302d701e18fddc5556fab611002b708e576782e1bd40fa761d10a141e",
+   "prediction_sha256": "af6e798fada168a5c035153087e67086f9d2f355bda1bd3ffffc9fc61f11558f",
+   "metrics": {
+    "roc_auc": 0.5357778117304646,
+    "accuracy": 0.5197587785772403,
+    "brier": 0.2918391578269297,
+    "log_loss": 0.8136304619385849,
+    "ece": 0.18345500209341556,
+    "average_precision": 0.5398033140610137
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 62681,
+      "n_trades": 45848,
+      "cumulative_profit": 6304202.521431301,
+      "cem": 137.50223611567137,
+      "enough_trades": true,
+      "mean_profit_per_signal": 100.5759723270417,
+      "profit_per_entry_notional": 0.010771112336851631,
+      "profit_per_turnover": 0.005394916966233427,
+      "win_rate": 0.5272421915896004,
+      "brier": 0.2918391578269297
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 62681,
+      "n_trades": 45848,
+      "cumulative_profit": 5135657.655794062,
+      "cem": 112.0148677323779,
+      "enough_trades": true,
+      "mean_profit_per_signal": 81.9332438186063,
+      "profit_per_entry_notional": 0.008774582565537708,
+      "profit_per_turnover": 0.004394916966233427,
+      "win_rate": 0.5101203978363288,
+      "brier": 0.2918391578269297
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 62681,
+      "n_trades": 45848,
+      "cumulative_profit": 3967112.790156823,
+      "cem": 86.52749934908444,
+      "enough_trades": true,
+      "mean_profit_per_signal": 63.29051531017092,
+      "profit_per_entry_notional": 0.0067780527942237845,
+      "profit_per_turnover": 0.003394916966233427,
+      "win_rate": 0.4921043447914849,
+      "brier": 0.2918391578269297
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": 0.03260235818718882
+  },
+  {
+   "horizon": "1w",
+   "split": "val",
+   "case": "xgboost-additional",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1w\\val\\xgboost-additional\\predictions.csv",
+   "rows": 62681,
+   "evaluated_rows": 62681,
+   "total_rows": 62681,
+   "evaluated_row_id_sha256": "8295c28302d701e18fddc5556fab611002b708e576782e1bd40fa761d10a141e",
+   "prediction_sha256": "bae3b4753d831865af756a2a0dcafe6786b71d3047e71a2ca3744ded2198c1c1",
+   "metrics": {
+    "roc_auc": 0.5247064504457482,
+    "accuracy": 0.5152917151928016,
+    "brier": 0.2988682813408641,
+    "log_loss": 0.8373978957969422,
+    "ece": 0.1921903450684906,
+    "average_precision": 0.5296279460437017
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 62681,
+      "n_trades": 46055,
+      "cumulative_profit": 5107170.855994858,
+      "cem": 110.89286409716334,
+      "enough_trades": true,
+      "mean_profit_per_signal": 81.47877117459609,
+      "profit_per_entry_notional": 0.008397419160178325,
+      "profit_per_turnover": 0.004206491680059995,
+      "win_rate": 0.5174465313212463,
+      "brier": 0.29886828134086413
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 62681,
+      "n_trades": 46055,
+      "cumulative_profit": 3893054.379738802,
+      "cem": 84.53054781758337,
+      "enough_trades": true,
+      "mean_profit_per_signal": 62.10900240485637,
+      "profit_per_entry_notional": 0.006401119203141787,
+      "profit_per_turnover": 0.003206491680059995,
+      "win_rate": 0.5002714146129628,
+      "brier": 0.29886828134086413
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 62681,
+      "n_trades": 46055,
+      "cumulative_profit": 2678937.9034827454,
+      "cem": 58.168231538003376,
+      "enough_trades": true,
+      "mean_profit_per_signal": 42.739233635116626,
+      "profit_per_entry_notional": 0.004404819246105247,
+      "profit_per_turnover": 0.0022064916800599945,
+      "win_rate": 0.4817717945934209,
+      "brier": 0.29886828134086413
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": 0.0215309969024724
+  },
+  {
+   "horizon": "1w",
+   "split": "val",
+   "case": "cb-price-only",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1w\\val\\cb-price-only\\predictions.csv",
+   "rows": 62681,
+   "evaluated_rows": 62681,
+   "total_rows": 62681,
+   "evaluated_row_id_sha256": "8295c28302d701e18fddc5556fab611002b708e576782e1bd40fa761d10a141e",
+   "prediction_sha256": "d425dd7d915a50b0607c4d86fc51db72f76f322521ba567de72e2d202489f8ea",
+   "metrics": {
+    "roc_auc": 0.5329381003353619,
+    "accuracy": 0.5267465420143265,
+    "brier": 0.2515128184430084,
+    "log_loss": 0.6966721845242599,
+    "ece": 0.029113894296033005,
+    "average_precision": 0.5215755941410989
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 62681,
+      "n_trades": 9256,
+      "cumulative_profit": 3557324.657101323,
+      "cem": 384.3263458406788,
+      "enough_trades": true,
+      "mean_profit_per_signal": 56.75283829392197,
+      "profit_per_entry_notional": 0.021944967488844464,
+      "profit_per_turnover": 0.011083865266089265,
+      "win_rate": 0.5393258426966292,
+      "brier": 0.2515128184430084
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 62681,
+      "n_trades": 9256,
+      "cumulative_profit": 3236378.4373755343,
+      "cem": 349.65194872250805,
+      "enough_trades": true,
+      "mean_profit_per_signal": 51.632527199239554,
+      "profit_per_entry_notional": 0.01996506544546756,
+      "profit_per_turnover": 0.010083865266089266,
+      "win_rate": 0.5226879861711322,
+      "brier": 0.2515128184430084
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 62681,
+      "n_trades": 9256,
+      "cumulative_profit": 2915432.2176497458,
+      "cem": 314.9775516043373,
+      "enough_trades": true,
+      "mean_profit_per_signal": 46.51221610455713,
+      "profit_per_entry_notional": 0.017985163402090654,
+      "profit_per_turnover": 0.009083865266089267,
+      "win_rate": 0.5057260155574762,
+      "brier": 0.2515128184430084
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": 0.029762646792086178
+  },
+  {
+   "horizon": "1w",
+   "split": "val",
+   "case": "cb-price-peer",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1w\\val\\cb-price-peer\\predictions.csv",
+   "rows": 62681,
+   "evaluated_rows": 62681,
+   "total_rows": 62681,
+   "evaluated_row_id_sha256": "8295c28302d701e18fddc5556fab611002b708e576782e1bd40fa761d10a141e",
+   "prediction_sha256": "8fb475d910acf21c077d631eff5602b1e71138fe9e41acf4939b08a71d872a8c",
+   "metrics": {
+    "roc_auc": 0.5287948185647698,
+    "accuracy": 0.5136325202214387,
+    "brier": 0.2701495000331191,
+    "log_loss": 0.7414163435437686,
+    "ece": 0.13112908927879077,
+    "average_precision": 0.5275348663953396
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 62681,
+      "n_trades": 39728,
+      "cumulative_profit": 5255458.365769532,
+      "cem": 132.28600397124274,
+      "enough_trades": true,
+      "mean_profit_per_signal": 83.84452012203909,
+      "profit_per_entry_notional": 0.010766720624323973,
+      "profit_per_turnover": 0.005403973010012307,
+      "win_rate": 0.5228050745066452,
+      "brier": 0.2701495000331191
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 62681,
+      "n_trades": 39728,
+      "cumulative_profit": 4282940.85762647,
+      "cem": 107.80660636393651,
+      "enough_trades": true,
+      "mean_profit_per_signal": 68.32917243864121,
+      "profit_per_entry_notional": 0.008774349344087056,
+      "profit_per_turnover": 0.004403973010012307,
+      "win_rate": 0.504102899718083,
+      "brier": 0.2701495000331191
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 62681,
+      "n_trades": 39728,
+      "cumulative_profit": 3310423.3494834076,
+      "cem": 83.32720875663027,
+      "enough_trades": true,
+      "mean_profit_per_signal": 52.81382475524334,
+      "profit_per_entry_notional": 0.006781978063850137,
+      "profit_per_turnover": 0.003403973010012307,
+      "win_rate": 0.4844442207007652,
+      "brier": 0.2701495000331191
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": 0.02561936502149409
+  },
+  {
+   "horizon": "1w",
+   "split": "val",
+   "case": "cb-price-peer-macro",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1w\\val\\cb-price-peer-macro\\predictions.csv",
+   "rows": 62681,
+   "evaluated_rows": 62681,
+   "total_rows": 62681,
+   "evaluated_row_id_sha256": "8295c28302d701e18fddc5556fab611002b708e576782e1bd40fa761d10a141e",
+   "prediction_sha256": "af62842b3d6ab11146202131b0a140f30cc577aac6ffae5fc3420fd75731e01c",
+   "metrics": {
+    "roc_auc": 0.5021188166740627,
+    "accuracy": 0.4897975463058981,
+    "brier": 0.27898027322299934,
+    "log_loss": 0.7611958679357008,
+    "ece": 0.15332666117820246,
+    "average_precision": 0.50332532633681
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 62681,
+      "n_trades": 38432,
+      "cumulative_profit": 3161615.110340327,
+      "cem": 82.2651725213449,
+      "enough_trades": true,
+      "mean_profit_per_signal": 50.43976819674745,
+      "profit_per_entry_notional": 0.009160479999199615,
+      "profit_per_turnover": 0.004590790599131998,
+      "win_rate": 0.4919077851790175,
+      "brier": 0.27898027322299934
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 62681,
+      "n_trades": 38432,
+      "cumulative_profit": 2472928.6973860725,
+      "cem": 64.34556352482495,
+      "enough_trades": true,
+      "mean_profit_per_signal": 39.45260441578903,
+      "profit_per_entry_notional": 0.007165076418619913,
+      "profit_per_turnover": 0.0035907905991319974,
+      "win_rate": 0.4753070358034971,
+      "brier": 0.27898027322299934
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 62681,
+      "n_trades": 38432,
+      "cumulative_profit": 1784242.2844318172,
+      "cem": 46.425954528304985,
+      "enough_trades": true,
+      "mean_profit_per_signal": 28.465440634830607,
+      "profit_per_entry_notional": 0.00516967283804021,
+      "profit_per_turnover": 0.0025907905991319957,
+      "win_rate": 0.4561042880932556,
+      "brier": 0.27898027322299934
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": -0.00105663686921309
+  },
+  {
+   "horizon": "1w",
+   "split": "val",
+   "case": "cb-winsorized",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1w\\val\\cb-winsorized\\predictions.csv",
+   "rows": 62681,
+   "evaluated_rows": 62681,
+   "total_rows": 62681,
+   "evaluated_row_id_sha256": "8295c28302d701e18fddc5556fab611002b708e576782e1bd40fa761d10a141e",
+   "prediction_sha256": "29433bf97e88819ef569d9f35a9a55e60e8fcb170c20b0d433541eef1ecabd08",
+   "metrics": {
+    "roc_auc": 0.5268119066493072,
+    "accuracy": 0.5148609626521593,
+    "brier": 0.27998149357195556,
+    "log_loss": 0.770053920188549,
+    "ece": 0.15296219645419468,
+    "average_precision": 0.5293053512863737
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 62681,
+      "n_trades": 41527,
+      "cumulative_profit": 4433812.586602026,
+      "cem": 106.76939308406641,
+      "enough_trades": true,
+      "mean_profit_per_signal": 70.73614949668999,
+      "profit_per_entry_notional": 0.009311316925135892,
+      "profit_per_turnover": 0.0046650832256649325,
+      "win_rate": 0.5219977364124545,
+      "brier": 0.27998149357195556
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 62681,
+      "n_trades": 41527,
+      "cumulative_profit": 3483387.4018573184,
+      "cem": 83.88247168967945,
+      "enough_trades": true,
+      "mean_profit_per_signal": 55.573258273756295,
+      "profit_per_entry_notional": 0.007315357480316187,
+      "profit_per_turnover": 0.0036650832256649316,
+      "win_rate": 0.5041057625159535,
+      "brier": 0.27998149357195556
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 62681,
+      "n_trades": 41527,
+      "cumulative_profit": 2532962.217112612,
+      "cem": 60.99555029529251,
+      "enough_trades": true,
+      "mean_profit_per_signal": 40.41036705082261,
+      "profit_per_entry_notional": 0.005319398035496484,
+      "profit_per_turnover": 0.002665083225664932,
+      "win_rate": 0.4847207840681966,
+      "brier": 0.27998149357195556
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": 0.023636453106031463
+  },
+  {
+   "horizon": "1w",
+   "split": "val",
+   "case": "cb-no-causal-decomposition",
+   "artifact": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1w\\val\\cb-no-causal-decomposition\\predictions.csv",
+   "rows": 62681,
+   "evaluated_rows": 62681,
+   "total_rows": 62681,
+   "evaluated_row_id_sha256": "8295c28302d701e18fddc5556fab611002b708e576782e1bd40fa761d10a141e",
+   "prediction_sha256": "9fe9a258176cbc146ec217f70a471c2162bbd5daa699c146ba6d44a5f5e02c25",
+   "metrics": {
+    "roc_auc": 0.5478986205624747,
+    "accuracy": 0.5380418308578357,
+    "brier": 0.2741811886612244,
+    "log_loss": 0.7582584073268026,
+    "ece": 0.12835591733055307,
+    "average_precision": 0.5479035686875597
+   },
+   "economics": [
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+     },
+     "metrics": {
+      "n_signals": 62681,
+      "n_trades": 40690,
+      "cumulative_profit": 4802688.578605202,
+      "cem": 118.03117666761372,
+      "enough_trades": true,
+      "mean_profit_per_signal": 76.621122486961,
+      "profit_per_entry_notional": 0.009905450917711516,
+      "profit_per_turnover": 0.004968367949098691,
+      "win_rate": 0.5410174490046694,
+      "brier": 0.27418118866122443
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+     },
+     "metrics": {
+      "n_signals": 62681,
+      "n_trades": 40690,
+      "cumulative_profit": 3836035.4184912336,
+      "cem": 94.27464778793889,
+      "enough_trades": true,
+      "mean_profit_per_signal": 61.1993334262573,
+      "profit_per_entry_notional": 0.007911747750153552,
+      "profit_per_turnover": 0.00396836794909869,
+      "win_rate": 0.5228557385106906,
+      "brier": 0.27418118866122443
+     }
+    },
+    {
+     "policy": {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+     },
+     "metrics": {
+      "n_signals": 62681,
+      "n_trades": 40690,
+      "cumulative_profit": 2869382.2583772666,
+      "cem": 70.51811890826411,
+      "enough_trades": true,
+      "mean_profit_per_signal": 45.777544365553624,
+      "profit_per_entry_notional": 0.0059180445825955915,
+      "profit_per_turnover": 0.0029683679490986907,
+      "win_rate": 0.5035635291226346,
+      "brier": 0.27418118866122443
+     }
+    }
+   ],
+   "val_roc_auc_delta_vs_baseline": 0.044723167019198984
+  }
+ ],
+ "results": [],
+ "failures": [],
+ "missing_cases": [],
+ "complete_fixed_run": true,
+ "selection": "fixed-run validation ranking only; no HPO/champion claim",
+ "training_performed": true
+}
