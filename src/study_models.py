@@ -77,8 +77,10 @@ def logistic_fit(x, y, weights, params):
     solver = params.get('solver') or ('saga' if 0 < ratio < 1 else 'liblinear')
     if solver == 'saga' and 'tol' not in params:
         params = {**params, 'tol': 1e-3}
+    # liblinear counts full coordinate sweeps; sklearn's own default is 100, so 5000 is not sane there.
+    default_iter = 1000 if solver == 'liblinear' else 5000
     settings = {'solver': solver, 'C': float(params.get('C', 1)),
-                'max_iter': int(params.get('max_iter', 5000)), 'tol': float(params.get('tol', 1e-4)),
+                'max_iter': int(params.get('max_iter', default_iter)), 'tol': float(params.get('tol', 1e-4)),
                 'random_state': int(params.get('seed', 42))}
     if ratio > 0:
         settings['l1_ratio'] = ratio
