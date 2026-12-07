@@ -1,0 +1,83 @@
+{
+  "rows": 62681,
+  "evaluated_rows": 62681,
+  "total_rows": 62681,
+  "evaluated_row_id_sha256": "8295c28302d701e18fddc5556fab611002b708e576782e1bd40fa761d10a141e",
+  "prediction_sha256": "c2258e8513d35e2bc4ef4cee772004f47385b0b9840456ee77f7c80c5189f275",
+  "metrics": {
+    "roc_auc": 0.5451666894330225,
+    "accuracy": 0.5272570635439766,
+    "brier": 0.24797787747016142,
+    "log_loss": 0.689056935904038,
+    "ece": 0.012353910152789551,
+    "average_precision": 0.5406376763833355
+  },
+  "economics": [
+    {
+      "policy": {
+        "threshold": 0.6,
+        "max_shares": 100,
+        "sizing": "confidence",
+        "allow_short": true,
+        "commission_bps": 0,
+        "slippage_bps": 0
+      },
+      "metrics": {
+        "n_signals": 62681,
+        "n_trades": 1732,
+        "cumulative_profit": 702809.3692181276,
+        "cem": 405.7790815347157,
+        "enough_trades": true,
+        "mean_profit_per_signal": 11.212478569552617,
+        "profit_per_entry_notional": 0.026298243079064088,
+        "profit_per_turnover": 0.013298810465996147,
+        "win_rate": 0.6558891454965358,
+        "brier": 0.24797787747016142
+      }
+    },
+    {
+      "policy": {
+        "threshold": 0.6,
+        "max_shares": 100,
+        "sizing": "confidence",
+        "allow_short": true,
+        "commission_bps": 5,
+        "slippage_bps": 5
+      },
+      "metrics": {
+        "n_signals": 62681,
+        "n_trades": 1732,
+        "cumulative_profit": 649961.8328903373,
+        "cem": 375.2666471653218,
+        "enough_trades": true,
+        "mean_profit_per_signal": 10.369359660668103,
+        "profit_per_entry_notional": 0.024320754705475612,
+        "profit_per_turnover": 0.012298810465996146,
+        "win_rate": 0.6385681293302541,
+        "brier": 0.24797787747016142
+      }
+    },
+    {
+      "policy": {
+        "threshold": 0.6,
+        "max_shares": 100,
+        "sizing": "confidence",
+        "allow_short": true,
+        "commission_bps": 10,
+        "slippage_bps": 10
+      },
+      "metrics": {
+        "n_signals": 62681,
+        "n_trades": 1732,
+        "cumulative_profit": 597114.2965625471,
+        "cem": 344.7542127959279,
+        "enough_trades": true,
+        "mean_profit_per_signal": 9.526240751783588,
+        "profit_per_entry_notional": 0.022343266331887136,
+        "profit_per_turnover": 0.011298810465996146,
+        "win_rate": 0.6148960739030023,
+        "brier": 0.24797787747016142
+      }
+    }
+  ]
+}
