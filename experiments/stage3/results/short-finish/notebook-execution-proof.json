@@ -1,0 +1,16 @@
+{
+  "host": "DESKTOP-MD09P0K",
+  "executable": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\.venv\\Scripts\\python.exe",
+  "prefix": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\.venv",
+  "source": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\snapshots\\20261207T151133Z-short-finish-published-consumer\\stage3_model_selection.ipynb",
+  "source_sha256": "8c8fb5bfefd768c7e4fdfc966a40652329398f255197de38d6eae37aa4863069",
+  "summary_sha256": "e51b835bbd8ffae8652f9022497f8e7579402dec8317e4801c08614315c6bcf3",
+  "executed_notebook": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\short-finish-20261207T151133Z\\short-finish-executed.ipynb",
+  "executed_sha256": "a6b6ee4c849a4f2f2ca56f6a24df02cfd1680fe67ac8a024386105c3d13d4dc6",
+  "cells": 12,
+  "executed_code_cells": 6,
+  "errors": 0,
+  "new_model_fits": 0,
+  "data": "real consolidated final validation plus saved descriptive competitors",
+  "scope": "short-finish; not full original research completion"
+}

@@ -1,0 +1,1 @@
+`short-finish-portable-weights.zip` contains 11 native model/preprocessing bundles, finalist raw/Platt/isotonic maps and inference source; `manifest.json` binds their relative paths, seed provenance and actual composed reload checks. No dataset or prediction CSV is included.

@@ -1,0 +1,28 @@
+{
+  "stocks": 11,
+  "test_rows_materialized": 0,
+  "horizons": {
+    "1d": {
+      "rows": 63698,
+      "counts": {
+        "partition_rows": 67431,
+        "invalid_or_unmatured": 173,
+        "graph_warmup": 2816,
+        "stat_warmup": 744,
+        "common_rows": 63698
+      },
+      "cohort_row_ids_sha256": "4423421b91f9fe11f9c1c778fa42ea1c025aa6defe84e56a83644f2df9dcb073"
+    },
+    "1w": {
+      "rows": 62681,
+      "counts": {
+        "partition_rows": 67431,
+        "invalid_or_unmatured": 1190,
+        "graph_warmup": 2816,
+        "stat_warmup": 744,
+        "common_rows": 62681
+      },
+      "cohort_row_ids_sha256": "59bcb62d4a0d1bff882c93a4de3bbbdc7c4ff7b5aca97d2909d9be467c47aa2b"
+    }
+  }
+}

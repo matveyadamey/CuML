@@ -1,0 +1,28 @@
+{
+  "selection": [
+    {
+      "horizon": "1d",
+      "case": "selected-sgd-1d--logistic-regularized-sgd",
+      "role": "primary-seed42-ROC-winner"
+    },
+    {
+      "horizon": "1d",
+      "case": "linear5--logistic-temporal-smooth",
+      "role": "descriptive-5plus5-CEM-counterpart-not-portfolio-champion"
+    },
+    {
+      "horizon": "1w",
+      "case": "gpu_core--cb-no-causal-decomposition",
+      "role": "primary-seed42-ROC-winner"
+    },
+    {
+      "horizon": "1w",
+      "case": "linear5--logistic-temporal-smooth",
+      "role": "descriptive-5plus5-CEM-counterpart-not-portfolio-champion"
+    }
+  ],
+  "ROC_rule": "primaryseed42 ROC; existing1e-6 tolerance/complexity/registry tie rule",
+  "economic_rule": "descriptive highest observed CEM at predeclared5+5bps with enough_trades; not portfolio champion",
+  "descriptive_fixed_cases": 80,
+  "duplicate_predictions_not_summed": []
+}

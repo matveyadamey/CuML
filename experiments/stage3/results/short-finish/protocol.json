@@ -1,0 +1,107 @@
+{
+  "version": "stage3-partition-local-cold64-v2",
+  "data_sha256": "72cab430f29f84957faeec038c6138891a07eb30b11443437608cc7c74269534",
+  "config_sha256": "e06367c9af3570088cca53550ac8462afc283538c6e5f8c03c21d065eb674ff5",
+  "cohorts": {
+    "1d": {
+      "fold0": {
+        "partition_rows": 29723,
+        "invalid_or_unmatured": 264,
+        "graph_warmup": 1944,
+        "stat_warmup": 45,
+        "common_rows": 27470,
+        "start": "2017-01-01",
+        "end": "2019-01-01",
+        "cohort_sha256": "85932d0e1f639e0a0b0eff034cc61cb31ebeaa96c615d92947c9a1bcc449fcc3",
+        "train_rows": 47821,
+        "full_baseline_rows": 29459
+      },
+      "fold1": {
+        "partition_rows": 40131,
+        "invalid_or_unmatured": 201,
+        "graph_warmup": 2260,
+        "stat_warmup": 966,
+        "common_rows": 36704,
+        "start": "2019-01-01",
+        "end": "2021-01-01",
+        "cohort_sha256": "bc8698dff30537468ad38e97850b2a20f20be6a80c3f7e26490fbf74463f7624",
+        "train_rows": 77340,
+        "full_baseline_rows": 39930
+      },
+      "fold2": {
+        "partition_rows": 53660,
+        "invalid_or_unmatured": 320,
+        "graph_warmup": 2553,
+        "stat_warmup": 744,
+        "common_rows": 50043,
+        "start": "2021-01-01",
+        "end": "2023-01-01",
+        "cohort_sha256": "89dc58c7abbe58501c210bfdae77fe4ce4978f063db14d740002281f658be61e",
+        "train_rows": 117322,
+        "full_baseline_rows": 53340
+      },
+      "val": {
+        "partition_rows": 67431,
+        "invalid_or_unmatured": 173,
+        "graph_warmup": 2816,
+        "stat_warmup": 744,
+        "common_rows": 63698,
+        "start": "2023-01-01",
+        "end": "2025-01-01",
+        "cohort_sha256": "4423421b91f9fe11f9c1c778fa42ea1c025aa6defe84e56a83644f2df9dcb073",
+        "train_rows": 170769,
+        "full_baseline_rows": 67258
+      }
+    },
+    "1w": {
+      "fold0": {
+        "partition_rows": 29723,
+        "invalid_or_unmatured": 707,
+        "graph_warmup": 1930,
+        "stat_warmup": 31,
+        "common_rows": 27055,
+        "start": "2017-01-01",
+        "end": "2019-01-01",
+        "cohort_sha256": "ed9de1f1476f12fa79bad1b37c16c6372fbd708bc66da082b1f8be5f0ebd8649",
+        "train_rows": 46995,
+        "full_baseline_rows": 29016
+      },
+      "fold1": {
+        "partition_rows": 40131,
+        "invalid_or_unmatured": 1062,
+        "graph_warmup": 2260,
+        "stat_warmup": 975,
+        "common_rows": 35834,
+        "start": "2019-01-01",
+        "end": "2021-01-01",
+        "cohort_sha256": "2560b266d8295f61c66dde2c3aa3de1a855942f07cd93cca7b1e25bd0a0147d6",
+        "train_rows": 76633,
+        "full_baseline_rows": 39069
+      },
+      "fold2": {
+        "partition_rows": 53660,
+        "invalid_or_unmatured": 2282,
+        "graph_warmup": 2550,
+        "stat_warmup": 744,
+        "common_rows": 48084,
+        "start": "2021-01-01",
+        "end": "2023-01-01",
+        "cohort_sha256": "d1f184679c4e6a350e7d8daf2f57da04c4cf1ad3077cc4f2c0d7a3b6849f6c73",
+        "train_rows": 116029,
+        "full_baseline_rows": 51378
+      },
+      "val": {
+        "partition_rows": 67431,
+        "invalid_or_unmatured": 1190,
+        "graph_warmup": 2816,
+        "stat_warmup": 744,
+        "common_rows": 62681,
+        "start": "2023-01-01",
+        "end": "2025-01-01",
+        "cohort_sha256": "59bcb62d4a0d1bff882c93a4de3bbbdc7c4ff7b5aca97d2909d9be467c47aa2b",
+        "train_rows": 168279,
+        "full_baseline_rows": 66241
+      }
+    }
+  }
+}

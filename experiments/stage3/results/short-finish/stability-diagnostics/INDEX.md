@@ -1,0 +1,1 @@
+`1d/` and `1w/` contain cached finalist probability diagnostics, matched ticker/year economics and 200-replicate paired day-block descriptive uncertainty; these are not significance proofs or additional training.
