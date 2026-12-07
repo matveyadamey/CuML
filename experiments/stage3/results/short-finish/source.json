@@ -1,0 +1,1031 @@
+{
+  "fresh_source_sha256": "71779338fbde85f101aaab7a34cfaf0ff8a110737c381af9b5706c45a0a21c33",
+  "files": {
+    "anomalies.py": "0c44b54e3fb9b1c4d8d0ff411d2d12f9f49e8428ea35a788cb12567004014c9d",
+    "data.py": "bdb675b4433fed0616e938f0e11ea4de6ef75a40f121336586c9e6f2217e93a7",
+    "ensemble.py": "ad39952d927a431c14e77b9db1decbac34785600542a19b612d83908cfb27e5b",
+    "experiment_search.py": "5d0542d0e24b9ebaabe70b5a3569b6894d85edf6ac576f9d126d761a4dc3d4fe",
+    "features.py": "3e272acbe0320425c6d35a398c112523e18c93b9cebbc46fd6816db5d2415c2c",
+    "labels.py": "d8611e9855df3f6cdf877f29c885f78f76c15c1c94c6800050cb5092bfdf0ed2",
+    "metrics.py": "fdb644ac6c5247adac82eed2906071344479d7d9b86616b449db9943039c00e3",
+    "online.py": "3b87a780515d2dd57b7ad21022cdef3d6bc026d0a7d991e4c3fa349c8fc96bd3",
+    "pipeline.py": "46409f2d9349f060fd1d2aed15bad14bf8605df780a81759c2e169de0d032ced",
+    "pretrain.py": "a37fddd5afd24115ca69da9939b155b26973ee33e371caf811bbc019ff91d97c",
+    "profit.py": "50ee8d4dc12ce19ea079bca0eca49bafde18fcc01e4905f9a49d6259af46c596",
+    "rp_gcn.py": "113c2204085711f4c1827f59510ad2941db4c86c8f8adf5a7f57dc9ca8093a28",
+    "scheduler.py": "2b5631b107079f39f455db25a849fd577e76dd406b6f0179203c4bea70f857a5",
+    "study.py": "69c63cbdbabf15ca848d7bc0e1ced1f4eecbd573186dcd1152411df06a41520d",
+    "study_diagnostics.py": "7b8322bb55e66788eaee37e78c67e4fa272d4b16377621e88b2043733fcd4c45",
+    "study_features.py": "3a4fee39e630a8b00a78435aaf28e33e2bb8789ec28dd063871a3e14a90bdc32",
+    "study_models.py": "c799e7c5d9e1d71ff070c3fc6729b973fe3df4e88ed155f1a7f678613d3e26f0",
+    "study_report.py": "f31b113786b29d4676fe9359311f11e07f2cf18be148fd213978fb4ef9ccd474",
+    "study_search.py": "d926a3ca3311bafb977992f26ccb0739c6c6987811bce3fd2a40dbc85681a8ac",
+    "study_stat_features.py": "b658eca74cc0054a756b835afdb2f62802376c80a65aa19ab02dd2a5b1a81e2a",
+    "study_temporal.py": "d8dd9ee260b94ba9d12d20c33d068990f609ad5a0b229fffc74393fecb9dc6d4",
+    "study_train_diagnostics.py": "1a21cb10561cb147bed2582f9b469b6bc5708553a5f91cdbeaef78ea17c8d9f1",
+    "tracking.py": "f7d566bebadf07cff1d67f327a3793f6296cfdc50f271ddaea2706afad1a64c6",
+    "validation.py": "33247ad57600dfab8a6816854b9ed410b9e900d4494fadb55952e853a4b9889f",
+    "walkforward.py": "3513dd1f545e5e4cd6ffec866d061cdd4570e11efd6d4db2d7d4adf350bda9e6",
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "original_selection": {
+    "purpose": "bounded final-selection handoff; no new fitting, inference, or replay",
+    "created_local_snapshot": "2026-12-07 short-finish freeze; process inventory captured 2026-12-07T18:00:09.1450839+03:00",
+    "selection_policy": "primary objective is pooled inner ROC-AUC; only trials with status=completed and all three successful folds included; failed/running/incomplete trials excluded; no CEM/portfolio selection",
+    "source_snapshot": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\snapshots\\20261207T0715Z-memlight4",
+    "input_data_path": "C:\\ml\\CuML-baseline-20261129\\dataset.parquet",
+    "input_data_sha256": "72cab430f29f84957faeec038c6138891a07eb30b11443437608cc7c74269534",
+    "runtime_guard": {
+      "hostname": "DESKTOP-MD09P0K",
+      "python_executable": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\.venv\\Scripts\\python.exe",
+      "sys.prefix_ne_sys.base_prefix": true,
+      "hpo_config_stage1_trials_per_arm_horizon": 20,
+      "max_cpu_workers": 2,
+      "threads_per_worker": 4,
+      "max_gpu_fits": 1
+    },
+    "freeze": {
+      "scheduled_search4_tasks_found": false,
+      "disabled_tasks": [],
+      "process_roots_terminated": [
+        {
+          "horizon": "1d",
+          "cmd_pid": 18224,
+          "venv_python_pid": 16372,
+          "runtime_python_pid": 10468,
+          "additional_child_pid": 19928
+        },
+        {
+          "horizon": "1w",
+          "cmd_pid": 21768,
+          "venv_python_pid": 11452,
+          "runtime_python_pid": 13728,
+          "additional_child_pid": 19724
+        }
+      ],
+      "stop_method": "taskkill /PID <exact search4 cmd.exe PID> /T /F after confirming commandline targeted search4-s_linear output roots",
+      "root_snapshot_files_preserved_locally": [
+        "search4-1d-ledger-frozen.sqlite",
+        "search4-1d-optuna-frozen.sqlite",
+        "search4-1d-config-frozen.json",
+        "search4-1d-controller-frozen.json",
+        "search4-1d-identity-frozen.json",
+        "search4-1d-lifecycle-frozen.json",
+        "search4-1w-ledger-frozen.sqlite",
+        "search4-1w-optuna-frozen.sqlite",
+        "search4-1w-config-frozen.json",
+        "search4-1w-controller-frozen.json",
+        "search4-1w-identity-frozen.json",
+        "search4-1w-lifecycle-frozen.json",
+        "search3-trees-ledger-frozen.sqlite",
+        "search3-trees-optuna-frozen.sqlite",
+        "search3-trees-config-frozen.json",
+        "search3-trees-lifecycle-frozen.json",
+        "search3-trees-selected-frozen.json",
+        "search3-trees-identity-frozen.json"
+      ],
+      "partial_trials_excluded": [
+        {
+          "horizon": "1d",
+          "arm": "1d/logistic-temporal-smooth",
+          "trials": [
+            1
+          ],
+          "freeze_disposition": "interrupted_by_operator; not labeled completed"
+        },
+        {
+          "horizon": "1w",
+          "arm": "1w/logistic-temporal-smooth",
+          "trials": [
+            1
+          ],
+          "freeze_disposition": "interrupted_by_operator; not labeled completed"
+        }
+      ]
+    },
+    "ledger_status_at_freeze": {
+      "1d": {
+        "1d/logistic-regularized-sgd": {
+          "completed": 17,
+          "failed": 3,
+          "running": 0,
+          "running_trials": []
+        },
+        "1d/logistic-temporal-smooth": {
+          "completed": 1,
+          "failed": 0,
+          "running": 1,
+          "running_trials": [
+            1
+          ]
+        }
+      },
+      "1w": {
+        "1w/logistic-regularized-sgd": {
+          "completed": 19,
+          "failed": 1,
+          "running": 0,
+          "running_trials": []
+        },
+        "1w/logistic-temporal-smooth": {
+          "completed": 1,
+          "failed": 0,
+          "running": 1,
+          "running_trials": [
+            1
+          ]
+        }
+      }
+    },
+    "regularized_logistic_selected": [
+      {
+        "horizon": "1d",
+        "arm": "logistic-regularized-sgd",
+        "family": "logistic",
+        "trial": 15,
+        "status": "completed",
+        "selection_rank": 1,
+        "selection_objective": "pooled inner ROC-AUC from concatenated fold0/1/2 OOF prediction rows; unique IDs required",
+        "pooled_inner_roc_auc": 0.5428472501878779,
+        "effective_params": {
+          "l1_ratio": 0.5,
+          "C": 0.005575733525916889,
+          "solver": "sgd",
+          "max_iter": 2000,
+          "tol": 0.0001,
+          "seed": 42
+        },
+        "fold_metrics": [
+          {
+            "fold": 0,
+            "rows": 27470,
+            "roc_auc": 0.5328632369600901,
+            "duration_sec": 9.281000000002678,
+            "status": "completed",
+            "error": null
+          },
+          {
+            "fold": 1,
+            "rows": 36704,
+            "roc_auc": 0.5348094143161649,
+            "duration_sec": 22.264999999999418,
+            "status": "completed",
+            "error": null
+          },
+          {
+            "fold": 2,
+            "rows": 50043,
+            "roc_auc": 0.5488524456729894,
+            "duration_sec": 23.110000000000582,
+            "status": "completed",
+            "error": null
+          }
+        ],
+        "trial_duration_sec": 101.98399999999674,
+        "trial_root": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search4-s_linear-1d\\trials\\1d\\logistic-regularized-sgd\\trial-00015",
+        "trial_files": {
+          "config": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search4-s_linear-1d\\trials\\1d\\logistic-regularized-sgd\\trial-00015\\config.json",
+          "lifecycle": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search4-s_linear-1d\\trials\\1d\\logistic-regularized-sgd\\trial-00015\\lifecycle.json",
+          "results": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search4-s_linear-1d\\trials\\1d\\logistic-regularized-sgd\\trial-00015\\results.json",
+          "source": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search4-s_linear-1d\\trials\\1d\\logistic-regularized-sgd\\trial-00015\\source.json",
+          "protocol": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search4-s_linear-1d\\trials\\1d\\logistic-regularized-sgd\\trial-00015\\protocol.json"
+        },
+        "fold_artifacts": [
+          {
+            "fold": 0,
+            "cohort_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search4-s_linear-1d\\trials\\1d\\logistic-regularized-sgd\\trial-00015\\1d\\fold0\\cohort.csv",
+            "prediction_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search4-s_linear-1d\\trials\\1d\\logistic-regularized-sgd\\trial-00015\\1d\\fold0\\logistic-regularized-sgd\\predictions.csv",
+            "metrics_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search4-s_linear-1d\\trials\\1d\\logistic-regularized-sgd\\trial-00015\\1d\\fold0\\logistic-regularized-sgd\\metrics.json",
+            "features_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search4-s_linear-1d\\trials\\1d\\logistic-regularized-sgd\\trial-00015\\1d\\fold0\\logistic-regularized-sgd\\features.json",
+            "native_model_directory": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search4-s_linear-1d\\trials\\1d\\logistic-regularized-sgd\\trial-00015\\1d\\fold0\\logistic-regularized-sgd\\model",
+            "fit_events_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search4-s_linear-1d\\trials\\1d\\logistic-regularized-sgd\\trial-00015\\1d\\fold0\\logistic-regularized-sgd\\fit-events.jsonl",
+            "path_status": "derived from trial root; verify before reuse"
+          },
+          {
+            "fold": 1,
+            "cohort_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search4-s_linear-1d\\trials\\1d\\logistic-regularized-sgd\\trial-00015\\1d\\fold1\\cohort.csv",
+            "prediction_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search4-s_linear-1d\\trials\\1d\\logistic-regularized-sgd\\trial-00015\\1d\\fold1\\logistic-regularized-sgd\\predictions.csv",
+            "metrics_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search4-s_linear-1d\\trials\\1d\\logistic-regularized-sgd\\trial-00015\\1d\\fold1\\logistic-regularized-sgd\\metrics.json",
+            "features_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search4-s_linear-1d\\trials\\1d\\logistic-regularized-sgd\\trial-00015\\1d\\fold1\\logistic-regularized-sgd\\features.json",
+            "native_model_directory": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search4-s_linear-1d\\trials\\1d\\logistic-regularized-sgd\\trial-00015\\1d\\fold1\\logistic-regularized-sgd\\model",
+            "fit_events_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search4-s_linear-1d\\trials\\1d\\logistic-regularized-sgd\\trial-00015\\1d\\fold1\\logistic-regularized-sgd\\fit-events.jsonl",
+            "path_status": "derived from trial root; verify before reuse"
+          },
+          {
+            "fold": 2,
+            "cohort_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search4-s_linear-1d\\trials\\1d\\logistic-regularized-sgd\\trial-00015\\1d\\fold2\\cohort.csv",
+            "prediction_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search4-s_linear-1d\\trials\\1d\\logistic-regularized-sgd\\trial-00015\\1d\\fold2\\logistic-regularized-sgd\\predictions.csv",
+            "metrics_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search4-s_linear-1d\\trials\\1d\\logistic-regularized-sgd\\trial-00015\\1d\\fold2\\logistic-regularized-sgd\\metrics.json",
+            "features_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search4-s_linear-1d\\trials\\1d\\logistic-regularized-sgd\\trial-00015\\1d\\fold2\\logistic-regularized-sgd\\features.json",
+            "native_model_directory": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search4-s_linear-1d\\trials\\1d\\logistic-regularized-sgd\\trial-00015\\1d\\fold2\\logistic-regularized-sgd\\model",
+            "fit_events_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search4-s_linear-1d\\trials\\1d\\logistic-regularized-sgd\\trial-00015\\1d\\fold2\\logistic-regularized-sgd\\fit-events.jsonl",
+            "path_status": "derived from trial root; verify before reuse"
+          }
+        ],
+        "identity_file": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search4-s_linear-1d\\identity.json",
+        "identity": {
+          "config_sha256": "8bf3e935faddebe3a42d4a811f120f65f012d692cd08c0683e0ec10dc942be3e",
+          "data_sha256": "72cab430f29f84957faeec038c6138891a07eb30b11443437608cc7c74269534",
+          "protocol": "stage3-partition-local-cold64-v2",
+          "source_sha256": "d1e44d0f3c40541716835120a428404c2031608bb069303e6deea0a1d8d1cbd6"
+        },
+        "config_file": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search4-s_linear-1d\\config.json",
+        "runtime_guard": {
+          "authorized": true,
+          "hostname": "DESKTOP-MD09P0K",
+          "executable": "C:/ml/CuML-stage3/20261206T201647Z-remote/.venv/Scripts/python.exe",
+          "forbidden_local_hostname": "huaweinote15"
+        },
+        "runtime_resources": {
+          "max_gpu_fits": 1,
+          "max_cpu_workers": 2,
+          "blas_threads_per_fit": 4,
+          "feature_cache_mb": 256,
+          "inventory_required_before_training": true
+        },
+        "input_data_path": "C:\\ml\\CuML-baseline-20261129\\dataset.parquet",
+        "input_data_sha256": "72cab430f29f84957faeec038c6138891a07eb30b11443437608cc7c74269534",
+        "snapshot": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\snapshots\\20261207T0715Z-memlight4",
+        "stage2_or_validation_model": null
+      },
+      {
+        "horizon": "1w",
+        "arm": "logistic-regularized-sgd",
+        "family": "logistic",
+        "trial": 18,
+        "status": "completed",
+        "selection_rank": 1,
+        "selection_objective": "pooled inner ROC-AUC from concatenated fold0/1/2 OOF prediction rows; unique IDs required",
+        "pooled_inner_roc_auc": 0.5441226778093671,
+        "effective_params": {
+          "l1_ratio": 0.5,
+          "C": 0.017266016910268148,
+          "solver": "sgd",
+          "max_iter": 2000,
+          "tol": 0.0001,
+          "seed": 42
+        },
+        "fold_metrics": [
+          {
+            "fold": 0,
+            "rows": 27055,
+            "roc_auc": 0.5055997205321882,
+            "duration_sec": 8.5,
+            "status": "completed",
+            "error": null
+          },
+          {
+            "fold": 1,
+            "rows": 35834,
+            "roc_auc": 0.5220185607022791,
+            "duration_sec": 23.968000000000757,
+            "status": "completed",
+            "error": null
+          },
+          {
+            "fold": 2,
+            "rows": 48084,
+            "roc_auc": 0.562774710965084,
+            "duration_sec": 30.343999999997322,
+            "status": "completed",
+            "error": null
+          }
+        ],
+        "trial_duration_sec": 110.26499999999942,
+        "trial_root": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search4-s_linear-1w\\trials\\1w\\logistic-regularized-sgd\\trial-00018",
+        "trial_files": {
+          "config": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search4-s_linear-1w\\trials\\1w\\logistic-regularized-sgd\\trial-00018\\config.json",
+          "lifecycle": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search4-s_linear-1w\\trials\\1w\\logistic-regularized-sgd\\trial-00018\\lifecycle.json",
+          "results": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search4-s_linear-1w\\trials\\1w\\logistic-regularized-sgd\\trial-00018\\results.json",
+          "source": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search4-s_linear-1w\\trials\\1w\\logistic-regularized-sgd\\trial-00018\\source.json",
+          "protocol": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search4-s_linear-1w\\trials\\1w\\logistic-regularized-sgd\\trial-00018\\protocol.json"
+        },
+        "fold_artifacts": [
+          {
+            "fold": 0,
+            "cohort_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search4-s_linear-1w\\trials\\1w\\logistic-regularized-sgd\\trial-00018\\1w\\fold0\\cohort.csv",
+            "prediction_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search4-s_linear-1w\\trials\\1w\\logistic-regularized-sgd\\trial-00018\\1w\\fold0\\logistic-regularized-sgd\\predictions.csv",
+            "metrics_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search4-s_linear-1w\\trials\\1w\\logistic-regularized-sgd\\trial-00018\\1w\\fold0\\logistic-regularized-sgd\\metrics.json",
+            "features_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search4-s_linear-1w\\trials\\1w\\logistic-regularized-sgd\\trial-00018\\1w\\fold0\\logistic-regularized-sgd\\features.json",
+            "native_model_directory": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search4-s_linear-1w\\trials\\1w\\logistic-regularized-sgd\\trial-00018\\1w\\fold0\\logistic-regularized-sgd\\model",
+            "fit_events_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search4-s_linear-1w\\trials\\1w\\logistic-regularized-sgd\\trial-00018\\1w\\fold0\\logistic-regularized-sgd\\fit-events.jsonl",
+            "path_status": "derived from trial root; verify before reuse"
+          },
+          {
+            "fold": 1,
+            "cohort_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search4-s_linear-1w\\trials\\1w\\logistic-regularized-sgd\\trial-00018\\1w\\fold1\\cohort.csv",
+            "prediction_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search4-s_linear-1w\\trials\\1w\\logistic-regularized-sgd\\trial-00018\\1w\\fold1\\logistic-regularized-sgd\\predictions.csv",
+            "metrics_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search4-s_linear-1w\\trials\\1w\\logistic-regularized-sgd\\trial-00018\\1w\\fold1\\logistic-regularized-sgd\\metrics.json",
+            "features_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search4-s_linear-1w\\trials\\1w\\logistic-regularized-sgd\\trial-00018\\1w\\fold1\\logistic-regularized-sgd\\features.json",
+            "native_model_directory": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search4-s_linear-1w\\trials\\1w\\logistic-regularized-sgd\\trial-00018\\1w\\fold1\\logistic-regularized-sgd\\model",
+            "fit_events_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search4-s_linear-1w\\trials\\1w\\logistic-regularized-sgd\\trial-00018\\1w\\fold1\\logistic-regularized-sgd\\fit-events.jsonl",
+            "path_status": "derived from trial root; verify before reuse"
+          },
+          {
+            "fold": 2,
+            "cohort_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search4-s_linear-1w\\trials\\1w\\logistic-regularized-sgd\\trial-00018\\1w\\fold2\\cohort.csv",
+            "prediction_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search4-s_linear-1w\\trials\\1w\\logistic-regularized-sgd\\trial-00018\\1w\\fold2\\logistic-regularized-sgd\\predictions.csv",
+            "metrics_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search4-s_linear-1w\\trials\\1w\\logistic-regularized-sgd\\trial-00018\\1w\\fold2\\logistic-regularized-sgd\\metrics.json",
+            "features_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search4-s_linear-1w\\trials\\1w\\logistic-regularized-sgd\\trial-00018\\1w\\fold2\\logistic-regularized-sgd\\features.json",
+            "native_model_directory": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search4-s_linear-1w\\trials\\1w\\logistic-regularized-sgd\\trial-00018\\1w\\fold2\\logistic-regularized-sgd\\model",
+            "fit_events_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search4-s_linear-1w\\trials\\1w\\logistic-regularized-sgd\\trial-00018\\1w\\fold2\\logistic-regularized-sgd\\fit-events.jsonl",
+            "path_status": "derived from trial root; verify before reuse"
+          }
+        ],
+        "identity_file": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search4-s_linear-1w\\identity.json",
+        "identity": {
+          "config_sha256": "19a8941040f2837c6256210081e1f50f78f93fb8b23118fcbd74815fb9b43e41",
+          "data_sha256": "72cab430f29f84957faeec038c6138891a07eb30b11443437608cc7c74269534",
+          "protocol": "stage3-partition-local-cold64-v2",
+          "source_sha256": "d1e44d0f3c40541716835120a428404c2031608bb069303e6deea0a1d8d1cbd6"
+        },
+        "config_file": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search4-s_linear-1w\\config.json",
+        "runtime_guard": {
+          "authorized": true,
+          "hostname": "DESKTOP-MD09P0K",
+          "executable": "C:/ml/CuML-stage3/20261206T201647Z-remote/.venv/Scripts/python.exe",
+          "forbidden_local_hostname": "huaweinote15"
+        },
+        "runtime_resources": {
+          "max_gpu_fits": 1,
+          "max_cpu_workers": 2,
+          "blas_threads_per_fit": 4,
+          "feature_cache_mb": 256,
+          "inventory_required_before_training": true
+        },
+        "input_data_path": "C:\\ml\\CuML-baseline-20261129\\dataset.parquet",
+        "input_data_sha256": "72cab430f29f84957faeec038c6138891a07eb30b11443437608cc7c74269534",
+        "snapshot": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\snapshots\\20261207T0715Z-memlight4",
+        "stage2_or_validation_model": null
+      }
+    ],
+    "tree_stage1_selected": {
+      "selection_file": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\selected.json",
+      "selection_criterion": "pooled inner ROC-AUC only",
+      "stage2_executed": false,
+      "fit_counts": {
+        "started": 360,
+        "completed": 360,
+        "failed": 0
+      },
+      "test_loaded": false,
+      "val_loaded_for_hpo": false,
+      "candidates": [
+        {
+          "horizon": "1d",
+          "family": "catboost",
+          "arm": "catboost-current-default",
+          "trial": 13,
+          "status": "completed",
+          "selection_objective": "pooled inner ROC-AUC",
+          "pooled_inner_roc_auc": 0.5472732116691335,
+          "effective_params": {
+            "iterations": 43,
+            "depth": 4,
+            "learning_rate": 0.03266391859229439,
+            "random_seed": 42,
+            "seed": 42
+          },
+          "complexity": 688,
+          "fold_metrics": [
+            {
+              "fold": 0,
+              "rows": 27470,
+              "roc_auc": 0.5330606054905934,
+              "duration_sec": 3.202999999997701,
+              "status": "completed",
+              "error": null
+            },
+            {
+              "fold": 1,
+              "rows": 36704,
+              "roc_auc": 0.559340613572795,
+              "duration_sec": 4.46900000000096,
+              "status": "completed",
+              "error": null
+            },
+            {
+              "fold": 2,
+              "rows": 50043,
+              "roc_auc": 0.5411892172933099,
+              "duration_sec": 6.187000000001717,
+              "status": "completed",
+              "error": null
+            }
+          ],
+          "trial_duration_sec": 76.625,
+          "trial_root": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\catboost-current-default\\trial-00013",
+          "trial_files": {
+            "config": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\catboost-current-default\\trial-00013\\config.json",
+            "lifecycle": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\catboost-current-default\\trial-00013\\lifecycle.json",
+            "results": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\catboost-current-default\\trial-00013\\results.json",
+            "source": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\catboost-current-default\\trial-00013\\source.json",
+            "protocol": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\catboost-current-default\\trial-00013\\protocol.json"
+          },
+          "fold_artifacts": [
+            {
+              "fold": 0,
+              "cohort_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\catboost-current-default\\trial-00013\\1d\\fold0\\cohort.csv",
+              "prediction_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\catboost-current-default\\trial-00013\\1d\\fold0\\catboost-current-default\\predictions.csv",
+              "metrics_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\catboost-current-default\\trial-00013\\1d\\fold0\\catboost-current-default\\metrics.json",
+              "features_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\catboost-current-default\\trial-00013\\1d\\fold0\\catboost-current-default\\features.json",
+              "native_model_directory": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\catboost-current-default\\trial-00013\\1d\\fold0\\catboost-current-default\\model",
+              "fit_events_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\catboost-current-default\\trial-00013\\1d\\fold0\\catboost-current-default\\fit-events.jsonl",
+              "path_status": "derived from trial root; verify before reuse"
+            },
+            {
+              "fold": 1,
+              "cohort_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\catboost-current-default\\trial-00013\\1d\\fold1\\cohort.csv",
+              "prediction_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\catboost-current-default\\trial-00013\\1d\\fold1\\catboost-current-default\\predictions.csv",
+              "metrics_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\catboost-current-default\\trial-00013\\1d\\fold1\\catboost-current-default\\metrics.json",
+              "features_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\catboost-current-default\\trial-00013\\1d\\fold1\\catboost-current-default\\features.json",
+              "native_model_directory": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\catboost-current-default\\trial-00013\\1d\\fold1\\catboost-current-default\\model",
+              "fit_events_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\catboost-current-default\\trial-00013\\1d\\fold1\\catboost-current-default\\fit-events.jsonl",
+              "path_status": "derived from trial root; verify before reuse"
+            },
+            {
+              "fold": 2,
+              "cohort_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\catboost-current-default\\trial-00013\\1d\\fold2\\cohort.csv",
+              "prediction_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\catboost-current-default\\trial-00013\\1d\\fold2\\catboost-current-default\\predictions.csv",
+              "metrics_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\catboost-current-default\\trial-00013\\1d\\fold2\\catboost-current-default\\metrics.json",
+              "features_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\catboost-current-default\\trial-00013\\1d\\fold2\\catboost-current-default\\features.json",
+              "native_model_directory": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\catboost-current-default\\trial-00013\\1d\\fold2\\catboost-current-default\\model",
+              "fit_events_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\catboost-current-default\\trial-00013\\1d\\fold2\\catboost-current-default\\fit-events.jsonl",
+              "path_status": "derived from trial root; verify before reuse"
+            }
+          ],
+          "tree_search_identity_file": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\identity.json",
+          "tree_search_identity": {
+            "config_sha256": "1b827318dc3331353f6645068151a9c7eeb12f114eb93edbdb42248544d285f0",
+            "data_sha256": "72cab430f29f84957faeec038c6138891a07eb30b11443437608cc7c74269534",
+            "protocol": "stage3-partition-local-cold64-v2",
+            "source_sha256": "61930dcc689a839d03c14ade46c0edb169909cbb15bbc3e1858975dd414fd481"
+          },
+          "tree_search_snapshot": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\snapshots\\20261207T0715Z-memlight4",
+          "stage2_or_validation_model": null,
+          "registry_order": 0
+        },
+        {
+          "horizon": "1d",
+          "family": "lightgbm",
+          "arm": "lightgbm",
+          "trial": 17,
+          "status": "completed",
+          "selection_objective": "pooled inner ROC-AUC",
+          "pooled_inner_roc_auc": 0.5432789603066626,
+          "effective_params": {
+            "n_estimators": 645,
+            "max_depth": 2,
+            "learning_rate": 0.020282722892876515,
+            "seed": 42
+          },
+          "complexity": 2580,
+          "fold_metrics": [
+            {
+              "fold": 0,
+              "rows": 27470,
+              "roc_auc": 0.525701108080284,
+              "duration_sec": 12.28099999999904,
+              "status": "completed",
+              "error": null
+            },
+            {
+              "fold": 1,
+              "rows": 36704,
+              "roc_auc": 0.53415712002462,
+              "duration_sec": 19.68699999999808,
+              "status": "completed",
+              "error": null
+            },
+            {
+              "fold": 2,
+              "rows": 50043,
+              "roc_auc": 0.5501167129655978,
+              "duration_sec": 27.56300000000192,
+              "status": "completed",
+              "error": null
+            }
+          ],
+          "trial_duration_sec": 131.75,
+          "trial_root": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\lightgbm\\trial-00017",
+          "trial_files": {
+            "config": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\lightgbm\\trial-00017\\config.json",
+            "lifecycle": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\lightgbm\\trial-00017\\lifecycle.json",
+            "results": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\lightgbm\\trial-00017\\results.json",
+            "source": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\lightgbm\\trial-00017\\source.json",
+            "protocol": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\lightgbm\\trial-00017\\protocol.json"
+          },
+          "fold_artifacts": [
+            {
+              "fold": 0,
+              "cohort_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\lightgbm\\trial-00017\\1d\\fold0\\cohort.csv",
+              "prediction_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\lightgbm\\trial-00017\\1d\\fold0\\lightgbm\\predictions.csv",
+              "metrics_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\lightgbm\\trial-00017\\1d\\fold0\\lightgbm\\metrics.json",
+              "features_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\lightgbm\\trial-00017\\1d\\fold0\\lightgbm\\features.json",
+              "native_model_directory": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\lightgbm\\trial-00017\\1d\\fold0\\lightgbm\\model",
+              "fit_events_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\lightgbm\\trial-00017\\1d\\fold0\\lightgbm\\fit-events.jsonl",
+              "path_status": "derived from trial root; verify before reuse"
+            },
+            {
+              "fold": 1,
+              "cohort_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\lightgbm\\trial-00017\\1d\\fold1\\cohort.csv",
+              "prediction_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\lightgbm\\trial-00017\\1d\\fold1\\lightgbm\\predictions.csv",
+              "metrics_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\lightgbm\\trial-00017\\1d\\fold1\\lightgbm\\metrics.json",
+              "features_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\lightgbm\\trial-00017\\1d\\fold1\\lightgbm\\features.json",
+              "native_model_directory": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\lightgbm\\trial-00017\\1d\\fold1\\lightgbm\\model",
+              "fit_events_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\lightgbm\\trial-00017\\1d\\fold1\\lightgbm\\fit-events.jsonl",
+              "path_status": "derived from trial root; verify before reuse"
+            },
+            {
+              "fold": 2,
+              "cohort_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\lightgbm\\trial-00017\\1d\\fold2\\cohort.csv",
+              "prediction_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\lightgbm\\trial-00017\\1d\\fold2\\lightgbm\\predictions.csv",
+              "metrics_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\lightgbm\\trial-00017\\1d\\fold2\\lightgbm\\metrics.json",
+              "features_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\lightgbm\\trial-00017\\1d\\fold2\\lightgbm\\features.json",
+              "native_model_directory": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\lightgbm\\trial-00017\\1d\\fold2\\lightgbm\\model",
+              "fit_events_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\lightgbm\\trial-00017\\1d\\fold2\\lightgbm\\fit-events.jsonl",
+              "path_status": "derived from trial root; verify before reuse"
+            }
+          ],
+          "tree_search_identity_file": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\identity.json",
+          "tree_search_identity": {
+            "config_sha256": "1b827318dc3331353f6645068151a9c7eeb12f114eb93edbdb42248544d285f0",
+            "data_sha256": "72cab430f29f84957faeec038c6138891a07eb30b11443437608cc7c74269534",
+            "protocol": "stage3-partition-local-cold64-v2",
+            "source_sha256": "61930dcc689a839d03c14ade46c0edb169909cbb15bbc3e1858975dd414fd481"
+          },
+          "tree_search_snapshot": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\snapshots\\20261207T0715Z-memlight4",
+          "stage2_or_validation_model": null,
+          "registry_order": 1
+        },
+        {
+          "horizon": "1d",
+          "family": "xgboost",
+          "arm": "xgboost-additional",
+          "trial": 12,
+          "status": "completed",
+          "selection_objective": "pooled inner ROC-AUC",
+          "pooled_inner_roc_auc": 0.5427682024415483,
+          "effective_params": {
+            "n_estimators": 1357,
+            "max_depth": 2,
+            "learning_rate": 0.010972797251091501,
+            "seed": 42
+          },
+          "complexity": 5428,
+          "fold_metrics": [
+            {
+              "fold": 0,
+              "rows": 27470,
+              "roc_auc": 0.5284089152363951,
+              "duration_sec": 55.63999999999942,
+              "status": "completed",
+              "error": null
+            },
+            {
+              "fold": 1,
+              "rows": 36704,
+              "roc_auc": 0.5396353953182274,
+              "duration_sec": 89.71900000000096,
+              "status": "completed",
+              "error": null
+            },
+            {
+              "fold": 2,
+              "rows": 50043,
+              "roc_auc": 0.5486009823488407,
+              "duration_sec": 128.07800000000134,
+              "status": "completed",
+              "error": null
+            }
+          ],
+          "trial_duration_sec": 344.6720000000023,
+          "trial_root": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\xgboost-additional\\trial-00012",
+          "trial_files": {
+            "config": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\xgboost-additional\\trial-00012\\config.json",
+            "lifecycle": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\xgboost-additional\\trial-00012\\lifecycle.json",
+            "results": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\xgboost-additional\\trial-00012\\results.json",
+            "source": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\xgboost-additional\\trial-00012\\source.json",
+            "protocol": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\xgboost-additional\\trial-00012\\protocol.json"
+          },
+          "fold_artifacts": [
+            {
+              "fold": 0,
+              "cohort_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\xgboost-additional\\trial-00012\\1d\\fold0\\cohort.csv",
+              "prediction_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\xgboost-additional\\trial-00012\\1d\\fold0\\xgboost-additional\\predictions.csv",
+              "metrics_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\xgboost-additional\\trial-00012\\1d\\fold0\\xgboost-additional\\metrics.json",
+              "features_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\xgboost-additional\\trial-00012\\1d\\fold0\\xgboost-additional\\features.json",
+              "native_model_directory": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\xgboost-additional\\trial-00012\\1d\\fold0\\xgboost-additional\\model",
+              "fit_events_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\xgboost-additional\\trial-00012\\1d\\fold0\\xgboost-additional\\fit-events.jsonl",
+              "path_status": "derived from trial root; verify before reuse"
+            },
+            {
+              "fold": 1,
+              "cohort_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\xgboost-additional\\trial-00012\\1d\\fold1\\cohort.csv",
+              "prediction_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\xgboost-additional\\trial-00012\\1d\\fold1\\xgboost-additional\\predictions.csv",
+              "metrics_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\xgboost-additional\\trial-00012\\1d\\fold1\\xgboost-additional\\metrics.json",
+              "features_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\xgboost-additional\\trial-00012\\1d\\fold1\\xgboost-additional\\features.json",
+              "native_model_directory": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\xgboost-additional\\trial-00012\\1d\\fold1\\xgboost-additional\\model",
+              "fit_events_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\xgboost-additional\\trial-00012\\1d\\fold1\\xgboost-additional\\fit-events.jsonl",
+              "path_status": "derived from trial root; verify before reuse"
+            },
+            {
+              "fold": 2,
+              "cohort_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\xgboost-additional\\trial-00012\\1d\\fold2\\cohort.csv",
+              "prediction_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\xgboost-additional\\trial-00012\\1d\\fold2\\xgboost-additional\\predictions.csv",
+              "metrics_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\xgboost-additional\\trial-00012\\1d\\fold2\\xgboost-additional\\metrics.json",
+              "features_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\xgboost-additional\\trial-00012\\1d\\fold2\\xgboost-additional\\features.json",
+              "native_model_directory": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\xgboost-additional\\trial-00012\\1d\\fold2\\xgboost-additional\\model",
+              "fit_events_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\xgboost-additional\\trial-00012\\1d\\fold2\\xgboost-additional\\fit-events.jsonl",
+              "path_status": "derived from trial root; verify before reuse"
+            }
+          ],
+          "tree_search_identity_file": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\identity.json",
+          "tree_search_identity": {
+            "config_sha256": "1b827318dc3331353f6645068151a9c7eeb12f114eb93edbdb42248544d285f0",
+            "data_sha256": "72cab430f29f84957faeec038c6138891a07eb30b11443437608cc7c74269534",
+            "protocol": "stage3-partition-local-cold64-v2",
+            "source_sha256": "61930dcc689a839d03c14ade46c0edb169909cbb15bbc3e1858975dd414fd481"
+          },
+          "tree_search_snapshot": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\snapshots\\20261207T0715Z-memlight4",
+          "stage2_or_validation_model": null,
+          "registry_order": 2
+        },
+        {
+          "horizon": "1w",
+          "family": "catboost",
+          "arm": "catboost-current-default",
+          "trial": 14,
+          "status": "completed",
+          "selection_objective": "pooled inner ROC-AUC",
+          "pooled_inner_roc_auc": 0.518965794594874,
+          "effective_params": {
+            "iterations": 1320,
+            "depth": 3,
+            "learning_rate": 0.027901244948523106,
+            "random_seed": 42,
+            "seed": 42
+          },
+          "complexity": 10560,
+          "fold_metrics": [
+            {
+              "fold": 0,
+              "rows": 27055,
+              "roc_auc": 0.5439357700292727,
+              "duration_sec": 52.93699999999808,
+              "status": "completed",
+              "error": null
+            },
+            {
+              "fold": 1,
+              "rows": 35834,
+              "roc_auc": 0.5196777412859498,
+              "duration_sec": 73.89100000000326,
+              "status": "completed",
+              "error": null
+            },
+            {
+              "fold": 2,
+              "rows": 48084,
+              "roc_auc": 0.47808716495514186,
+              "duration_sec": 102.23399999999674,
+              "status": "completed",
+              "error": null
+            }
+          ],
+          "trial_duration_sec": 282.3439999999973,
+          "trial_root": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\catboost-current-default\\trial-00014",
+          "trial_files": {
+            "config": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\catboost-current-default\\trial-00014\\config.json",
+            "lifecycle": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\catboost-current-default\\trial-00014\\lifecycle.json",
+            "results": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\catboost-current-default\\trial-00014\\results.json",
+            "source": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\catboost-current-default\\trial-00014\\source.json",
+            "protocol": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\catboost-current-default\\trial-00014\\protocol.json"
+          },
+          "fold_artifacts": [
+            {
+              "fold": 0,
+              "cohort_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\catboost-current-default\\trial-00014\\1w\\fold0\\cohort.csv",
+              "prediction_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\catboost-current-default\\trial-00014\\1w\\fold0\\catboost-current-default\\predictions.csv",
+              "metrics_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\catboost-current-default\\trial-00014\\1w\\fold0\\catboost-current-default\\metrics.json",
+              "features_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\catboost-current-default\\trial-00014\\1w\\fold0\\catboost-current-default\\features.json",
+              "native_model_directory": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\catboost-current-default\\trial-00014\\1w\\fold0\\catboost-current-default\\model",
+              "fit_events_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\catboost-current-default\\trial-00014\\1w\\fold0\\catboost-current-default\\fit-events.jsonl",
+              "path_status": "derived from trial root; verify before reuse"
+            },
+            {
+              "fold": 1,
+              "cohort_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\catboost-current-default\\trial-00014\\1w\\fold1\\cohort.csv",
+              "prediction_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\catboost-current-default\\trial-00014\\1w\\fold1\\catboost-current-default\\predictions.csv",
+              "metrics_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\catboost-current-default\\trial-00014\\1w\\fold1\\catboost-current-default\\metrics.json",
+              "features_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\catboost-current-default\\trial-00014\\1w\\fold1\\catboost-current-default\\features.json",
+              "native_model_directory": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\catboost-current-default\\trial-00014\\1w\\fold1\\catboost-current-default\\model",
+              "fit_events_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\catboost-current-default\\trial-00014\\1w\\fold1\\catboost-current-default\\fit-events.jsonl",
+              "path_status": "derived from trial root; verify before reuse"
+            },
+            {
+              "fold": 2,
+              "cohort_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\catboost-current-default\\trial-00014\\1w\\fold2\\cohort.csv",
+              "prediction_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\catboost-current-default\\trial-00014\\1w\\fold2\\catboost-current-default\\predictions.csv",
+              "metrics_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\catboost-current-default\\trial-00014\\1w\\fold2\\catboost-current-default\\metrics.json",
+              "features_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\catboost-current-default\\trial-00014\\1w\\fold2\\catboost-current-default\\features.json",
+              "native_model_directory": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\catboost-current-default\\trial-00014\\1w\\fold2\\catboost-current-default\\model",
+              "fit_events_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\catboost-current-default\\trial-00014\\1w\\fold2\\catboost-current-default\\fit-events.jsonl",
+              "path_status": "derived from trial root; verify before reuse"
+            }
+          ],
+          "tree_search_identity_file": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\identity.json",
+          "tree_search_identity": {
+            "config_sha256": "1b827318dc3331353f6645068151a9c7eeb12f114eb93edbdb42248544d285f0",
+            "data_sha256": "72cab430f29f84957faeec038c6138891a07eb30b11443437608cc7c74269534",
+            "protocol": "stage3-partition-local-cold64-v2",
+            "source_sha256": "61930dcc689a839d03c14ade46c0edb169909cbb15bbc3e1858975dd414fd481"
+          },
+          "tree_search_snapshot": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\snapshots\\20261207T0715Z-memlight4",
+          "stage2_or_validation_model": null,
+          "registry_order": 0
+        },
+        {
+          "horizon": "1w",
+          "family": "lightgbm",
+          "arm": "lightgbm",
+          "trial": 15,
+          "status": "completed",
+          "selection_objective": "pooled inner ROC-AUC",
+          "pooled_inner_roc_auc": 0.5351190119418883,
+          "effective_params": {
+            "n_estimators": 522,
+            "max_depth": 7,
+            "learning_rate": 0.010543976530256828,
+            "seed": 42
+          },
+          "complexity": 66816,
+          "fold_metrics": [
+            {
+              "fold": 0,
+              "rows": 27055,
+              "roc_auc": 0.5548279830026013,
+              "duration_sec": 20.75,
+              "status": "completed",
+              "error": null
+            },
+            {
+              "fold": 1,
+              "rows": 35834,
+              "roc_auc": 0.5131030971872694,
+              "duration_sec": 30.98399999999674,
+              "status": "completed",
+              "error": null
+            },
+            {
+              "fold": 2,
+              "rows": 48084,
+              "roc_auc": 0.5194188778010982,
+              "duration_sec": 43.26499999999942,
+              "status": "completed",
+              "error": null
+            }
+          ],
+          "trial_duration_sec": 154.96899999999732,
+          "trial_root": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\lightgbm\\trial-00015",
+          "trial_files": {
+            "config": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\lightgbm\\trial-00015\\config.json",
+            "lifecycle": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\lightgbm\\trial-00015\\lifecycle.json",
+            "results": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\lightgbm\\trial-00015\\results.json",
+            "source": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\lightgbm\\trial-00015\\source.json",
+            "protocol": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\lightgbm\\trial-00015\\protocol.json"
+          },
+          "fold_artifacts": [
+            {
+              "fold": 0,
+              "cohort_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\lightgbm\\trial-00015\\1w\\fold0\\cohort.csv",
+              "prediction_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\lightgbm\\trial-00015\\1w\\fold0\\lightgbm\\predictions.csv",
+              "metrics_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\lightgbm\\trial-00015\\1w\\fold0\\lightgbm\\metrics.json",
+              "features_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\lightgbm\\trial-00015\\1w\\fold0\\lightgbm\\features.json",
+              "native_model_directory": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\lightgbm\\trial-00015\\1w\\fold0\\lightgbm\\model",
+              "fit_events_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\lightgbm\\trial-00015\\1w\\fold0\\lightgbm\\fit-events.jsonl",
+              "path_status": "derived from trial root; verify before reuse"
+            },
+            {
+              "fold": 1,
+              "cohort_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\lightgbm\\trial-00015\\1w\\fold1\\cohort.csv",
+              "prediction_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\lightgbm\\trial-00015\\1w\\fold1\\lightgbm\\predictions.csv",
+              "metrics_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\lightgbm\\trial-00015\\1w\\fold1\\lightgbm\\metrics.json",
+              "features_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\lightgbm\\trial-00015\\1w\\fold1\\lightgbm\\features.json",
+              "native_model_directory": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\lightgbm\\trial-00015\\1w\\fold1\\lightgbm\\model",
+              "fit_events_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\lightgbm\\trial-00015\\1w\\fold1\\lightgbm\\fit-events.jsonl",
+              "path_status": "derived from trial root; verify before reuse"
+            },
+            {
+              "fold": 2,
+              "cohort_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\lightgbm\\trial-00015\\1w\\fold2\\cohort.csv",
+              "prediction_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\lightgbm\\trial-00015\\1w\\fold2\\lightgbm\\predictions.csv",
+              "metrics_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\lightgbm\\trial-00015\\1w\\fold2\\lightgbm\\metrics.json",
+              "features_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\lightgbm\\trial-00015\\1w\\fold2\\lightgbm\\features.json",
+              "native_model_directory": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\lightgbm\\trial-00015\\1w\\fold2\\lightgbm\\model",
+              "fit_events_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\lightgbm\\trial-00015\\1w\\fold2\\lightgbm\\fit-events.jsonl",
+              "path_status": "derived from trial root; verify before reuse"
+            }
+          ],
+          "tree_search_identity_file": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\identity.json",
+          "tree_search_identity": {
+            "config_sha256": "1b827318dc3331353f6645068151a9c7eeb12f114eb93edbdb42248544d285f0",
+            "data_sha256": "72cab430f29f84957faeec038c6138891a07eb30b11443437608cc7c74269534",
+            "protocol": "stage3-partition-local-cold64-v2",
+            "source_sha256": "61930dcc689a839d03c14ade46c0edb169909cbb15bbc3e1858975dd414fd481"
+          },
+          "tree_search_snapshot": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\snapshots\\20261207T0715Z-memlight4",
+          "stage2_or_validation_model": null,
+          "registry_order": 1
+        },
+        {
+          "horizon": "1w",
+          "family": "xgboost",
+          "arm": "xgboost-additional",
+          "trial": 13,
+          "status": "completed",
+          "selection_objective": "pooled inner ROC-AUC",
+          "pooled_inner_roc_auc": 0.541455522597841,
+          "effective_params": {
+            "n_estimators": 32,
+            "max_depth": 6,
+            "learning_rate": 0.029524574850226512,
+            "seed": 42
+          },
+          "complexity": 2048,
+          "fold_metrics": [
+            {
+              "fold": 0,
+              "rows": 27055,
+              "roc_auc": 0.5237062370013781,
+              "duration_sec": 5.297000000005937,
+              "status": "completed",
+              "error": null
+            },
+            {
+              "fold": 1,
+              "rows": 35834,
+              "roc_auc": 0.5218238454788271,
+              "duration_sec": 7.35899999999674,
+              "status": "completed",
+              "error": null
+            },
+            {
+              "fold": 2,
+              "rows": 48084,
+              "roc_auc": 0.5626025600683522,
+              "duration_sec": 10.296999999998661,
+              "status": "completed",
+              "error": null
+            }
+          ],
+          "trial_duration_sec": 77.73400000000402,
+          "trial_root": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\xgboost-additional\\trial-00013",
+          "trial_files": {
+            "config": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\xgboost-additional\\trial-00013\\config.json",
+            "lifecycle": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\xgboost-additional\\trial-00013\\lifecycle.json",
+            "results": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\xgboost-additional\\trial-00013\\results.json",
+            "source": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\xgboost-additional\\trial-00013\\source.json",
+            "protocol": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\xgboost-additional\\trial-00013\\protocol.json"
+          },
+          "fold_artifacts": [
+            {
+              "fold": 0,
+              "cohort_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\xgboost-additional\\trial-00013\\1w\\fold0\\cohort.csv",
+              "prediction_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\xgboost-additional\\trial-00013\\1w\\fold0\\xgboost-additional\\predictions.csv",
+              "metrics_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\xgboost-additional\\trial-00013\\1w\\fold0\\xgboost-additional\\metrics.json",
+              "features_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\xgboost-additional\\trial-00013\\1w\\fold0\\xgboost-additional\\features.json",
+              "native_model_directory": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\xgboost-additional\\trial-00013\\1w\\fold0\\xgboost-additional\\model",
+              "fit_events_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\xgboost-additional\\trial-00013\\1w\\fold0\\xgboost-additional\\fit-events.jsonl",
+              "path_status": "derived from trial root; verify before reuse"
+            },
+            {
+              "fold": 1,
+              "cohort_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\xgboost-additional\\trial-00013\\1w\\fold1\\cohort.csv",
+              "prediction_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\xgboost-additional\\trial-00013\\1w\\fold1\\xgboost-additional\\predictions.csv",
+              "metrics_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\xgboost-additional\\trial-00013\\1w\\fold1\\xgboost-additional\\metrics.json",
+              "features_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\xgboost-additional\\trial-00013\\1w\\fold1\\xgboost-additional\\features.json",
+              "native_model_directory": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\xgboost-additional\\trial-00013\\1w\\fold1\\xgboost-additional\\model",
+              "fit_events_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\xgboost-additional\\trial-00013\\1w\\fold1\\xgboost-additional\\fit-events.jsonl",
+              "path_status": "derived from trial root; verify before reuse"
+            },
+            {
+              "fold": 2,
+              "cohort_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\xgboost-additional\\trial-00013\\1w\\fold2\\cohort.csv",
+              "prediction_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\xgboost-additional\\trial-00013\\1w\\fold2\\xgboost-additional\\predictions.csv",
+              "metrics_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\xgboost-additional\\trial-00013\\1w\\fold2\\xgboost-additional\\metrics.json",
+              "features_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\xgboost-additional\\trial-00013\\1w\\fold2\\xgboost-additional\\features.json",
+              "native_model_directory": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\xgboost-additional\\trial-00013\\1w\\fold2\\xgboost-additional\\model",
+              "fit_events_path": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\xgboost-additional\\trial-00013\\1w\\fold2\\xgboost-additional\\fit-events.jsonl",
+              "path_status": "derived from trial root; verify before reuse"
+            }
+          ],
+          "tree_search_identity_file": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\identity.json",
+          "tree_search_identity": {
+            "config_sha256": "1b827318dc3331353f6645068151a9c7eeb12f114eb93edbdb42248544d285f0",
+            "data_sha256": "72cab430f29f84957faeec038c6138891a07eb30b11443437608cc7c74269534",
+            "protocol": "stage3-partition-local-cold64-v2",
+            "source_sha256": "61930dcc689a839d03c14ade46c0edb169909cbb15bbc3e1858975dd414fd481"
+          },
+          "tree_search_snapshot": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\snapshots\\20261207T0715Z-memlight4",
+          "stage2_or_validation_model": null,
+          "registry_order": 2
+        }
+      ]
+    },
+    "fixed_competitor_pool": {
+      "comparison_json": "C:\\Users\\terno\\.omp\\worktrees\\CuML-stage3\\experiments\\stage3\\results\\run2-partial\\comparison.json",
+      "comparison_rows": 276,
+      "validation_rows_by_horizon": {
+        "1d": 33,
+        "1w": 33
+      },
+      "incumbent_roc_and_cem_context": [
+        {
+          "horizon": "1d",
+          "roc_auc_incumbent": {
+            "shard": "linear5",
+            "case": "logistic-l2",
+            "roc_auc": 0.550048134415599,
+            "artifact_root": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\linear5\\1d\\val\\logistic-l2"
+          },
+          "descriptive_cem_counterexample": {
+            "shard": "linear5",
+            "case": "logistic-temporal-smooth",
+            "roc_auc": 0.537245735623157,
+            "scenarios": [
+              {
+                "commission_bps": 0,
+                "slippage_bps": 0,
+                "cem": 200.7312191592035,
+                "trades": 689
+              },
+              {
+                "commission_bps": 5,
+                "slippage_bps": 5,
+                "cem": 169.63637470401906,
+                "trades": 689
+              },
+              {
+                "commission_bps": 10,
+                "slippage_bps": 10,
+                "cem": 138.54153024883462,
+                "trades": 689
+              }
+            ],
+            "artifact_root": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\linear5\\1d\\val\\logistic-temporal-smooth"
+          }
+        },
+        {
+          "horizon": "1w",
+          "roc_auc_incumbent": {
+            "shard": "gpu_core",
+            "case": "cb-no-causal-decomposition",
+            "roc_auc": 0.5478986205624747,
+            "artifact_root": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1w\\val\\cb-no-causal-decomposition"
+          },
+          "descriptive_cem_counterexample": {
+            "shard": "linear5",
+            "case": "logistic-temporal-smooth",
+            "roc_auc": 0.5451666894330225,
+            "scenarios": [
+              {
+                "commission_bps": 0,
+                "slippage_bps": 0,
+                "cem": 405.7790815347157,
+                "trades": 1732
+              },
+              {
+                "commission_bps": 5,
+                "slippage_bps": 5,
+                "cem": 375.2666471653218,
+                "trades": 1732
+              },
+              {
+                "commission_bps": 10,
+                "slippage_bps": 10,
+                "cem": 344.7542127959279,
+                "trades": 1732
+              }
+            ],
+            "artifact_root": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\linear5\\1w\\val\\logistic-temporal-smooth"
+          }
+        }
+      ],
+      "statfeat_light_full_study_root": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\statfeat-light",
+      "statfeat_light_note": "include the full saved study/root metrics in finalizer candidate pool; separate 24/24 study, not appended to fixed 276 comparison rows"
+    },
+    "calibration_note": "Existing Platt/Brier difference is probability-only; do not infer calibrated CEM without saved calibrated prediction economics.",
+    "cem_note": "CEM evidence is descriptive only, independent fixed-policy trades; not portfolio profitability.",
+    "artifact_path_validation": {
+      "status": "derived; verify before reuse",
+      "method": "Constructed from frozen trial root, horizon/fold, registered arm name, and known study output layout; not every individual path was checked.",
+      "verified_examples": [
+        "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\catboost-current-default\\trial-00013\\1d\\fold0\\catboost-current-default",
+        "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search4-s_linear-1d\\trials\\1d\\logistic-regularized-sgd\\trial-00015\\1d\\fold0\\logistic-regularized-sgd"
+      ],
+      "verify_before_finalizer_reuse": true
+    }
+  },
+  "parameter_transfer_identity_rewritten": false
+}

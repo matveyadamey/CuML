@@ -1,0 +1,380 @@
+{
+  "scope": "explicit-owner-approved-short-finish; original full matrix deferred, not completed",
+  "data_sha256": "72cab430f29f84957faeec038c6138891a07eb30b11443437608cc7c74269534",
+  "summary_sha256": "21d8de3c0b21eff3ea031c2464983a0a326f0e9968bb67dd8a5e6d8bcc6dc61c",
+  "seed_provenance_sha256": "9f6922934d74c696113686fa382e2b84ae17ffd82f653153a1ff5e0686d8f387",
+  "composed_reload_proof_sha256": "1e3e84086a099a6c5f753fa400cc62f05d1f27b3f5b18cf5231439e55c51bda4",
+  "models": [
+    {
+      "horizon": "1w",
+      "case": "gpu_core--cb-no-causal-decomposition",
+      "family": "catboost",
+      "params": {
+        "iterations": 1000,
+        "depth": 6
+      },
+      "role": "descriptive-fixed",
+      "model": "models/1w/gpu_core--cb-no-causal-decomposition/model",
+      "features": "models/1w/gpu_core--cb-no-causal-decomposition/features.json",
+      "model_manifest_sha256": "3d6bb7dcd612502ee1b352ad223d52c8e10a9f71b9ad86a3b33b0361a414eb99",
+      "original_source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "calibrators": [
+        {
+          "method": "raw",
+          "path": "models/1w/gpu_core--cb-no-causal-decomposition/calibrators/raw/calibrator.json",
+          "sha256": "88497c5ebb23240dc0be89a5a6464a5e00e3caaa97db9689aa9936136307c304",
+          "chosen_on_train_audit": false
+        },
+        {
+          "method": "platt",
+          "path": "models/1w/gpu_core--cb-no-causal-decomposition/calibrators/platt/calibrator.json",
+          "sha256": "c57d2b78824a69cb59630077a430848f131117cba3ca31ebeb0ad20490c5368f",
+          "chosen_on_train_audit": false
+        },
+        {
+          "method": "isotonic",
+          "path": "models/1w/gpu_core--cb-no-causal-decomposition/calibrators/isotonic/calibrator.json",
+          "sha256": "662f7cedb38512ae7b32a78722e31f8d2ad6b2b257f0223b395280d6083be4fb",
+          "chosen_on_train_audit": true
+        }
+      ]
+    },
+    {
+      "horizon": "1d",
+      "case": "linear5--logistic-temporal-smooth",
+      "family": "logistic_smooth",
+      "params": {
+        "l2": 1,
+        "smooth": 1
+      },
+      "role": "descriptive-fixed",
+      "model": "models/1d/linear5--logistic-temporal-smooth/model",
+      "features": "models/1d/linear5--logistic-temporal-smooth/features.json",
+      "model_manifest_sha256": "0af4f8fdb8b3c2726bb7bb5024a4df90778b233f4cd6a777db64285037f555f7",
+      "original_source_manifest_sha256": "9c988c5926f8c3a09d0d2f1c57c78044b5ba3245600574241b303540ac36a388",
+      "calibrators": [
+        {
+          "method": "raw",
+          "path": "models/1d/linear5--logistic-temporal-smooth/calibrators/raw/calibrator.json",
+          "sha256": "5328c35464e5b35cd84a2f6ba8cefd6f15560c13234c7e71f2089cbe967a7038",
+          "chosen_on_train_audit": true
+        },
+        {
+          "method": "platt",
+          "path": "models/1d/linear5--logistic-temporal-smooth/calibrators/platt/calibrator.json",
+          "sha256": "0beab3f9db7b4374752943dbd9cbd515ba6074ca6c857ed03b65cb05ab9d1ce2",
+          "chosen_on_train_audit": false
+        },
+        {
+          "method": "isotonic",
+          "path": "models/1d/linear5--logistic-temporal-smooth/calibrators/isotonic/calibrator.json",
+          "sha256": "f7616fbc65f0a0f78a987af93c49b380e7c7b1c0629d963c696690afec562725",
+          "chosen_on_train_audit": false
+        }
+      ]
+    },
+    {
+      "horizon": "1w",
+      "case": "linear5--logistic-temporal-smooth",
+      "family": "logistic_smooth",
+      "params": {
+        "l2": 1,
+        "smooth": 1
+      },
+      "role": "descriptive-fixed",
+      "model": "models/1w/linear5--logistic-temporal-smooth/model",
+      "features": "models/1w/linear5--logistic-temporal-smooth/features.json",
+      "model_manifest_sha256": "e554021e1a9328d390a4b6078fbc1f112d865a30d03feeb7c3059d65e4050085",
+      "original_source_manifest_sha256": "9c988c5926f8c3a09d0d2f1c57c78044b5ba3245600574241b303540ac36a388",
+      "calibrators": [
+        {
+          "method": "raw",
+          "path": "models/1w/linear5--logistic-temporal-smooth/calibrators/raw/calibrator.json",
+          "sha256": "88497c5ebb23240dc0be89a5a6464a5e00e3caaa97db9689aa9936136307c304",
+          "chosen_on_train_audit": false
+        },
+        {
+          "method": "platt",
+          "path": "models/1w/linear5--logistic-temporal-smooth/calibrators/platt/calibrator.json",
+          "sha256": "3e9ec36665082120fac772cd94698a2b382f526f3b006e0630998bdd9deb544a",
+          "chosen_on_train_audit": false
+        },
+        {
+          "method": "isotonic",
+          "path": "models/1w/linear5--logistic-temporal-smooth/calibrators/isotonic/calibrator.json",
+          "sha256": "f2cef9ac10ee8857d3fea881852475a57658358c49075cbfb814796662313677",
+          "chosen_on_train_audit": true
+        }
+      ]
+    },
+    {
+      "horizon": "1d",
+      "case": "selected-trees-1d--catboost-current-default",
+      "family": "catboost",
+      "params": {
+        "iterations": 43,
+        "depth": 4,
+        "learning_rate": 0.03266391859229439,
+        "random_seed": 42,
+        "seed": 42
+      },
+      "role": "selected-HPO-primary",
+      "model": "models/1d/selected-trees-1d--catboost-current-default/model",
+      "features": "models/1d/selected-trees-1d--catboost-current-default/features.json",
+      "model_manifest_sha256": "ac35dc0c91c68c2b822dab3d594785405741d3b4920059e8425bf4c12c2a4cc2",
+      "original_source_manifest_sha256": "daa0a4c258c5046c6c5475ff2364c338007c33f0ea109166cc7583914f8c6dbf",
+      "calibrators": []
+    },
+    {
+      "horizon": "1d",
+      "case": "selected-trees-1d--lightgbm",
+      "family": "lightgbm",
+      "params": {
+        "n_estimators": 645,
+        "max_depth": 2,
+        "learning_rate": 0.020282722892876515,
+        "seed": 42
+      },
+      "role": "selected-HPO-primary",
+      "model": "models/1d/selected-trees-1d--lightgbm/model",
+      "features": "models/1d/selected-trees-1d--lightgbm/features.json",
+      "model_manifest_sha256": "af5dcabc7053cc27b34ca24d7410e75efc640f43ffc282991a768bfb14ba2dc2",
+      "original_source_manifest_sha256": "daa0a4c258c5046c6c5475ff2364c338007c33f0ea109166cc7583914f8c6dbf",
+      "calibrators": []
+    },
+    {
+      "horizon": "1d",
+      "case": "selected-trees-1d--xgboost-additional",
+      "family": "xgboost",
+      "params": {
+        "n_estimators": 1357,
+        "max_depth": 2,
+        "learning_rate": 0.010972797251091501,
+        "seed": 42
+      },
+      "role": "selected-HPO-primary",
+      "model": "models/1d/selected-trees-1d--xgboost-additional/model",
+      "features": "models/1d/selected-trees-1d--xgboost-additional/features.json",
+      "model_manifest_sha256": "796da098f78cbb932a148d1fa1e9d3ed252a4e713534a9bf39ce51ed30f476c0",
+      "original_source_manifest_sha256": "daa0a4c258c5046c6c5475ff2364c338007c33f0ea109166cc7583914f8c6dbf",
+      "calibrators": []
+    },
+    {
+      "horizon": "1d",
+      "case": "selected-sgd-1d--logistic-regularized-sgd",
+      "family": "logistic",
+      "params": {
+        "l1_ratio": 0.5,
+        "C": 0.005575733525916889,
+        "solver": "sgd",
+        "max_iter": 2000,
+        "tol": 0.0001,
+        "seed": 42
+      },
+      "role": "selected-HPO-primary",
+      "model": "models/1d/selected-sgd-1d--logistic-regularized-sgd/model",
+      "features": "models/1d/selected-sgd-1d--logistic-regularized-sgd/features.json",
+      "model_manifest_sha256": "85cd8c8ee566b2861e2b6c81414d4bba1573ea6f566304cde03f86b35d7c36f2",
+      "original_source_manifest_sha256": "daa0a4c258c5046c6c5475ff2364c338007c33f0ea109166cc7583914f8c6dbf",
+      "calibrators": [
+        {
+          "method": "raw",
+          "path": "models/1d/selected-sgd-1d--logistic-regularized-sgd/calibrators/raw/calibrator.json",
+          "sha256": "5328c35464e5b35cd84a2f6ba8cefd6f15560c13234c7e71f2089cbe967a7038",
+          "chosen_on_train_audit": false
+        },
+        {
+          "method": "platt",
+          "path": "models/1d/selected-sgd-1d--logistic-regularized-sgd/calibrators/platt/calibrator.json",
+          "sha256": "8cf6b9c502d5aae0125c19c7066a047dd505bb91d868190d0c2c5aca5564e2c8",
+          "chosen_on_train_audit": true
+        },
+        {
+          "method": "isotonic",
+          "path": "models/1d/selected-sgd-1d--logistic-regularized-sgd/calibrators/isotonic/calibrator.json",
+          "sha256": "19484ae6bee4176eeb3609364d0765fd2ac7905fd0527aa617337b489340c3da",
+          "chosen_on_train_audit": false
+        }
+      ]
+    },
+    {
+      "horizon": "1w",
+      "case": "selected-trees-1w--catboost-current-default",
+      "family": "catboost",
+      "params": {
+        "iterations": 1320,
+        "depth": 3,
+        "learning_rate": 0.027901244948523106,
+        "random_seed": 42,
+        "seed": 42
+      },
+      "role": "selected-HPO-primary",
+      "model": "models/1w/selected-trees-1w--catboost-current-default/model",
+      "features": "models/1w/selected-trees-1w--catboost-current-default/features.json",
+      "model_manifest_sha256": "1f77e48767603c20daf97833d0cdf027c56ab17df150497504fde28c4fd6dd32",
+      "original_source_manifest_sha256": "daa0a4c258c5046c6c5475ff2364c338007c33f0ea109166cc7583914f8c6dbf",
+      "calibrators": []
+    },
+    {
+      "horizon": "1w",
+      "case": "selected-trees-1w--lightgbm",
+      "family": "lightgbm",
+      "params": {
+        "n_estimators": 522,
+        "max_depth": 7,
+        "learning_rate": 0.010543976530256828,
+        "seed": 42
+      },
+      "role": "selected-HPO-primary",
+      "model": "models/1w/selected-trees-1w--lightgbm/model",
+      "features": "models/1w/selected-trees-1w--lightgbm/features.json",
+      "model_manifest_sha256": "0cda3d4dc155e79b48280568e739e984d7f8c850286c311ec1bd08ca0adf18a8",
+      "original_source_manifest_sha256": "daa0a4c258c5046c6c5475ff2364c338007c33f0ea109166cc7583914f8c6dbf",
+      "calibrators": []
+    },
+    {
+      "horizon": "1w",
+      "case": "selected-trees-1w--xgboost-additional",
+      "family": "xgboost",
+      "params": {
+        "n_estimators": 32,
+        "max_depth": 6,
+        "learning_rate": 0.029524574850226512,
+        "seed": 42
+      },
+      "role": "selected-HPO-primary",
+      "model": "models/1w/selected-trees-1w--xgboost-additional/model",
+      "features": "models/1w/selected-trees-1w--xgboost-additional/features.json",
+      "model_manifest_sha256": "75b52482a4d98d42961e363f04e3fe1ee48524c6a945b246e7c60589da119b8b",
+      "original_source_manifest_sha256": "daa0a4c258c5046c6c5475ff2364c338007c33f0ea109166cc7583914f8c6dbf",
+      "calibrators": []
+    },
+    {
+      "horizon": "1w",
+      "case": "selected-sgd-1w--logistic-regularized-sgd",
+      "family": "logistic",
+      "params": {
+        "l1_ratio": 0.5,
+        "C": 0.017266016910268148,
+        "solver": "sgd",
+        "max_iter": 2000,
+        "tol": 0.0001,
+        "seed": 42
+      },
+      "role": "selected-HPO-primary",
+      "model": "models/1w/selected-sgd-1w--logistic-regularized-sgd/model",
+      "features": "models/1w/selected-sgd-1w--logistic-regularized-sgd/features.json",
+      "model_manifest_sha256": "1451506274975e7f6b21253e44f7d12c3f35108ae107208aa5ed5204377efc47",
+      "original_source_manifest_sha256": "daa0a4c258c5046c6c5475ff2364c338007c33f0ea109166cc7583914f8c6dbf",
+      "calibrators": []
+    }
+  ],
+  "portable_reload_checks": [
+    {
+      "horizon": "1w",
+      "case": "gpu_core--cb-no-causal-decomposition",
+      "rows": 62681,
+      "native_max_abs_error": 1.1102230246251565e-16,
+      "calibrators": [
+        {
+          "method": "raw",
+          "final_max_abs_error": 1.1102230246251565e-16,
+          "old_csv_pipeline_max_abs_error": 1.1102230246251565e-16,
+          "tolerance": 1e-12
+        },
+        {
+          "method": "platt",
+          "final_max_abs_error": 1.6653345369377348e-16,
+          "old_csv_pipeline_max_abs_error": 1.6653345369377348e-16,
+          "tolerance": 1e-12
+        },
+        {
+          "method": "isotonic",
+          "final_max_abs_error": 4.996003610813204e-16,
+          "old_csv_pipeline_max_abs_error": 4.996003610813204e-16,
+          "tolerance": 1e-12
+        }
+      ]
+    },
+    {
+      "horizon": "1d",
+      "case": "linear5--logistic-temporal-smooth",
+      "rows": 63698,
+      "native_max_abs_error": 5.551115123125783e-17,
+      "calibrators": [
+        {
+          "method": "raw",
+          "final_max_abs_error": 5.551115123125783e-17,
+          "old_csv_pipeline_max_abs_error": 5.551115123125783e-17,
+          "tolerance": 1e-12
+        },
+        {
+          "method": "platt",
+          "final_max_abs_error": 1.6653345369377348e-16,
+          "old_csv_pipeline_max_abs_error": 1.6653345369377348e-16,
+          "tolerance": 1e-12
+        },
+        {
+          "method": "isotonic",
+          "final_max_abs_error": 5.551115123125783e-17,
+          "old_csv_pipeline_max_abs_error": 1.8205437157803317e-12,
+          "tolerance": 1e-12
+        }
+      ]
+    },
+    {
+      "horizon": "1w",
+      "case": "linear5--logistic-temporal-smooth",
+      "rows": 62681,
+      "native_max_abs_error": 8.326672684688674e-17,
+      "calibrators": [
+        {
+          "method": "raw",
+          "final_max_abs_error": 8.326672684688674e-17,
+          "old_csv_pipeline_max_abs_error": 8.326672684688674e-17,
+          "tolerance": 1e-12
+        },
+        {
+          "method": "platt",
+          "final_max_abs_error": 1.6653345369377348e-16,
+          "old_csv_pipeline_max_abs_error": 1.6653345369377348e-16,
+          "tolerance": 1e-12
+        },
+        {
+          "method": "isotonic",
+          "final_max_abs_error": 5.551115123125783e-17,
+          "old_csv_pipeline_max_abs_error": 5.551115123125783e-17,
+          "tolerance": 1e-12
+        }
+      ]
+    },
+    {
+      "horizon": "1d",
+      "case": "selected-sgd-1d--logistic-regularized-sgd",
+      "rows": 63698,
+      "native_max_abs_error": 8.326672684688674e-17,
+      "calibrators": [
+        {
+          "method": "raw",
+          "final_max_abs_error": 8.326672684688674e-17,
+          "old_csv_pipeline_max_abs_error": 8.326672684688674e-17,
+          "tolerance": 1e-12
+        },
+        {
+          "method": "platt",
+          "final_max_abs_error": 1.6653345369377348e-16,
+          "old_csv_pipeline_max_abs_error": 1.6653345369377348e-16,
+          "tolerance": 1e-12
+        },
+        {
+          "method": "isotonic",
+          "final_max_abs_error": 3.0175861809311755e-13,
+          "old_csv_pipeline_max_abs_error": 3.0175861809311755e-13,
+          "tolerance": 1e-12
+        }
+      ]
+    }
+  ],
+  "new_model_fits": 0,
+  "runtime_requirement": "Compatible existing Python/native libraries required; no installs or venv copied."
+}

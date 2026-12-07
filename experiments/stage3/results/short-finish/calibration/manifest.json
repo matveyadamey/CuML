@@ -1,0 +1,1843 @@
+{
+  "variants": [
+    {
+      "horizon": "1d",
+      "arm": "selected-sgd-1d--logistic-regularized-sgd",
+      "method": "raw",
+      "chosen_on_audit": false,
+      "audit": [
+        {
+          "method": "raw",
+          "roc_auc": 0.5488524456729894,
+          "accuracy": 0.5361189377135663,
+          "brier": 0.2546297092755109,
+          "log_loss": 0.8206809614488926,
+          "ece": 0.04275537325555218,
+          "fit_proof": {
+            "cutoff": "2021-01-01",
+            "rows": 36704,
+            "max_observation_time": "2020-12-30 00:00:00",
+            "max_known_at": "2020-12-31 00:00:00",
+            "row_id_sha256": "bc8698dff30537468ad38e97850b2a20f20be6a80c3f7e26490fbf74463f7624"
+          },
+          "audit_rows": 50043,
+          "audit_max_known_at": "2022-12-31 00:00:00"
+        },
+        {
+          "method": "platt",
+          "roc_auc": 0.5488562453736088,
+          "accuracy": 0.5341206562356373,
+          "brier": 0.2517326122786414,
+          "log_loss": 0.7492144199321574,
+          "ece": 0.022882230031756264,
+          "fit_proof": {
+            "cutoff": "2021-01-01",
+            "rows": 36704,
+            "max_observation_time": "2020-12-30 00:00:00",
+            "max_known_at": "2020-12-31 00:00:00",
+            "row_id_sha256": "bc8698dff30537468ad38e97850b2a20f20be6a80c3f7e26490fbf74463f7624"
+          },
+          "audit_rows": 50043,
+          "audit_max_known_at": "2022-12-31 00:00:00"
+        },
+        {
+          "method": "isotonic",
+          "roc_auc": 0.5470674739906657,
+          "accuracy": 0.5280858461722918,
+          "brier": 0.25303953908540505,
+          "log_loss": 0.9816295661649147,
+          "ece": 0.030157827972663403,
+          "fit_proof": {
+            "cutoff": "2021-01-01",
+            "rows": 36704,
+            "max_observation_time": "2020-12-30 00:00:00",
+            "max_known_at": "2020-12-31 00:00:00",
+            "row_id_sha256": "bc8698dff30537468ad38e97850b2a20f20be6a80c3f7e26490fbf74463f7624"
+          },
+          "audit_rows": 50043,
+          "audit_max_known_at": "2022-12-31 00:00:00"
+        }
+      ],
+      "artifact": "calibration/1d/selected-sgd-1d--logistic-regularized-sgd/raw",
+      "fit_proof": {
+        "cutoff": "2023-01-01",
+        "rows": 114217,
+        "max_observation_time": "2022-12-30 00:00:00",
+        "max_known_at": "2022-12-31 00:00:00",
+        "row_id_sha256": "3bcad8ba1eac8261f3b4c448bf9d2fdabaf3b2cca4641592f4fb27289eade415"
+      },
+      "base_model": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\short-finish-20261207T151133Z\\selected-sgd-1d\\1d\\val\\logistic-regularized-sgd\\model",
+      "calibrator_sha256": "5328c35464e5b35cd84a2f6ba8cefd6f15560c13234c7e71f2089cbe967a7038",
+      "reload_max_abs_error": 0.0,
+      "metrics": {
+        "roc_auc": 0.559841305045283,
+        "accuracy": 0.5473484253822726,
+        "brier": 0.24644688234406473,
+        "log_loss": 0.6860794747672132,
+        "ece": 0.01793912789051194,
+        "average_precision": 0.5280384654939727
+      },
+      "economics": [
+        {
+          "policy": {
+            "threshold": 0.6,
+            "max_shares": 100,
+            "sizing": "confidence",
+            "allow_short": true,
+            "commission_bps": 0,
+            "slippage_bps": 0
+          },
+          "metrics": {
+            "n_signals": 63698,
+            "n_trades": 10355,
+            "cumulative_profit": 341240.7899248267,
+            "cem": 32.95420472475391,
+            "enough_trades": true,
+            "mean_profit_per_signal": 5.357166471864528,
+            "profit_per_entry_notional": 0.004151934704418081,
+            "profit_per_turnover": 0.0020793489824093144,
+            "win_rate": 0.5847416706904877,
+            "brier": 0.2464468823440647
+          },
+          "baseline_cem": 9.242778695438338,
+          "cem_delta_vs_baseline": 23.711426029315568
+        },
+        {
+          "policy": {
+            "threshold": 0.6,
+            "max_shares": 100,
+            "sizing": "confidence",
+            "allow_short": true,
+            "commission_bps": 5,
+            "slippage_bps": 5
+          },
+          "metrics": {
+            "n_signals": 63698,
+            "n_trades": 10355,
+            "cumulative_profit": 177131.3533600056,
+            "cem": 17.105876712699718,
+            "enough_trades": true,
+            "mean_profit_per_signal": 2.7807992929135232,
+            "profit_per_entry_notional": 0.002155187289942571,
+            "profit_per_turnover": 0.0010793489824093144,
+            "win_rate": 0.5388701110574602,
+            "brier": 0.2464468823440647
+          },
+          "baseline_cem": -8.301645370207067,
+          "cem_delta_vs_baseline": 25.407522082906787
+        },
+        {
+          "policy": {
+            "threshold": 0.6,
+            "max_shares": 100,
+            "sizing": "confidence",
+            "allow_short": true,
+            "commission_bps": 10,
+            "slippage_bps": 10
+          },
+          "metrics": {
+            "n_signals": 63698,
+            "n_trades": 10355,
+            "cumulative_profit": 13021.916795184516,
+            "cem": 1.257548700645535,
+            "enough_trades": true,
+            "mean_profit_per_signal": 0.2044321139625187,
+            "profit_per_entry_notional": 0.00015843987546706158,
+            "profit_per_turnover": 7.934898240931458e-05,
+            "win_rate": 0.4969579913085466,
+            "brier": 0.2464468823440647
+          },
+          "baseline_cem": -25.846069435852467,
+          "cem_delta_vs_baseline": 27.103618136498003
+        }
+      ],
+      "prediction_sha256": "7434bea42e99ca2fde0d9eb64bc63a6252e68bc4e1559d5a9f19d5baa01e457b"
+    },
+    {
+      "horizon": "1d",
+      "arm": "selected-sgd-1d--logistic-regularized-sgd",
+      "method": "platt",
+      "chosen_on_audit": true,
+      "audit": [
+        {
+          "method": "raw",
+          "roc_auc": 0.5488524456729894,
+          "accuracy": 0.5361189377135663,
+          "brier": 0.2546297092755109,
+          "log_loss": 0.8206809614488926,
+          "ece": 0.04275537325555218,
+          "fit_proof": {
+            "cutoff": "2021-01-01",
+            "rows": 36704,
+            "max_observation_time": "2020-12-30 00:00:00",
+            "max_known_at": "2020-12-31 00:00:00",
+            "row_id_sha256": "bc8698dff30537468ad38e97850b2a20f20be6a80c3f7e26490fbf74463f7624"
+          },
+          "audit_rows": 50043,
+          "audit_max_known_at": "2022-12-31 00:00:00"
+        },
+        {
+          "method": "platt",
+          "roc_auc": 0.5488562453736088,
+          "accuracy": 0.5341206562356373,
+          "brier": 0.2517326122786414,
+          "log_loss": 0.7492144199321574,
+          "ece": 0.022882230031756264,
+          "fit_proof": {
+            "cutoff": "2021-01-01",
+            "rows": 36704,
+            "max_observation_time": "2020-12-30 00:00:00",
+            "max_known_at": "2020-12-31 00:00:00",
+            "row_id_sha256": "bc8698dff30537468ad38e97850b2a20f20be6a80c3f7e26490fbf74463f7624"
+          },
+          "audit_rows": 50043,
+          "audit_max_known_at": "2022-12-31 00:00:00"
+        },
+        {
+          "method": "isotonic",
+          "roc_auc": 0.5470674739906657,
+          "accuracy": 0.5280858461722918,
+          "brier": 0.25303953908540505,
+          "log_loss": 0.9816295661649147,
+          "ece": 0.030157827972663403,
+          "fit_proof": {
+            "cutoff": "2021-01-01",
+            "rows": 36704,
+            "max_observation_time": "2020-12-30 00:00:00",
+            "max_known_at": "2020-12-31 00:00:00",
+            "row_id_sha256": "bc8698dff30537468ad38e97850b2a20f20be6a80c3f7e26490fbf74463f7624"
+          },
+          "audit_rows": 50043,
+          "audit_max_known_at": "2022-12-31 00:00:00"
+        }
+      ],
+      "artifact": "calibration/1d/selected-sgd-1d--logistic-regularized-sgd/platt",
+      "fit_proof": {
+        "cutoff": "2023-01-01",
+        "rows": 114217,
+        "max_observation_time": "2022-12-30 00:00:00",
+        "max_known_at": "2022-12-31 00:00:00",
+        "row_id_sha256": "3bcad8ba1eac8261f3b4c448bf9d2fdabaf3b2cca4641592f4fb27289eade415"
+      },
+      "base_model": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\short-finish-20261207T151133Z\\selected-sgd-1d\\1d\\val\\logistic-regularized-sgd\\model",
+      "calibrator_sha256": "8cf6b9c502d5aae0125c19c7066a047dd505bb91d868190d0c2c5aca5564e2c8",
+      "reload_max_abs_error": 0.0,
+      "metrics": {
+        "roc_auc": 0.559841305045283,
+        "accuracy": 0.5302207290652767,
+        "brier": 0.24897349197771002,
+        "log_loss": 0.6910929266496376,
+        "ece": 0.01207080851137482,
+        "average_precision": 0.5280384654939727
+      },
+      "economics": [
+        {
+          "policy": {
+            "threshold": 0.6,
+            "max_shares": 100,
+            "sizing": "confidence",
+            "allow_short": true,
+            "commission_bps": 0,
+            "slippage_bps": 0
+          },
+          "metrics": {
+            "n_signals": 63698,
+            "n_trades": 0,
+            "cumulative_profit": 0.0,
+            "cem": null,
+            "enough_trades": false,
+            "mean_profit_per_signal": 0.0,
+            "profit_per_entry_notional": null,
+            "profit_per_turnover": null,
+            "win_rate": null,
+            "brier": 0.24897349197771002
+          },
+          "baseline_cem": 9.242778695438338,
+          "cem_delta_vs_baseline": null
+        },
+        {
+          "policy": {
+            "threshold": 0.6,
+            "max_shares": 100,
+            "sizing": "confidence",
+            "allow_short": true,
+            "commission_bps": 5,
+            "slippage_bps": 5
+          },
+          "metrics": {
+            "n_signals": 63698,
+            "n_trades": 0,
+            "cumulative_profit": 0.0,
+            "cem": null,
+            "enough_trades": false,
+            "mean_profit_per_signal": 0.0,
+            "profit_per_entry_notional": null,
+            "profit_per_turnover": null,
+            "win_rate": null,
+            "brier": 0.24897349197771002
+          },
+          "baseline_cem": -8.301645370207067,
+          "cem_delta_vs_baseline": null
+        },
+        {
+          "policy": {
+            "threshold": 0.6,
+            "max_shares": 100,
+            "sizing": "confidence",
+            "allow_short": true,
+            "commission_bps": 10,
+            "slippage_bps": 10
+          },
+          "metrics": {
+            "n_signals": 63698,
+            "n_trades": 0,
+            "cumulative_profit": 0.0,
+            "cem": null,
+            "enough_trades": false,
+            "mean_profit_per_signal": 0.0,
+            "profit_per_entry_notional": null,
+            "profit_per_turnover": null,
+            "win_rate": null,
+            "brier": 0.24897349197771002
+          },
+          "baseline_cem": -25.846069435852467,
+          "cem_delta_vs_baseline": null
+        }
+      ],
+      "prediction_sha256": "58937711ba618bbc4fb6df569e653e988aaebba9bea6b41d7e03c0cfd2852c36"
+    },
+    {
+      "horizon": "1d",
+      "arm": "selected-sgd-1d--logistic-regularized-sgd",
+      "method": "isotonic",
+      "chosen_on_audit": false,
+      "audit": [
+        {
+          "method": "raw",
+          "roc_auc": 0.5488524456729894,
+          "accuracy": 0.5361189377135663,
+          "brier": 0.2546297092755109,
+          "log_loss": 0.8206809614488926,
+          "ece": 0.04275537325555218,
+          "fit_proof": {
+            "cutoff": "2021-01-01",
+            "rows": 36704,
+            "max_observation_time": "2020-12-30 00:00:00",
+            "max_known_at": "2020-12-31 00:00:00",
+            "row_id_sha256": "bc8698dff30537468ad38e97850b2a20f20be6a80c3f7e26490fbf74463f7624"
+          },
+          "audit_rows": 50043,
+          "audit_max_known_at": "2022-12-31 00:00:00"
+        },
+        {
+          "method": "platt",
+          "roc_auc": 0.5488562453736088,
+          "accuracy": 0.5341206562356373,
+          "brier": 0.2517326122786414,
+          "log_loss": 0.7492144199321574,
+          "ece": 0.022882230031756264,
+          "fit_proof": {
+            "cutoff": "2021-01-01",
+            "rows": 36704,
+            "max_observation_time": "2020-12-30 00:00:00",
+            "max_known_at": "2020-12-31 00:00:00",
+            "row_id_sha256": "bc8698dff30537468ad38e97850b2a20f20be6a80c3f7e26490fbf74463f7624"
+          },
+          "audit_rows": 50043,
+          "audit_max_known_at": "2022-12-31 00:00:00"
+        },
+        {
+          "method": "isotonic",
+          "roc_auc": 0.5470674739906657,
+          "accuracy": 0.5280858461722918,
+          "brier": 0.25303953908540505,
+          "log_loss": 0.9816295661649147,
+          "ece": 0.030157827972663403,
+          "fit_proof": {
+            "cutoff": "2021-01-01",
+            "rows": 36704,
+            "max_observation_time": "2020-12-30 00:00:00",
+            "max_known_at": "2020-12-31 00:00:00",
+            "row_id_sha256": "bc8698dff30537468ad38e97850b2a20f20be6a80c3f7e26490fbf74463f7624"
+          },
+          "audit_rows": 50043,
+          "audit_max_known_at": "2022-12-31 00:00:00"
+        }
+      ],
+      "artifact": "calibration/1d/selected-sgd-1d--logistic-regularized-sgd/isotonic",
+      "fit_proof": {
+        "cutoff": "2023-01-01",
+        "rows": 114217,
+        "max_observation_time": "2022-12-30 00:00:00",
+        "max_known_at": "2022-12-31 00:00:00",
+        "row_id_sha256": "3bcad8ba1eac8261f3b4c448bf9d2fdabaf3b2cca4641592f4fb27289eade415"
+      },
+      "base_model": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\short-finish-20261207T151133Z\\selected-sgd-1d\\1d\\val\\logistic-regularized-sgd\\model",
+      "calibrator_sha256": "19484ae6bee4176eeb3609364d0765fd2ac7905fd0527aa617337b489340c3da",
+      "reload_max_abs_error": 0.0,
+      "metrics": {
+        "roc_auc": 0.5589574266573125,
+        "accuracy": 0.5451505541775252,
+        "brier": 0.24665449709796947,
+        "log_loss": 0.6864171187270214,
+        "ece": 0.013726574451993233,
+        "average_precision": 0.5186784354292855
+      },
+      "economics": [
+        {
+          "policy": {
+            "threshold": 0.6,
+            "max_shares": 100,
+            "sizing": "confidence",
+            "allow_short": true,
+            "commission_bps": 0,
+            "slippage_bps": 0
+          },
+          "metrics": {
+            "n_signals": 63698,
+            "n_trades": 2056,
+            "cumulative_profit": 98846.80806298999,
+            "cem": 48.07724127577334,
+            "enough_trades": true,
+            "mean_profit_per_signal": 1.5518039508774215,
+            "profit_per_entry_notional": 0.006388421889201379,
+            "profit_per_turnover": 0.003204446623075506,
+            "win_rate": 0.6191634241245136,
+            "brier": 0.24665449709796947
+          },
+          "baseline_cem": 9.242778695438338,
+          "cem_delta_vs_baseline": 38.834462580335
+        },
+        {
+          "policy": {
+            "threshold": 0.6,
+            "max_shares": 100,
+            "sizing": "confidence",
+            "allow_short": true,
+            "commission_bps": 5,
+            "slippage_bps": 5
+          },
+          "metrics": {
+            "n_signals": 63698,
+            "n_trades": 2056,
+            "cumulative_profit": 68000.04427195495,
+            "cem": 33.07395149414151,
+            "enough_trades": true,
+            "mean_profit_per_signal": 1.067538137334845,
+            "profit_per_entry_notional": 0.004394810311090579,
+            "profit_per_turnover": 0.0022044466230755053,
+            "win_rate": 0.5758754863813229,
+            "brier": 0.24665449709796947
+          },
+          "baseline_cem": -8.301645370207067,
+          "cem_delta_vs_baseline": 41.37559686434858
+        },
+        {
+          "policy": {
+            "threshold": 0.6,
+            "max_shares": 100,
+            "sizing": "confidence",
+            "allow_short": true,
+            "commission_bps": 10,
+            "slippage_bps": 10
+          },
+          "metrics": {
+            "n_signals": 63698,
+            "n_trades": 2056,
+            "cumulative_profit": 37153.28048091993,
+            "cem": 18.070661712509693,
+            "enough_trades": true,
+            "mean_profit_per_signal": 0.5832723237922687,
+            "profit_per_entry_notional": 0.0024011987329797813,
+            "profit_per_turnover": 0.0012044466230755058,
+            "win_rate": 0.5325875486381323,
+            "brier": 0.24665449709796947
+          },
+          "baseline_cem": -25.846069435852467,
+          "cem_delta_vs_baseline": 43.91673114836216
+        }
+      ],
+      "prediction_sha256": "c7d05b14df7e24dab87718c848eab8d46a5770a627ab132042aa671e74dc8ad2"
+    },
+    {
+      "horizon": "1d",
+      "arm": "linear5--logistic-temporal-smooth",
+      "method": "raw",
+      "chosen_on_audit": true,
+      "audit": [
+        {
+          "method": "raw",
+          "roc_auc": 0.5369332785673653,
+          "accuracy": 0.5186739404112464,
+          "brier": 0.2502788720913395,
+          "log_loss": 0.7123628612922591,
+          "ece": 0.010396199986832498,
+          "fit_proof": {
+            "cutoff": "2021-01-01",
+            "rows": 36704,
+            "max_observation_time": "2020-12-30 00:00:00",
+            "max_known_at": "2020-12-31 00:00:00",
+            "row_id_sha256": "bc8698dff30537468ad38e97850b2a20f20be6a80c3f7e26490fbf74463f7624"
+          },
+          "audit_rows": 50043,
+          "audit_max_known_at": "2022-12-31 00:00:00"
+        },
+        {
+          "method": "platt",
+          "roc_auc": 0.5369332945459213,
+          "accuracy": 0.5163559338968488,
+          "brier": 0.2506745047852979,
+          "log_loss": 0.7086559286596612,
+          "ece": 0.026528174710564806,
+          "fit_proof": {
+            "cutoff": "2021-01-01",
+            "rows": 36704,
+            "max_observation_time": "2020-12-30 00:00:00",
+            "max_known_at": "2020-12-31 00:00:00",
+            "row_id_sha256": "bc8698dff30537468ad38e97850b2a20f20be6a80c3f7e26490fbf74463f7624"
+          },
+          "audit_rows": 50043,
+          "audit_max_known_at": "2022-12-31 00:00:00"
+        },
+        {
+          "method": "isotonic",
+          "roc_auc": 0.5365403546900688,
+          "accuracy": 0.5221509501828427,
+          "brier": 0.25450591270716316,
+          "log_loss": 0.931407666197413,
+          "ece": 0.05309818556630372,
+          "fit_proof": {
+            "cutoff": "2021-01-01",
+            "rows": 36704,
+            "max_observation_time": "2020-12-30 00:00:00",
+            "max_known_at": "2020-12-31 00:00:00",
+            "row_id_sha256": "bc8698dff30537468ad38e97850b2a20f20be6a80c3f7e26490fbf74463f7624"
+          },
+          "audit_rows": 50043,
+          "audit_max_known_at": "2022-12-31 00:00:00"
+        }
+      ],
+      "artifact": "calibration/1d/linear5--logistic-temporal-smooth/raw",
+      "fit_proof": {
+        "cutoff": "2023-01-01",
+        "rows": 114217,
+        "max_observation_time": "2022-12-30 00:00:00",
+        "max_known_at": "2022-12-31 00:00:00",
+        "row_id_sha256": "3bcad8ba1eac8261f3b4c448bf9d2fdabaf3b2cca4641592f4fb27289eade415"
+      },
+      "base_model": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\linear5\\1d\\val\\logistic-temporal-smooth\\model",
+      "calibrator_sha256": "5328c35464e5b35cd84a2f6ba8cefd6f15560c13234c7e71f2089cbe967a7038",
+      "reload_max_abs_error": 0.0,
+      "metrics": {
+        "roc_auc": 0.537245735623157,
+        "accuracy": 0.5408019090081321,
+        "brier": 0.2478313948291264,
+        "log_loss": 0.6887780166077302,
+        "ece": 0.016888975466452412,
+        "average_precision": 0.5036391737782695
+      },
+      "economics": [
+        {
+          "policy": {
+            "threshold": 0.6,
+            "max_shares": 100,
+            "sizing": "confidence",
+            "allow_short": true,
+            "commission_bps": 0,
+            "slippage_bps": 0
+          },
+          "metrics": {
+            "n_signals": 63698,
+            "n_trades": 689,
+            "cumulative_profit": 138303.8100006912,
+            "cem": 200.7312191592035,
+            "enough_trades": true,
+            "mean_profit_per_signal": 2.1712425821955352,
+            "profit_per_entry_notional": 0.012828089263989137,
+            "profit_per_turnover": 0.006455450177553009,
+            "win_rate": 0.7474600870827286,
+            "brier": 0.2478313948291264
+          },
+          "baseline_cem": 9.242778695438338,
+          "cem_delta_vs_baseline": 191.48844046376516
+        },
+        {
+          "policy": {
+            "threshold": 0.6,
+            "max_shares": 100,
+            "sizing": "confidence",
+            "allow_short": true,
+            "commission_bps": 5,
+            "slippage_bps": 5
+          },
+          "metrics": {
+            "n_signals": 63698,
+            "n_trades": 689,
+            "cumulative_profit": 116879.46217106913,
+            "cem": 169.63637470401906,
+            "enough_trades": true,
+            "mean_profit_per_signal": 1.834900030943972,
+            "profit_per_entry_notional": 0.010840917353253123,
+            "profit_per_turnover": 0.0054554501775530085,
+            "win_rate": 0.7024673439767779,
+            "brier": 0.2478313948291264
+          },
+          "baseline_cem": -8.301645370207067,
+          "cem_delta_vs_baseline": 177.93802007422613
+        },
+        {
+          "policy": {
+            "threshold": 0.6,
+            "max_shares": 100,
+            "sizing": "confidence",
+            "allow_short": true,
+            "commission_bps": 10,
+            "slippage_bps": 10
+          },
+          "metrics": {
+            "n_signals": 63698,
+            "n_trades": 689,
+            "cumulative_profit": 95455.11434144706,
+            "cem": 138.54153024883462,
+            "enough_trades": true,
+            "mean_profit_per_signal": 1.4985574796924088,
+            "profit_per_entry_notional": 0.008853745442517113,
+            "profit_per_turnover": 0.0044554501775530084,
+            "win_rate": 0.6545718432510885,
+            "brier": 0.2478313948291264
+          },
+          "baseline_cem": -25.846069435852467,
+          "cem_delta_vs_baseline": 164.38759968468707
+        }
+      ],
+      "prediction_sha256": "0118f66e938d4fd39cfb68946690a471c6f5d91ebbc5687c80afd2b5d58a9c71"
+    },
+    {
+      "horizon": "1d",
+      "arm": "linear5--logistic-temporal-smooth",
+      "method": "platt",
+      "chosen_on_audit": false,
+      "audit": [
+        {
+          "method": "raw",
+          "roc_auc": 0.5369332785673653,
+          "accuracy": 0.5186739404112464,
+          "brier": 0.2502788720913395,
+          "log_loss": 0.7123628612922591,
+          "ece": 0.010396199986832498,
+          "fit_proof": {
+            "cutoff": "2021-01-01",
+            "rows": 36704,
+            "max_observation_time": "2020-12-30 00:00:00",
+            "max_known_at": "2020-12-31 00:00:00",
+            "row_id_sha256": "bc8698dff30537468ad38e97850b2a20f20be6a80c3f7e26490fbf74463f7624"
+          },
+          "audit_rows": 50043,
+          "audit_max_known_at": "2022-12-31 00:00:00"
+        },
+        {
+          "method": "platt",
+          "roc_auc": 0.5369332945459213,
+          "accuracy": 0.5163559338968488,
+          "brier": 0.2506745047852979,
+          "log_loss": 0.7086559286596612,
+          "ece": 0.026528174710564806,
+          "fit_proof": {
+            "cutoff": "2021-01-01",
+            "rows": 36704,
+            "max_observation_time": "2020-12-30 00:00:00",
+            "max_known_at": "2020-12-31 00:00:00",
+            "row_id_sha256": "bc8698dff30537468ad38e97850b2a20f20be6a80c3f7e26490fbf74463f7624"
+          },
+          "audit_rows": 50043,
+          "audit_max_known_at": "2022-12-31 00:00:00"
+        },
+        {
+          "method": "isotonic",
+          "roc_auc": 0.5365403546900688,
+          "accuracy": 0.5221509501828427,
+          "brier": 0.25450591270716316,
+          "log_loss": 0.931407666197413,
+          "ece": 0.05309818556630372,
+          "fit_proof": {
+            "cutoff": "2021-01-01",
+            "rows": 36704,
+            "max_observation_time": "2020-12-30 00:00:00",
+            "max_known_at": "2020-12-31 00:00:00",
+            "row_id_sha256": "bc8698dff30537468ad38e97850b2a20f20be6a80c3f7e26490fbf74463f7624"
+          },
+          "audit_rows": 50043,
+          "audit_max_known_at": "2022-12-31 00:00:00"
+        }
+      ],
+      "artifact": "calibration/1d/linear5--logistic-temporal-smooth/platt",
+      "fit_proof": {
+        "cutoff": "2023-01-01",
+        "rows": 114217,
+        "max_observation_time": "2022-12-30 00:00:00",
+        "max_known_at": "2022-12-31 00:00:00",
+        "row_id_sha256": "3bcad8ba1eac8261f3b4c448bf9d2fdabaf3b2cca4641592f4fb27289eade415"
+      },
+      "base_model": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\linear5\\1d\\val\\logistic-temporal-smooth\\model",
+      "calibrator_sha256": "0beab3f9db7b4374752943dbd9cbd515ba6074ca6c857ed03b65cb05ab9d1ce2",
+      "reload_max_abs_error": 0.0,
+      "metrics": {
+        "roc_auc": 0.537245735623157,
+        "accuracy": 0.5302207290652767,
+        "brier": 0.2490931642144217,
+        "log_loss": 0.6913325275802218,
+        "ece": 0.011498956715442321,
+        "average_precision": 0.5036391737782695
+      },
+      "economics": [
+        {
+          "policy": {
+            "threshold": 0.6,
+            "max_shares": 100,
+            "sizing": "confidence",
+            "allow_short": true,
+            "commission_bps": 0,
+            "slippage_bps": 0
+          },
+          "metrics": {
+            "n_signals": 63698,
+            "n_trades": 0,
+            "cumulative_profit": 0.0,
+            "cem": null,
+            "enough_trades": false,
+            "mean_profit_per_signal": 0.0,
+            "profit_per_entry_notional": null,
+            "profit_per_turnover": null,
+            "win_rate": null,
+            "brier": 0.2490931642144217
+          },
+          "baseline_cem": 9.242778695438338,
+          "cem_delta_vs_baseline": null
+        },
+        {
+          "policy": {
+            "threshold": 0.6,
+            "max_shares": 100,
+            "sizing": "confidence",
+            "allow_short": true,
+            "commission_bps": 5,
+            "slippage_bps": 5
+          },
+          "metrics": {
+            "n_signals": 63698,
+            "n_trades": 0,
+            "cumulative_profit": 0.0,
+            "cem": null,
+            "enough_trades": false,
+            "mean_profit_per_signal": 0.0,
+            "profit_per_entry_notional": null,
+            "profit_per_turnover": null,
+            "win_rate": null,
+            "brier": 0.2490931642144217
+          },
+          "baseline_cem": -8.301645370207067,
+          "cem_delta_vs_baseline": null
+        },
+        {
+          "policy": {
+            "threshold": 0.6,
+            "max_shares": 100,
+            "sizing": "confidence",
+            "allow_short": true,
+            "commission_bps": 10,
+            "slippage_bps": 10
+          },
+          "metrics": {
+            "n_signals": 63698,
+            "n_trades": 0,
+            "cumulative_profit": 0.0,
+            "cem": null,
+            "enough_trades": false,
+            "mean_profit_per_signal": 0.0,
+            "profit_per_entry_notional": null,
+            "profit_per_turnover": null,
+            "win_rate": null,
+            "brier": 0.2490931642144217
+          },
+          "baseline_cem": -25.846069435852467,
+          "cem_delta_vs_baseline": null
+        }
+      ],
+      "prediction_sha256": "0693070d3bf7753a38726e1bf714dc725ef3e6766319412425a4415881e15377"
+    },
+    {
+      "horizon": "1d",
+      "arm": "linear5--logistic-temporal-smooth",
+      "method": "isotonic",
+      "chosen_on_audit": false,
+      "audit": [
+        {
+          "method": "raw",
+          "roc_auc": 0.5369332785673653,
+          "accuracy": 0.5186739404112464,
+          "brier": 0.2502788720913395,
+          "log_loss": 0.7123628612922591,
+          "ece": 0.010396199986832498,
+          "fit_proof": {
+            "cutoff": "2021-01-01",
+            "rows": 36704,
+            "max_observation_time": "2020-12-30 00:00:00",
+            "max_known_at": "2020-12-31 00:00:00",
+            "row_id_sha256": "bc8698dff30537468ad38e97850b2a20f20be6a80c3f7e26490fbf74463f7624"
+          },
+          "audit_rows": 50043,
+          "audit_max_known_at": "2022-12-31 00:00:00"
+        },
+        {
+          "method": "platt",
+          "roc_auc": 0.5369332945459213,
+          "accuracy": 0.5163559338968488,
+          "brier": 0.2506745047852979,
+          "log_loss": 0.7086559286596612,
+          "ece": 0.026528174710564806,
+          "fit_proof": {
+            "cutoff": "2021-01-01",
+            "rows": 36704,
+            "max_observation_time": "2020-12-30 00:00:00",
+            "max_known_at": "2020-12-31 00:00:00",
+            "row_id_sha256": "bc8698dff30537468ad38e97850b2a20f20be6a80c3f7e26490fbf74463f7624"
+          },
+          "audit_rows": 50043,
+          "audit_max_known_at": "2022-12-31 00:00:00"
+        },
+        {
+          "method": "isotonic",
+          "roc_auc": 0.5365403546900688,
+          "accuracy": 0.5221509501828427,
+          "brier": 0.25450591270716316,
+          "log_loss": 0.931407666197413,
+          "ece": 0.05309818556630372,
+          "fit_proof": {
+            "cutoff": "2021-01-01",
+            "rows": 36704,
+            "max_observation_time": "2020-12-30 00:00:00",
+            "max_known_at": "2020-12-31 00:00:00",
+            "row_id_sha256": "bc8698dff30537468ad38e97850b2a20f20be6a80c3f7e26490fbf74463f7624"
+          },
+          "audit_rows": 50043,
+          "audit_max_known_at": "2022-12-31 00:00:00"
+        }
+      ],
+      "artifact": "composed-calibration-replay/1d/linear5--logistic-temporal-smooth/isotonic",
+      "fit_proof": {
+        "cutoff": "2023-01-01",
+        "rows": 114217,
+        "max_observation_time": "2022-12-30 00:00:00",
+        "max_known_at": "2022-12-31 00:00:00",
+        "row_id_sha256": "3bcad8ba1eac8261f3b4c448bf9d2fdabaf3b2cca4641592f4fb27289eade415"
+      },
+      "base_model": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\linear5\\1d\\val\\logistic-temporal-smooth\\model",
+      "calibrator_sha256": "f7616fbc65f0a0f78a987af93c49b380e7c7b1c0629d963c696690afec562725",
+      "reload_max_abs_error": 0.0,
+      "original_csv_probability_replay": "calibration/1d/linear5--logistic-temporal-smooth/isotonic",
+      "composed_native_replay": true,
+      "metrics": {
+        "roc_auc": 0.535567321563535,
+        "accuracy": 0.5309585858268705,
+        "brier": 0.2480568507632225,
+        "log_loss": 0.6892246524074567,
+        "ece": 0.016540164124633095,
+        "average_precision": 0.49568877529045263
+      },
+      "economics": [
+        {
+          "policy": {
+            "threshold": 0.6,
+            "max_shares": 100,
+            "sizing": "confidence",
+            "allow_short": true,
+            "commission_bps": 0,
+            "slippage_bps": 0
+          },
+          "metrics": {
+            "n_signals": 63698,
+            "n_trades": 2774,
+            "cumulative_profit": 243060.66561940196,
+            "cem": 87.62100418868131,
+            "enough_trades": true,
+            "mean_profit_per_signal": 3.8158288426544313,
+            "profit_per_entry_notional": 0.004645414304602766,
+            "profit_per_turnover": 0.002328114680922139,
+            "win_rate": 0.6059841384282625,
+            "brier": 0.24805685076322248
+          },
+          "baseline_cem": 9.242778695438338,
+          "cem_delta_vs_baseline": 78.37822549324298
+        },
+        {
+          "policy": {
+            "threshold": 0.6,
+            "max_shares": 100,
+            "sizing": "confidence",
+            "allow_short": true,
+            "commission_bps": 5,
+            "slippage_bps": 5
+          },
+          "metrics": {
+            "n_signals": 63698,
+            "n_trades": 2774,
+            "cumulative_profit": 138658.30622912984,
+            "cem": 49.98496980141667,
+            "enough_trades": true,
+            "mean_profit_per_signal": 2.1768078468575127,
+            "profit_per_entry_notional": 0.00265005971890737,
+            "profit_per_turnover": 0.0013281146809221392,
+            "win_rate": 0.5623648161499639,
+            "brier": 0.24805685076322248
+          },
+          "baseline_cem": -8.301645370207067,
+          "cem_delta_vs_baseline": 58.28661517162374
+        },
+        {
+          "policy": {
+            "threshold": 0.6,
+            "max_shares": 100,
+            "sizing": "confidence",
+            "allow_short": true,
+            "commission_bps": 10,
+            "slippage_bps": 10
+          },
+          "metrics": {
+            "n_signals": 63698,
+            "n_trades": 2774,
+            "cumulative_profit": 34255.94683885765,
+            "cem": 12.348935414152,
+            "enough_trades": true,
+            "mean_profit_per_signal": 0.537786851060593,
+            "profit_per_entry_notional": 0.0006547051332119724,
+            "profit_per_turnover": 0.00032811468092213916,
+            "win_rate": 0.5082912761355444,
+            "brier": 0.24805685076322248
+          },
+          "baseline_cem": -25.846069435852467,
+          "cem_delta_vs_baseline": 38.195004850004466
+        }
+      ],
+      "prediction_sha256": "a138e8f83b7ae4fa63f8c5d740e780aa4d984b48d87a5dbe24ace6daeadc5cda"
+    },
+    {
+      "horizon": "1w",
+      "arm": "gpu_core--cb-no-causal-decomposition",
+      "method": "raw",
+      "chosen_on_audit": false,
+      "audit": [
+        {
+          "method": "raw",
+          "roc_auc": 0.46599085518667227,
+          "accuracy": 0.4738582480658847,
+          "brier": 0.3264056125260481,
+          "log_loss": 0.9067309086077892,
+          "ece": 0.23680987094660494,
+          "fit_proof": {
+            "cutoff": "2021-01-01",
+            "rows": 35834,
+            "max_observation_time": "2020-12-19 00:00:00",
+            "max_known_at": "2020-12-28 00:00:00",
+            "row_id_sha256": "2560b266d8295f61c66dde2c3aa3de1a855942f07cd93cca7b1e25bd0a0147d6"
+          },
+          "audit_rows": 48084,
+          "audit_max_known_at": "2022-12-26 00:00:00"
+        },
+        {
+          "method": "platt",
+          "roc_auc": 0.46599085518667227,
+          "accuracy": 0.46034023791697865,
+          "brier": 0.25076914310974896,
+          "log_loss": 0.6946858382995954,
+          "ece": 0.04967230789697556,
+          "fit_proof": {
+            "cutoff": "2021-01-01",
+            "rows": 35834,
+            "max_observation_time": "2020-12-19 00:00:00",
+            "max_known_at": "2020-12-28 00:00:00",
+            "row_id_sha256": "2560b266d8295f61c66dde2c3aa3de1a855942f07cd93cca7b1e25bd0a0147d6"
+          },
+          "audit_rows": 48084,
+          "audit_max_known_at": "2022-12-26 00:00:00"
+        },
+        {
+          "method": "isotonic",
+          "roc_auc": 0.47574423043167824,
+          "accuracy": 0.4766242409117378,
+          "brier": 0.2519076319559421,
+          "log_loss": 0.7376931329179721,
+          "ece": 0.042985552074608496,
+          "fit_proof": {
+            "cutoff": "2021-01-01",
+            "rows": 35834,
+            "max_observation_time": "2020-12-19 00:00:00",
+            "max_known_at": "2020-12-28 00:00:00",
+            "row_id_sha256": "2560b266d8295f61c66dde2c3aa3de1a855942f07cd93cca7b1e25bd0a0147d6"
+          },
+          "audit_rows": 48084,
+          "audit_max_known_at": "2022-12-26 00:00:00"
+        }
+      ],
+      "artifact": "calibration/1w/gpu_core--cb-no-causal-decomposition/raw",
+      "fit_proof": {
+        "cutoff": "2023-01-01",
+        "rows": 110973,
+        "max_observation_time": "2022-12-17 00:00:00",
+        "max_known_at": "2022-12-26 00:00:00",
+        "row_id_sha256": "1c6a09d7d5c7cf46a4915cc409234b68b0ab8238bc05a843f130543fd627f9fb"
+      },
+      "base_model": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1w\\val\\cb-no-causal-decomposition\\model",
+      "calibrator_sha256": "88497c5ebb23240dc0be89a5a6464a5e00e3caaa97db9689aa9936136307c304",
+      "reload_max_abs_error": 0.0,
+      "metrics": {
+        "roc_auc": 0.5478986205624747,
+        "accuracy": 0.5380418308578357,
+        "brier": 0.2741811886612244,
+        "log_loss": 0.7582584073268026,
+        "ece": 0.12835591733055307,
+        "average_precision": 0.5479035686875597
+      },
+      "economics": [
+        {
+          "policy": {
+            "threshold": 0.6,
+            "max_shares": 100,
+            "sizing": "confidence",
+            "allow_short": true,
+            "commission_bps": 0,
+            "slippage_bps": 0
+          },
+          "metrics": {
+            "n_signals": 62681,
+            "n_trades": 40690,
+            "cumulative_profit": 4802688.578605202,
+            "cem": 118.03117666761372,
+            "enough_trades": true,
+            "mean_profit_per_signal": 76.621122486961,
+            "profit_per_entry_notional": 0.009905450917711516,
+            "profit_per_turnover": 0.004968367949098691,
+            "win_rate": 0.5410174490046694,
+            "brier": 0.27418118866122443
+          },
+          "baseline_cem": 92.35316917383274,
+          "cem_delta_vs_baseline": 25.67800749378098
+        },
+        {
+          "policy": {
+            "threshold": 0.6,
+            "max_shares": 100,
+            "sizing": "confidence",
+            "allow_short": true,
+            "commission_bps": 5,
+            "slippage_bps": 5
+          },
+          "metrics": {
+            "n_signals": 62681,
+            "n_trades": 40690,
+            "cumulative_profit": 3836035.4184912336,
+            "cem": 94.27464778793889,
+            "enough_trades": true,
+            "mean_profit_per_signal": 61.1993334262573,
+            "profit_per_entry_notional": 0.007911747750153552,
+            "profit_per_turnover": 0.00396836794909869,
+            "win_rate": 0.5228557385106906,
+            "brier": 0.27418118866122443
+          },
+          "baseline_cem": 73.77937710548554,
+          "cem_delta_vs_baseline": 20.495270682453352
+        },
+        {
+          "policy": {
+            "threshold": 0.6,
+            "max_shares": 100,
+            "sizing": "confidence",
+            "allow_short": true,
+            "commission_bps": 10,
+            "slippage_bps": 10
+          },
+          "metrics": {
+            "n_signals": 62681,
+            "n_trades": 40690,
+            "cumulative_profit": 2869382.2583772666,
+            "cem": 70.51811890826411,
+            "enough_trades": true,
+            "mean_profit_per_signal": 45.777544365553624,
+            "profit_per_entry_notional": 0.0059180445825955915,
+            "profit_per_turnover": 0.0029683679490986907,
+            "win_rate": 0.5035635291226346,
+            "brier": 0.27418118866122443
+          },
+          "baseline_cem": 55.20558503713832,
+          "cem_delta_vs_baseline": 15.312533871125794
+        }
+      ],
+      "prediction_sha256": "edf72afb1bf34e2fbfbb3fcc727059dc0ee386235dbacea66f9df5accbadf6b2"
+    },
+    {
+      "horizon": "1w",
+      "arm": "gpu_core--cb-no-causal-decomposition",
+      "method": "platt",
+      "chosen_on_audit": false,
+      "audit": [
+        {
+          "method": "raw",
+          "roc_auc": 0.46599085518667227,
+          "accuracy": 0.4738582480658847,
+          "brier": 0.3264056125260481,
+          "log_loss": 0.9067309086077892,
+          "ece": 0.23680987094660494,
+          "fit_proof": {
+            "cutoff": "2021-01-01",
+            "rows": 35834,
+            "max_observation_time": "2020-12-19 00:00:00",
+            "max_known_at": "2020-12-28 00:00:00",
+            "row_id_sha256": "2560b266d8295f61c66dde2c3aa3de1a855942f07cd93cca7b1e25bd0a0147d6"
+          },
+          "audit_rows": 48084,
+          "audit_max_known_at": "2022-12-26 00:00:00"
+        },
+        {
+          "method": "platt",
+          "roc_auc": 0.46599085518667227,
+          "accuracy": 0.46034023791697865,
+          "brier": 0.25076914310974896,
+          "log_loss": 0.6946858382995954,
+          "ece": 0.04967230789697556,
+          "fit_proof": {
+            "cutoff": "2021-01-01",
+            "rows": 35834,
+            "max_observation_time": "2020-12-19 00:00:00",
+            "max_known_at": "2020-12-28 00:00:00",
+            "row_id_sha256": "2560b266d8295f61c66dde2c3aa3de1a855942f07cd93cca7b1e25bd0a0147d6"
+          },
+          "audit_rows": 48084,
+          "audit_max_known_at": "2022-12-26 00:00:00"
+        },
+        {
+          "method": "isotonic",
+          "roc_auc": 0.47574423043167824,
+          "accuracy": 0.4766242409117378,
+          "brier": 0.2519076319559421,
+          "log_loss": 0.7376931329179721,
+          "ece": 0.042985552074608496,
+          "fit_proof": {
+            "cutoff": "2021-01-01",
+            "rows": 35834,
+            "max_observation_time": "2020-12-19 00:00:00",
+            "max_known_at": "2020-12-28 00:00:00",
+            "row_id_sha256": "2560b266d8295f61c66dde2c3aa3de1a855942f07cd93cca7b1e25bd0a0147d6"
+          },
+          "audit_rows": 48084,
+          "audit_max_known_at": "2022-12-26 00:00:00"
+        }
+      ],
+      "artifact": "calibration/1w/gpu_core--cb-no-causal-decomposition/platt",
+      "fit_proof": {
+        "cutoff": "2023-01-01",
+        "rows": 110973,
+        "max_observation_time": "2022-12-17 00:00:00",
+        "max_known_at": "2022-12-26 00:00:00",
+        "row_id_sha256": "1c6a09d7d5c7cf46a4915cc409234b68b0ab8238bc05a843f130543fd627f9fb"
+      },
+      "base_model": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1w\\val\\cb-no-causal-decomposition\\model",
+      "calibrator_sha256": "c57d2b78824a69cb59630077a430848f131117cba3ca31ebeb0ad20490c5368f",
+      "reload_max_abs_error": 0.0,
+      "metrics": {
+        "roc_auc": 0.5478986205624747,
+        "accuracy": 0.5100110081204831,
+        "brier": 0.2495490336102336,
+        "log_loss": 0.6922431323335412,
+        "ece": 0.019849365345147273,
+        "average_precision": 0.5479035686875597
+      },
+      "economics": [
+        {
+          "policy": {
+            "threshold": 0.6,
+            "max_shares": 100,
+            "sizing": "confidence",
+            "allow_short": true,
+            "commission_bps": 0,
+            "slippage_bps": 0
+          },
+          "metrics": {
+            "n_signals": 62681,
+            "n_trades": 0,
+            "cumulative_profit": 0.0,
+            "cem": null,
+            "enough_trades": false,
+            "mean_profit_per_signal": 0.0,
+            "profit_per_entry_notional": null,
+            "profit_per_turnover": null,
+            "win_rate": null,
+            "brier": 0.2495490336102336
+          },
+          "baseline_cem": 92.35316917383274,
+          "cem_delta_vs_baseline": null
+        },
+        {
+          "policy": {
+            "threshold": 0.6,
+            "max_shares": 100,
+            "sizing": "confidence",
+            "allow_short": true,
+            "commission_bps": 5,
+            "slippage_bps": 5
+          },
+          "metrics": {
+            "n_signals": 62681,
+            "n_trades": 0,
+            "cumulative_profit": 0.0,
+            "cem": null,
+            "enough_trades": false,
+            "mean_profit_per_signal": 0.0,
+            "profit_per_entry_notional": null,
+            "profit_per_turnover": null,
+            "win_rate": null,
+            "brier": 0.2495490336102336
+          },
+          "baseline_cem": 73.77937710548554,
+          "cem_delta_vs_baseline": null
+        },
+        {
+          "policy": {
+            "threshold": 0.6,
+            "max_shares": 100,
+            "sizing": "confidence",
+            "allow_short": true,
+            "commission_bps": 10,
+            "slippage_bps": 10
+          },
+          "metrics": {
+            "n_signals": 62681,
+            "n_trades": 0,
+            "cumulative_profit": 0.0,
+            "cem": null,
+            "enough_trades": false,
+            "mean_profit_per_signal": 0.0,
+            "profit_per_entry_notional": null,
+            "profit_per_turnover": null,
+            "win_rate": null,
+            "brier": 0.2495490336102336
+          },
+          "baseline_cem": 55.20558503713832,
+          "cem_delta_vs_baseline": null
+        }
+      ],
+      "prediction_sha256": "97d1110b6934ef3ab9d092ebd717fae97ca65894f7a96af57f51e388da1a0e8b"
+    },
+    {
+      "horizon": "1w",
+      "arm": "gpu_core--cb-no-causal-decomposition",
+      "method": "isotonic",
+      "chosen_on_audit": true,
+      "audit": [
+        {
+          "method": "raw",
+          "roc_auc": 0.46599085518667227,
+          "accuracy": 0.4738582480658847,
+          "brier": 0.3264056125260481,
+          "log_loss": 0.9067309086077892,
+          "ece": 0.23680987094660494,
+          "fit_proof": {
+            "cutoff": "2021-01-01",
+            "rows": 35834,
+            "max_observation_time": "2020-12-19 00:00:00",
+            "max_known_at": "2020-12-28 00:00:00",
+            "row_id_sha256": "2560b266d8295f61c66dde2c3aa3de1a855942f07cd93cca7b1e25bd0a0147d6"
+          },
+          "audit_rows": 48084,
+          "audit_max_known_at": "2022-12-26 00:00:00"
+        },
+        {
+          "method": "platt",
+          "roc_auc": 0.46599085518667227,
+          "accuracy": 0.46034023791697865,
+          "brier": 0.25076914310974896,
+          "log_loss": 0.6946858382995954,
+          "ece": 0.04967230789697556,
+          "fit_proof": {
+            "cutoff": "2021-01-01",
+            "rows": 35834,
+            "max_observation_time": "2020-12-19 00:00:00",
+            "max_known_at": "2020-12-28 00:00:00",
+            "row_id_sha256": "2560b266d8295f61c66dde2c3aa3de1a855942f07cd93cca7b1e25bd0a0147d6"
+          },
+          "audit_rows": 48084,
+          "audit_max_known_at": "2022-12-26 00:00:00"
+        },
+        {
+          "method": "isotonic",
+          "roc_auc": 0.47574423043167824,
+          "accuracy": 0.4766242409117378,
+          "brier": 0.2519076319559421,
+          "log_loss": 0.7376931329179721,
+          "ece": 0.042985552074608496,
+          "fit_proof": {
+            "cutoff": "2021-01-01",
+            "rows": 35834,
+            "max_observation_time": "2020-12-19 00:00:00",
+            "max_known_at": "2020-12-28 00:00:00",
+            "row_id_sha256": "2560b266d8295f61c66dde2c3aa3de1a855942f07cd93cca7b1e25bd0a0147d6"
+          },
+          "audit_rows": 48084,
+          "audit_max_known_at": "2022-12-26 00:00:00"
+        }
+      ],
+      "artifact": "calibration/1w/gpu_core--cb-no-causal-decomposition/isotonic",
+      "fit_proof": {
+        "cutoff": "2023-01-01",
+        "rows": 110973,
+        "max_observation_time": "2022-12-17 00:00:00",
+        "max_known_at": "2022-12-26 00:00:00",
+        "row_id_sha256": "1c6a09d7d5c7cf46a4915cc409234b68b0ab8238bc05a843f130543fd627f9fb"
+      },
+      "base_model": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1w\\val\\cb-no-causal-decomposition\\model",
+      "calibrator_sha256": "662f7cedb38512ae7b32a78722e31f8d2ad6b2b257f0223b395280d6083be4fb",
+      "reload_max_abs_error": 0.0,
+      "metrics": {
+        "roc_auc": 0.541008889019758,
+        "accuracy": 0.518961088687162,
+        "brier": 0.24953836676406785,
+        "log_loss": 0.6922229744018078,
+        "ece": 0.024672517426343365,
+        "average_precision": 0.5244554983977363
+      },
+      "economics": [
+        {
+          "policy": {
+            "threshold": 0.6,
+            "max_shares": 100,
+            "sizing": "confidence",
+            "allow_short": true,
+            "commission_bps": 0,
+            "slippage_bps": 0
+          },
+          "metrics": {
+            "n_signals": 62681,
+            "n_trades": 0,
+            "cumulative_profit": 0.0,
+            "cem": null,
+            "enough_trades": false,
+            "mean_profit_per_signal": 0.0,
+            "profit_per_entry_notional": null,
+            "profit_per_turnover": null,
+            "win_rate": null,
+            "brier": 0.24953836676406788
+          },
+          "baseline_cem": 92.35316917383274,
+          "cem_delta_vs_baseline": null
+        },
+        {
+          "policy": {
+            "threshold": 0.6,
+            "max_shares": 100,
+            "sizing": "confidence",
+            "allow_short": true,
+            "commission_bps": 5,
+            "slippage_bps": 5
+          },
+          "metrics": {
+            "n_signals": 62681,
+            "n_trades": 0,
+            "cumulative_profit": 0.0,
+            "cem": null,
+            "enough_trades": false,
+            "mean_profit_per_signal": 0.0,
+            "profit_per_entry_notional": null,
+            "profit_per_turnover": null,
+            "win_rate": null,
+            "brier": 0.24953836676406788
+          },
+          "baseline_cem": 73.77937710548554,
+          "cem_delta_vs_baseline": null
+        },
+        {
+          "policy": {
+            "threshold": 0.6,
+            "max_shares": 100,
+            "sizing": "confidence",
+            "allow_short": true,
+            "commission_bps": 10,
+            "slippage_bps": 10
+          },
+          "metrics": {
+            "n_signals": 62681,
+            "n_trades": 0,
+            "cumulative_profit": 0.0,
+            "cem": null,
+            "enough_trades": false,
+            "mean_profit_per_signal": 0.0,
+            "profit_per_entry_notional": null,
+            "profit_per_turnover": null,
+            "win_rate": null,
+            "brier": 0.24953836676406788
+          },
+          "baseline_cem": 55.20558503713832,
+          "cem_delta_vs_baseline": null
+        }
+      ],
+      "prediction_sha256": "0ec303e696348d725bb27392d3224d4f037524d5df100392338c58ca95ae577e"
+    },
+    {
+      "horizon": "1w",
+      "arm": "linear5--logistic-temporal-smooth",
+      "method": "raw",
+      "chosen_on_audit": false,
+      "audit": [
+        {
+          "method": "raw",
+          "roc_auc": 0.5199316235204187,
+          "accuracy": 0.515576907079278,
+          "brier": 0.2511463579419923,
+          "log_loss": 0.6959992831938961,
+          "ece": 0.018960299098723807,
+          "fit_proof": {
+            "cutoff": "2021-01-01",
+            "rows": 35834,
+            "max_observation_time": "2020-12-19 00:00:00",
+            "max_known_at": "2020-12-28 00:00:00",
+            "row_id_sha256": "2560b266d8295f61c66dde2c3aa3de1a855942f07cd93cca7b1e25bd0a0147d6"
+          },
+          "audit_rows": 48084,
+          "audit_max_known_at": "2022-12-26 00:00:00"
+        },
+        {
+          "method": "platt",
+          "roc_auc": 0.5199316235204187,
+          "accuracy": 0.4970468347059313,
+          "brier": 0.2505389186607527,
+          "log_loss": 0.6942288658980786,
+          "ece": 0.02803614820774679,
+          "fit_proof": {
+            "cutoff": "2021-01-01",
+            "rows": 35834,
+            "max_observation_time": "2020-12-19 00:00:00",
+            "max_known_at": "2020-12-28 00:00:00",
+            "row_id_sha256": "2560b266d8295f61c66dde2c3aa3de1a855942f07cd93cca7b1e25bd0a0147d6"
+          },
+          "audit_rows": 48084,
+          "audit_max_known_at": "2022-12-26 00:00:00"
+        },
+        {
+          "method": "isotonic",
+          "roc_auc": 0.5202013930474654,
+          "accuracy": 0.5128525081108061,
+          "brier": 0.2691990983539727,
+          "log_loss": 1.1908622986936113,
+          "ece": 0.11417581176713293,
+          "fit_proof": {
+            "cutoff": "2021-01-01",
+            "rows": 35834,
+            "max_observation_time": "2020-12-19 00:00:00",
+            "max_known_at": "2020-12-28 00:00:00",
+            "row_id_sha256": "2560b266d8295f61c66dde2c3aa3de1a855942f07cd93cca7b1e25bd0a0147d6"
+          },
+          "audit_rows": 48084,
+          "audit_max_known_at": "2022-12-26 00:00:00"
+        }
+      ],
+      "artifact": "calibration/1w/linear5--logistic-temporal-smooth/raw",
+      "fit_proof": {
+        "cutoff": "2023-01-01",
+        "rows": 110973,
+        "max_observation_time": "2022-12-17 00:00:00",
+        "max_known_at": "2022-12-26 00:00:00",
+        "row_id_sha256": "1c6a09d7d5c7cf46a4915cc409234b68b0ab8238bc05a843f130543fd627f9fb"
+      },
+      "base_model": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\linear5\\1w\\val\\logistic-temporal-smooth\\model",
+      "calibrator_sha256": "88497c5ebb23240dc0be89a5a6464a5e00e3caaa97db9689aa9936136307c304",
+      "reload_max_abs_error": 0.0,
+      "metrics": {
+        "roc_auc": 0.5451666894330225,
+        "accuracy": 0.5272570635439766,
+        "brier": 0.24797787747016142,
+        "log_loss": 0.689056935904038,
+        "ece": 0.012353910152789551,
+        "average_precision": 0.5406376763833355
+      },
+      "economics": [
+        {
+          "policy": {
+            "threshold": 0.6,
+            "max_shares": 100,
+            "sizing": "confidence",
+            "allow_short": true,
+            "commission_bps": 0,
+            "slippage_bps": 0
+          },
+          "metrics": {
+            "n_signals": 62681,
+            "n_trades": 1732,
+            "cumulative_profit": 702809.3692181276,
+            "cem": 405.7790815347157,
+            "enough_trades": true,
+            "mean_profit_per_signal": 11.212478569552617,
+            "profit_per_entry_notional": 0.026298243079064088,
+            "profit_per_turnover": 0.013298810465996147,
+            "win_rate": 0.6558891454965358,
+            "brier": 0.24797787747016142
+          },
+          "baseline_cem": 92.35316917383274,
+          "cem_delta_vs_baseline": 313.425912360883
+        },
+        {
+          "policy": {
+            "threshold": 0.6,
+            "max_shares": 100,
+            "sizing": "confidence",
+            "allow_short": true,
+            "commission_bps": 5,
+            "slippage_bps": 5
+          },
+          "metrics": {
+            "n_signals": 62681,
+            "n_trades": 1732,
+            "cumulative_profit": 649961.8328903373,
+            "cem": 375.2666471653218,
+            "enough_trades": true,
+            "mean_profit_per_signal": 10.369359660668103,
+            "profit_per_entry_notional": 0.024320754705475612,
+            "profit_per_turnover": 0.012298810465996146,
+            "win_rate": 0.6385681293302541,
+            "brier": 0.24797787747016142
+          },
+          "baseline_cem": 73.77937710548554,
+          "cem_delta_vs_baseline": 301.48727005983625
+        },
+        {
+          "policy": {
+            "threshold": 0.6,
+            "max_shares": 100,
+            "sizing": "confidence",
+            "allow_short": true,
+            "commission_bps": 10,
+            "slippage_bps": 10
+          },
+          "metrics": {
+            "n_signals": 62681,
+            "n_trades": 1732,
+            "cumulative_profit": 597114.2965625471,
+            "cem": 344.7542127959279,
+            "enough_trades": true,
+            "mean_profit_per_signal": 9.526240751783588,
+            "profit_per_entry_notional": 0.022343266331887136,
+            "profit_per_turnover": 0.011298810465996146,
+            "win_rate": 0.6148960739030023,
+            "brier": 0.24797787747016142
+          },
+          "baseline_cem": 55.20558503713832,
+          "cem_delta_vs_baseline": 289.5486277587896
+        }
+      ],
+      "prediction_sha256": "ee03ce2932209072623a7d5f51dfbc94b507ae2be0de7d3ea97c1c5a34d82988"
+    },
+    {
+      "horizon": "1w",
+      "arm": "linear5--logistic-temporal-smooth",
+      "method": "platt",
+      "chosen_on_audit": false,
+      "audit": [
+        {
+          "method": "raw",
+          "roc_auc": 0.5199316235204187,
+          "accuracy": 0.515576907079278,
+          "brier": 0.2511463579419923,
+          "log_loss": 0.6959992831938961,
+          "ece": 0.018960299098723807,
+          "fit_proof": {
+            "cutoff": "2021-01-01",
+            "rows": 35834,
+            "max_observation_time": "2020-12-19 00:00:00",
+            "max_known_at": "2020-12-28 00:00:00",
+            "row_id_sha256": "2560b266d8295f61c66dde2c3aa3de1a855942f07cd93cca7b1e25bd0a0147d6"
+          },
+          "audit_rows": 48084,
+          "audit_max_known_at": "2022-12-26 00:00:00"
+        },
+        {
+          "method": "platt",
+          "roc_auc": 0.5199316235204187,
+          "accuracy": 0.4970468347059313,
+          "brier": 0.2505389186607527,
+          "log_loss": 0.6942288658980786,
+          "ece": 0.02803614820774679,
+          "fit_proof": {
+            "cutoff": "2021-01-01",
+            "rows": 35834,
+            "max_observation_time": "2020-12-19 00:00:00",
+            "max_known_at": "2020-12-28 00:00:00",
+            "row_id_sha256": "2560b266d8295f61c66dde2c3aa3de1a855942f07cd93cca7b1e25bd0a0147d6"
+          },
+          "audit_rows": 48084,
+          "audit_max_known_at": "2022-12-26 00:00:00"
+        },
+        {
+          "method": "isotonic",
+          "roc_auc": 0.5202013930474654,
+          "accuracy": 0.5128525081108061,
+          "brier": 0.2691990983539727,
+          "log_loss": 1.1908622986936113,
+          "ece": 0.11417581176713293,
+          "fit_proof": {
+            "cutoff": "2021-01-01",
+            "rows": 35834,
+            "max_observation_time": "2020-12-19 00:00:00",
+            "max_known_at": "2020-12-28 00:00:00",
+            "row_id_sha256": "2560b266d8295f61c66dde2c3aa3de1a855942f07cd93cca7b1e25bd0a0147d6"
+          },
+          "audit_rows": 48084,
+          "audit_max_known_at": "2022-12-26 00:00:00"
+        }
+      ],
+      "artifact": "calibration/1w/linear5--logistic-temporal-smooth/platt",
+      "fit_proof": {
+        "cutoff": "2023-01-01",
+        "rows": 110973,
+        "max_observation_time": "2022-12-17 00:00:00",
+        "max_known_at": "2022-12-26 00:00:00",
+        "row_id_sha256": "1c6a09d7d5c7cf46a4915cc409234b68b0ab8238bc05a843f130543fd627f9fb"
+      },
+      "base_model": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\linear5\\1w\\val\\logistic-temporal-smooth\\model",
+      "calibrator_sha256": "3e9ec36665082120fac772cd94698a2b382f526f3b006e0630998bdd9deb544a",
+      "reload_max_abs_error": 0.0,
+      "metrics": {
+        "roc_auc": 0.5451666894330225,
+        "accuracy": 0.5043952712943316,
+        "brier": 0.24993425922788115,
+        "log_loss": 0.6930153712172681,
+        "ece": 0.01278182274365336,
+        "average_precision": 0.5406376763833355
+      },
+      "economics": [
+        {
+          "policy": {
+            "threshold": 0.6,
+            "max_shares": 100,
+            "sizing": "confidence",
+            "allow_short": true,
+            "commission_bps": 0,
+            "slippage_bps": 0
+          },
+          "metrics": {
+            "n_signals": 62681,
+            "n_trades": 0,
+            "cumulative_profit": 0.0,
+            "cem": null,
+            "enough_trades": false,
+            "mean_profit_per_signal": 0.0,
+            "profit_per_entry_notional": null,
+            "profit_per_turnover": null,
+            "win_rate": null,
+            "brier": 0.24993425922788115
+          },
+          "baseline_cem": 92.35316917383274,
+          "cem_delta_vs_baseline": null
+        },
+        {
+          "policy": {
+            "threshold": 0.6,
+            "max_shares": 100,
+            "sizing": "confidence",
+            "allow_short": true,
+            "commission_bps": 5,
+            "slippage_bps": 5
+          },
+          "metrics": {
+            "n_signals": 62681,
+            "n_trades": 0,
+            "cumulative_profit": 0.0,
+            "cem": null,
+            "enough_trades": false,
+            "mean_profit_per_signal": 0.0,
+            "profit_per_entry_notional": null,
+            "profit_per_turnover": null,
+            "win_rate": null,
+            "brier": 0.24993425922788115
+          },
+          "baseline_cem": 73.77937710548554,
+          "cem_delta_vs_baseline": null
+        },
+        {
+          "policy": {
+            "threshold": 0.6,
+            "max_shares": 100,
+            "sizing": "confidence",
+            "allow_short": true,
+            "commission_bps": 10,
+            "slippage_bps": 10
+          },
+          "metrics": {
+            "n_signals": 62681,
+            "n_trades": 0,
+            "cumulative_profit": 0.0,
+            "cem": null,
+            "enough_trades": false,
+            "mean_profit_per_signal": 0.0,
+            "profit_per_entry_notional": null,
+            "profit_per_turnover": null,
+            "win_rate": null,
+            "brier": 0.24993425922788115
+          },
+          "baseline_cem": 55.20558503713832,
+          "cem_delta_vs_baseline": null
+        }
+      ],
+      "prediction_sha256": "c67fb81f0801fd67311adbc8de9cd2481eabb2bfc9cdec5d3f24eb3bac7df273"
+    },
+    {
+      "horizon": "1w",
+      "arm": "linear5--logistic-temporal-smooth",
+      "method": "isotonic",
+      "chosen_on_audit": true,
+      "audit": [
+        {
+          "method": "raw",
+          "roc_auc": 0.5199316235204187,
+          "accuracy": 0.515576907079278,
+          "brier": 0.2511463579419923,
+          "log_loss": 0.6959992831938961,
+          "ece": 0.018960299098723807,
+          "fit_proof": {
+            "cutoff": "2021-01-01",
+            "rows": 35834,
+            "max_observation_time": "2020-12-19 00:00:00",
+            "max_known_at": "2020-12-28 00:00:00",
+            "row_id_sha256": "2560b266d8295f61c66dde2c3aa3de1a855942f07cd93cca7b1e25bd0a0147d6"
+          },
+          "audit_rows": 48084,
+          "audit_max_known_at": "2022-12-26 00:00:00"
+        },
+        {
+          "method": "platt",
+          "roc_auc": 0.5199316235204187,
+          "accuracy": 0.4970468347059313,
+          "brier": 0.2505389186607527,
+          "log_loss": 0.6942288658980786,
+          "ece": 0.02803614820774679,
+          "fit_proof": {
+            "cutoff": "2021-01-01",
+            "rows": 35834,
+            "max_observation_time": "2020-12-19 00:00:00",
+            "max_known_at": "2020-12-28 00:00:00",
+            "row_id_sha256": "2560b266d8295f61c66dde2c3aa3de1a855942f07cd93cca7b1e25bd0a0147d6"
+          },
+          "audit_rows": 48084,
+          "audit_max_known_at": "2022-12-26 00:00:00"
+        },
+        {
+          "method": "isotonic",
+          "roc_auc": 0.5202013930474654,
+          "accuracy": 0.5128525081108061,
+          "brier": 0.2691990983539727,
+          "log_loss": 1.1908622986936113,
+          "ece": 0.11417581176713293,
+          "fit_proof": {
+            "cutoff": "2021-01-01",
+            "rows": 35834,
+            "max_observation_time": "2020-12-19 00:00:00",
+            "max_known_at": "2020-12-28 00:00:00",
+            "row_id_sha256": "2560b266d8295f61c66dde2c3aa3de1a855942f07cd93cca7b1e25bd0a0147d6"
+          },
+          "audit_rows": 48084,
+          "audit_max_known_at": "2022-12-26 00:00:00"
+        }
+      ],
+      "artifact": "calibration/1w/linear5--logistic-temporal-smooth/isotonic",
+      "fit_proof": {
+        "cutoff": "2023-01-01",
+        "rows": 110973,
+        "max_observation_time": "2022-12-17 00:00:00",
+        "max_known_at": "2022-12-26 00:00:00",
+        "row_id_sha256": "1c6a09d7d5c7cf46a4915cc409234b68b0ab8238bc05a843f130543fd627f9fb"
+      },
+      "base_model": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\linear5\\1w\\val\\logistic-temporal-smooth\\model",
+      "calibrator_sha256": "f2cef9ac10ee8857d3fea881852475a57658358c49075cbfb814796662313677",
+      "reload_max_abs_error": 0.0,
+      "metrics": {
+        "roc_auc": 0.5241605680120238,
+        "accuracy": 0.5043952712943316,
+        "brier": 0.24942051989349706,
+        "log_loss": 0.6919823891832859,
+        "ece": 0.00873914091884459,
+        "average_precision": 0.5079189970478949
+      },
+      "economics": [
+        {
+          "policy": {
+            "threshold": 0.6,
+            "max_shares": 100,
+            "sizing": "confidence",
+            "allow_short": true,
+            "commission_bps": 0,
+            "slippage_bps": 0
+          },
+          "metrics": {
+            "n_signals": 62681,
+            "n_trades": 0,
+            "cumulative_profit": 0.0,
+            "cem": null,
+            "enough_trades": false,
+            "mean_profit_per_signal": 0.0,
+            "profit_per_entry_notional": null,
+            "profit_per_turnover": null,
+            "win_rate": null,
+            "brier": 0.24942051989349706
+          },
+          "baseline_cem": 92.35316917383274,
+          "cem_delta_vs_baseline": null
+        },
+        {
+          "policy": {
+            "threshold": 0.6,
+            "max_shares": 100,
+            "sizing": "confidence",
+            "allow_short": true,
+            "commission_bps": 5,
+            "slippage_bps": 5
+          },
+          "metrics": {
+            "n_signals": 62681,
+            "n_trades": 0,
+            "cumulative_profit": 0.0,
+            "cem": null,
+            "enough_trades": false,
+            "mean_profit_per_signal": 0.0,
+            "profit_per_entry_notional": null,
+            "profit_per_turnover": null,
+            "win_rate": null,
+            "brier": 0.24942051989349706
+          },
+          "baseline_cem": 73.77937710548554,
+          "cem_delta_vs_baseline": null
+        },
+        {
+          "policy": {
+            "threshold": 0.6,
+            "max_shares": 100,
+            "sizing": "confidence",
+            "allow_short": true,
+            "commission_bps": 10,
+            "slippage_bps": 10
+          },
+          "metrics": {
+            "n_signals": 62681,
+            "n_trades": 0,
+            "cumulative_profit": 0.0,
+            "cem": null,
+            "enough_trades": false,
+            "mean_profit_per_signal": 0.0,
+            "profit_per_entry_notional": null,
+            "profit_per_turnover": null,
+            "win_rate": null,
+            "brier": 0.24942051989349706
+          },
+          "baseline_cem": 55.20558503713832,
+          "cem_delta_vs_baseline": null
+        }
+      ],
+      "prediction_sha256": "892364ce3223fdae278a92e035ffa3767a69d6cefb4d2c5f3323e0fce98e0a8a"
+    }
+  ],
+  "selection_fit_on_validation": false
+}

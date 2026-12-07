@@ -9,11 +9,30 @@ Stage3 — отдельный fixed-cohort workflow для сравнения м
 - baseline и константы, деревья и абляции (72 кейса), отбор признаков MI/mRMR/SHAP (96 кейсов), статистические модели (32 кейса) - полностью;
 - линейные L1/L2/ElasticNet/Ridge/smooth - полностью (40 кейсов); графовые - полностью (24 кейса); стат-признаки - 12 из 40;
 - итоговая сводка: 276 кейсов, 0 сбоев по всем завершённым шардам;
-- HPO деревьев stage1 завершён: 360/360 внутренних обучений, без отказов; stage2 и общая validation выбранных конфигураций ещё не выполнены.
+- HPO деревьев stage1 завершён: 360/360 внутренних обучений, без отказов; выбранные шесть tree-конфигураций теперь прошли final validation в short finish ниже. Stage2 отложен по текущему owner approval.
 - Лёгкий stat-feature шард (ARIMA, ES, matched comparator) завершён: 24/24 кейса, 8478/8478 внутренних fit-операций. Его результаты ниже приведены отдельно от опубликованной сводки 276 кейсов; дублирующиеся кейсы не суммируются.
-- Линейный HPO перезапущен двумя независимыми horizon-workers после диагностики старого запуска; полный согласованный этап исследования пока не завершён.
+- Линейные search4 workers заморожены для согласованного short finish; использованы только полностью завершённые trials. Полный первоначальный HPO-объём не объявляется выполненным.
 
-Победители по ROC-AUC на validation (protocol-cohort, seed 42):
+### Текущий согласованный short finish
+
+Пользователь **явно утвердил сокращённое завершение 2026-12-07**. Его четыре отдельные обязательные проверки: (1) final validation выбранных полностью завершённых HPO-конфигураций на той же locked когорте; (2) CEM и абсолютная Δ к baseline при неизменных 0+0 / 5+5 / 10+10 bps на сторону; (3) seeds 42/1729/2026 для уникальных per-horizon ROC-финалистов и, если отличается, экономического кандидата, плюс period/ticker stability по сохранённым прогнозам; (4) честные raw/Platt/isotonic probability metrics **и CEM**, с calibrator fit/audit только по зрелым train-OOF.
+
+Используются все 11 акций, горизонты 1d/1w и locked validation 63698/62681 строк; test 2025+ не читается. Повторное обучение всех inner folds не требуется: их реальные OOF artifacts переиспользуются с provenance. После этих проверок нужны reload финальных весов/препроцессинга/калибраторов и реально исполненный сводный notebook/report. ROC-AUC остаётся primary; не выбирается лучший случайный seed и не подстраивается threshold на validation.
+
+Все четыре проверки выполнены: 8 выбранных final base fits, 8 дополнительных seed fits, 16 scalar calibration fits и **0 новых OOF fits**. [Сводный отчёт](results/short-finish/report.md), [полная точность/acceptance](results/short-finish/short-finish-summary.json), [portable weights ZIP](results/short-finish/weights/short-finish-portable-weights.zip) и [manifest](results/short-finish/weights/manifest.json). Проверены 80 raw seed-provenance записей; неизвестных/несогласованных stochastic seeds нет. Paired bootstrap ограничен 200 повторениями и является описательной неопределённостью, не significance proof.
+
+| Горизонт | Raw ROC-финалист, seed42 | ROC-AUC | CEM при5+5 | Абсолютная Δ CEM | Сделки |
+|---|---|---:|---:|---:|---:|
+| 1d | SGD ElasticNet, selected trial15 | 0.559841305 | 17.105876713 | +25.407522083 | 10355 |
+| 1w | cb-no-causal-decomposition | 0.547898621 | 94.274647788 | +20.495270682 | 40690 |
+
+Это выбор **raw-моделей**. Отдельно train-OOF audit выбрал Platt для daily SGD и isotonic для weekly CatBoost; при неизменном threshold0.6 оба этих calibrated-варианта дают **0 сделок**, поэтому их CEM/Δ — `null`, не ноль и не обещание торгового улучшения. Все raw/Platt/isotonic варианты показаны, но не выбирались по validation. Descriptive smooth counterpart имеет выше raw CEM при5+5 (169.636375/375.266647), но лишь689/1732 сделки; это не портфельный чемпион. Native weights + preprocessing + composed maps проверены на фактическом inference с допуском1e-12; один isotonic CSV-vs-native replay исправлен без refit карт и без изменения train-audit выбора.
+
+Новый SGD не объявляется универсально стабильным: его raw CEM при5+5 меняется примерно от5.613 до20.647 между seeds42/1729/2026. Primary остаётся seed42, лучший случайный seed не выбирается.
+
+По **текущему явному owner approval отложены**, а не объявлены неудачными или выполненными: stage2, дополнительный graph/stat/smooth/ridge HPO, SARIMA/SARIMAX как признаки, refit/append/recency/dyadic/stack/odd-even/reset/correctors и полная последовательная ablation. Сохранённые результаты остаются доступными. Это завершение сокращённого объёма, не исходной полной исследовательской матрицы; публикация нового increment требует отдельного director review.
+
+Исторические лидеры опубликованной 276-case сводки до selected-HPO short finish (protocol-cohort, seed42):
 
 | Горизонт | Победитель | ROC-AUC | Δ к baseline | Brier |
 |---|---|---:|---:|---:|
@@ -124,6 +143,6 @@ $Report = 'C:/verified/local-or-remote/path/stage3-report-unique'
 
 ## Notebook
 
-`notebooks/stepan/stage3_model_selection.ipynb` читает completed/partial artifacts и использует общие replay/diagnostic функции. Путь задаётся в верхней config-ячейке (`CUML_STAGE3_STUDY_DIR` либо editable `Path`). По умолчанию notebook выводит, что artifacts отсутствуют; он не содержит fixture scores. Явно переданные metadata/anomaly files должны иметь точные aligned `row_id`; отсутствие их будет показано как «не доступно». Fixture-only smoke, если он выполнялся, хранится во внешнем scratch и не является исследовательским результатом.
+`notebooks/stepan/stage3_model_selection.ipynb` сначала использует `CUML_STAGE3_STUDY_DIR`, затем repository-relative `experiments/stage3/results/short-finish`, если опубликованные агрегаты присутствуют. Cached short-finish branch работает без удалённых prediction CSV/датасета и читает проверенные summary/diagnostics; обычный study по-прежнему допускает replay исходных CSV. Отсутствующие metadata/anomaly artifacts не подменяются фиктивными результатами.
 
-Исторический исполненный ноутбук с реальными результатами шарда `linear5`: `notebooks/stepan/stage3_model_selection_executed.ipynb` (12 ячеек, 0 ошибок при том исполнении). Он не перезапускался после добавления CEM baseline/Δ и не является подтверждением новых колонок; актуальный source notebook отображает их при новом replay.
+`notebooks/stepan/stage3_model_selection_executed.ipynb` теперь является фактически исполненным **сводным short-finish** notebook: 12 ячеек, 6 code cells, 0 ошибок, 7.17s. [Execution proof](results/short-finish/notebook-execution-proof.json) связывает source, итоговый summary и executed SHA256. Дополнительно все шесть cached cells прошли guarded local no-fit smoke: 100 case rows/4 finalist diagnostics при отсутствии всех100 исходных remote CSV paths.

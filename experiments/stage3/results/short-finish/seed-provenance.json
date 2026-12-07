@@ -1,0 +1,2522 @@
+{
+  "performed_by": "separate POST-RUN audit; running finalize driver did not validate imported seeds",
+  "input_summary_sha256": "b025455d3fe4da2a648704279d998d7e24438c92da50f7026eee3867034e92db",
+  "cases": [
+    {
+      "horizon": "1d",
+      "case": "baseline-reference-current-protocol",
+      "family": "catboost",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1d\\val\\baseline-reference-current-protocol\\model\\model.json",
+      "model_manifest_sha256": "460f432c5cefb6aeb9f7f565935f38430f91eb2779cad79ecfdd499211639fec",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "a7966174f99740116f1758ed08baee264bb0e20632f79ae4d8380716b986a217",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": 42,
+        "persisted_model_seed": 42,
+        "native_effective_params": {
+          "iterations": 300,
+          "depth": 6,
+          "learning_rate": 0.05,
+          "l2_leaf_reg": 10,
+          "bootstrap_type": "Bernoulli",
+          "subsample": 0.8,
+          "random_strength": 2,
+          "loss_function": "Logloss",
+          "random_seed": 42,
+          "thread_count": 4,
+          "allow_writing_files": false,
+          "verbose": false,
+          "task_type": "GPU"
+        }
+      }
+    },
+    {
+      "horizon": "1d",
+      "case": "gpu_core--catboost-current-default",
+      "family": "catboost",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1d\\val\\catboost-current-default\\model\\model.json",
+      "model_manifest_sha256": "2d504699812d4f6290dd4bbf1fe4462bedc04ff1e5cc9a15d1a16e666bd0f502",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "a7966174f99740116f1758ed08baee264bb0e20632f79ae4d8380716b986a217",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": 42,
+        "persisted_model_seed": 42,
+        "native_effective_params": {
+          "iterations": 2000,
+          "depth": 3,
+          "learning_rate": 0.03,
+          "l2_leaf_reg": 10,
+          "bootstrap_type": "Bernoulli",
+          "subsample": 0.8,
+          "random_strength": 2,
+          "loss_function": "Logloss",
+          "random_seed": 42,
+          "thread_count": 4,
+          "allow_writing_files": false,
+          "verbose": false,
+          "task_type": "CPU"
+        }
+      }
+    },
+    {
+      "horizon": "1d",
+      "case": "gpu_core--cb-no-causal-decomposition",
+      "family": "catboost",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1d\\val\\cb-no-causal-decomposition\\model\\model.json",
+      "model_manifest_sha256": "d22bc6595f8fa59a9146bb96df72beb57c414bbec728e178cc4a442c06d336b2",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "a7966174f99740116f1758ed08baee264bb0e20632f79ae4d8380716b986a217",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {
+          "iterations": 1000,
+          "depth": 6,
+          "learning_rate": 0.03,
+          "l2_leaf_reg": 10,
+          "bootstrap_type": "Bernoulli",
+          "subsample": 0.8,
+          "random_strength": 2,
+          "loss_function": "Logloss",
+          "random_seed": 42,
+          "thread_count": 4,
+          "allow_writing_files": false,
+          "verbose": false,
+          "task_type": "CPU"
+        }
+      }
+    },
+    {
+      "horizon": "1d",
+      "case": "gpu_core--cb-price-only",
+      "family": "catboost",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1d\\val\\cb-price-only\\model\\model.json",
+      "model_manifest_sha256": "86d87b34c474b35713a475a8dfa927eeb981c5c1dbabd13915ba1f5e0e3be9c6",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "a7966174f99740116f1758ed08baee264bb0e20632f79ae4d8380716b986a217",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {
+          "iterations": 1000,
+          "depth": 6,
+          "learning_rate": 0.03,
+          "l2_leaf_reg": 10,
+          "bootstrap_type": "Bernoulli",
+          "subsample": 0.8,
+          "random_strength": 2,
+          "loss_function": "Logloss",
+          "random_seed": 42,
+          "thread_count": 4,
+          "allow_writing_files": false,
+          "verbose": false,
+          "task_type": "CPU"
+        }
+      }
+    },
+    {
+      "horizon": "1d",
+      "case": "gpu_core--cb-price-peer",
+      "family": "catboost",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1d\\val\\cb-price-peer\\model\\model.json",
+      "model_manifest_sha256": "e101af5d78af42777777e95a801ef3fc15dc1ec86c4d064a11f7041d79a9d5b0",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "a7966174f99740116f1758ed08baee264bb0e20632f79ae4d8380716b986a217",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {
+          "iterations": 1000,
+          "depth": 6,
+          "learning_rate": 0.03,
+          "l2_leaf_reg": 10,
+          "bootstrap_type": "Bernoulli",
+          "subsample": 0.8,
+          "random_strength": 2,
+          "loss_function": "Logloss",
+          "random_seed": 42,
+          "thread_count": 4,
+          "allow_writing_files": false,
+          "verbose": false,
+          "task_type": "CPU"
+        }
+      }
+    },
+    {
+      "horizon": "1d",
+      "case": "gpu_core--cb-price-peer-macro",
+      "family": "catboost",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1d\\val\\cb-price-peer-macro\\model\\model.json",
+      "model_manifest_sha256": "6eec01f0beefdbc4034290f293b2eba672d299569a6aea654fcd22576ce45094",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "a7966174f99740116f1758ed08baee264bb0e20632f79ae4d8380716b986a217",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {
+          "iterations": 1000,
+          "depth": 6,
+          "learning_rate": 0.03,
+          "l2_leaf_reg": 10,
+          "bootstrap_type": "Bernoulli",
+          "subsample": 0.8,
+          "random_strength": 2,
+          "loss_function": "Logloss",
+          "random_seed": 42,
+          "thread_count": 4,
+          "allow_writing_files": false,
+          "verbose": false,
+          "task_type": "CPU"
+        }
+      }
+    },
+    {
+      "horizon": "1d",
+      "case": "gpu_core--cb-winsorized",
+      "family": "catboost",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1d\\val\\cb-winsorized\\model\\model.json",
+      "model_manifest_sha256": "a4d9e26236b7262f032bd4cf352a49209c617eeb2a088c2b5d2797335656d9a6",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "a7966174f99740116f1758ed08baee264bb0e20632f79ae4d8380716b986a217",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {
+          "iterations": 1000,
+          "depth": 6,
+          "learning_rate": 0.03,
+          "l2_leaf_reg": 10,
+          "bootstrap_type": "Bernoulli",
+          "subsample": 0.8,
+          "random_strength": 2,
+          "loss_function": "Logloss",
+          "random_seed": 42,
+          "thread_count": 4,
+          "allow_writing_files": false,
+          "verbose": false,
+          "task_type": "CPU"
+        }
+      }
+    },
+    {
+      "horizon": "1d",
+      "case": "gpu_core--lightgbm",
+      "family": "lightgbm",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1d\\val\\lightgbm\\model\\model.json",
+      "model_manifest_sha256": "9dbc42aaf5f2e3fda0fe1e4bb94a80884b84465c6574a42618eb2ebb579aab95",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "a7966174f99740116f1758ed08baee264bb0e20632f79ae4d8380716b986a217",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {
+          "n_jobs": 4,
+          "random_state": 42,
+          "verbosity": -1,
+          "n_estimators": 1000,
+          "max_depth": 6,
+          "learning_rate": 0.03
+        }
+      }
+    },
+    {
+      "horizon": "1d",
+      "case": "gpu_core--xgboost-additional",
+      "family": "xgboost",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1d\\val\\xgboost-additional\\model\\model.json",
+      "model_manifest_sha256": "d7ea8c08e17652898ea41d7915de73014357efb2ad18599d04a4d3e3ed697a30",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "a7966174f99740116f1758ed08baee264bb0e20632f79ae4d8380716b986a217",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {
+          "n_jobs": 4,
+          "random_state": 42,
+          "tree_method": "hist",
+          "n_estimators": 1000,
+          "max_depth": 6,
+          "learning_rate": 0.03
+        }
+      }
+    },
+    {
+      "horizon": "1w",
+      "case": "baseline-reference-current-protocol",
+      "family": "catboost",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1w\\val\\baseline-reference-current-protocol\\model\\model.json",
+      "model_manifest_sha256": "b6d2032e7e783c4f2fcfe9dd228ca94c97f31b34d8330d9636c47dce356165e6",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "a7966174f99740116f1758ed08baee264bb0e20632f79ae4d8380716b986a217",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": 42,
+        "persisted_model_seed": 42,
+        "native_effective_params": {
+          "iterations": 300,
+          "depth": 6,
+          "learning_rate": 0.05,
+          "l2_leaf_reg": 10,
+          "bootstrap_type": "Bernoulli",
+          "subsample": 0.8,
+          "random_strength": 2,
+          "loss_function": "Logloss",
+          "random_seed": 42,
+          "thread_count": 4,
+          "allow_writing_files": false,
+          "verbose": false,
+          "task_type": "GPU"
+        }
+      }
+    },
+    {
+      "horizon": "1w",
+      "case": "gpu_core--catboost-current-default",
+      "family": "catboost",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1w\\val\\catboost-current-default\\model\\model.json",
+      "model_manifest_sha256": "133f59574982477b7dfed707443c3ca25ae82fce799a2564e2800d07c94818d7",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "a7966174f99740116f1758ed08baee264bb0e20632f79ae4d8380716b986a217",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": 42,
+        "persisted_model_seed": 42,
+        "native_effective_params": {
+          "iterations": 2000,
+          "depth": 3,
+          "learning_rate": 0.03,
+          "l2_leaf_reg": 10,
+          "bootstrap_type": "Bernoulli",
+          "subsample": 0.8,
+          "random_strength": 2,
+          "loss_function": "Logloss",
+          "random_seed": 42,
+          "thread_count": 4,
+          "allow_writing_files": false,
+          "verbose": false,
+          "task_type": "CPU"
+        }
+      }
+    },
+    {
+      "horizon": "1w",
+      "case": "gpu_core--cb-no-causal-decomposition",
+      "family": "catboost",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1w\\val\\cb-no-causal-decomposition\\model\\model.json",
+      "model_manifest_sha256": "3d6bb7dcd612502ee1b352ad223d52c8e10a9f71b9ad86a3b33b0361a414eb99",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "a7966174f99740116f1758ed08baee264bb0e20632f79ae4d8380716b986a217",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {
+          "iterations": 1000,
+          "depth": 6,
+          "learning_rate": 0.03,
+          "l2_leaf_reg": 10,
+          "bootstrap_type": "Bernoulli",
+          "subsample": 0.8,
+          "random_strength": 2,
+          "loss_function": "Logloss",
+          "random_seed": 42,
+          "thread_count": 4,
+          "allow_writing_files": false,
+          "verbose": false,
+          "task_type": "CPU"
+        }
+      }
+    },
+    {
+      "horizon": "1w",
+      "case": "gpu_core--cb-price-only",
+      "family": "catboost",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1w\\val\\cb-price-only\\model\\model.json",
+      "model_manifest_sha256": "98a5652c064583b1d1e18977da79d6c35c04043bea6a170a5178cb72cc2581e7",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "a7966174f99740116f1758ed08baee264bb0e20632f79ae4d8380716b986a217",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {
+          "iterations": 1000,
+          "depth": 6,
+          "learning_rate": 0.03,
+          "l2_leaf_reg": 10,
+          "bootstrap_type": "Bernoulli",
+          "subsample": 0.8,
+          "random_strength": 2,
+          "loss_function": "Logloss",
+          "random_seed": 42,
+          "thread_count": 4,
+          "allow_writing_files": false,
+          "verbose": false,
+          "task_type": "CPU"
+        }
+      }
+    },
+    {
+      "horizon": "1w",
+      "case": "gpu_core--cb-price-peer",
+      "family": "catboost",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1w\\val\\cb-price-peer\\model\\model.json",
+      "model_manifest_sha256": "6bc957589756568604f520651d1d475e3cccb6f0944a5dc5c05214eb65408a3d",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "a7966174f99740116f1758ed08baee264bb0e20632f79ae4d8380716b986a217",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {
+          "iterations": 1000,
+          "depth": 6,
+          "learning_rate": 0.03,
+          "l2_leaf_reg": 10,
+          "bootstrap_type": "Bernoulli",
+          "subsample": 0.8,
+          "random_strength": 2,
+          "loss_function": "Logloss",
+          "random_seed": 42,
+          "thread_count": 4,
+          "allow_writing_files": false,
+          "verbose": false,
+          "task_type": "CPU"
+        }
+      }
+    },
+    {
+      "horizon": "1w",
+      "case": "gpu_core--cb-price-peer-macro",
+      "family": "catboost",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1w\\val\\cb-price-peer-macro\\model\\model.json",
+      "model_manifest_sha256": "39a6d69a172be42cb7c5e24ad0bdb646f980479eda6a11bcc1a753a260f3b588",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "a7966174f99740116f1758ed08baee264bb0e20632f79ae4d8380716b986a217",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {
+          "iterations": 1000,
+          "depth": 6,
+          "learning_rate": 0.03,
+          "l2_leaf_reg": 10,
+          "bootstrap_type": "Bernoulli",
+          "subsample": 0.8,
+          "random_strength": 2,
+          "loss_function": "Logloss",
+          "random_seed": 42,
+          "thread_count": 4,
+          "allow_writing_files": false,
+          "verbose": false,
+          "task_type": "CPU"
+        }
+      }
+    },
+    {
+      "horizon": "1w",
+      "case": "gpu_core--cb-winsorized",
+      "family": "catboost",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1w\\val\\cb-winsorized\\model\\model.json",
+      "model_manifest_sha256": "ad91df90266c190c96ba1809f92fbbda9fbe79e4b0a5ff7d69fc8845b64229b5",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "a7966174f99740116f1758ed08baee264bb0e20632f79ae4d8380716b986a217",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {
+          "iterations": 1000,
+          "depth": 6,
+          "learning_rate": 0.03,
+          "l2_leaf_reg": 10,
+          "bootstrap_type": "Bernoulli",
+          "subsample": 0.8,
+          "random_strength": 2,
+          "loss_function": "Logloss",
+          "random_seed": 42,
+          "thread_count": 4,
+          "allow_writing_files": false,
+          "verbose": false,
+          "task_type": "CPU"
+        }
+      }
+    },
+    {
+      "horizon": "1w",
+      "case": "gpu_core--lightgbm",
+      "family": "lightgbm",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1w\\val\\lightgbm\\model\\model.json",
+      "model_manifest_sha256": "8eb9ff060eee41e74f7e2d5c09c49eb9e4590f29ec83029b4072f39b36c59243",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "a7966174f99740116f1758ed08baee264bb0e20632f79ae4d8380716b986a217",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {
+          "n_jobs": 4,
+          "random_state": 42,
+          "verbosity": -1,
+          "n_estimators": 1000,
+          "max_depth": 6,
+          "learning_rate": 0.03
+        }
+      }
+    },
+    {
+      "horizon": "1w",
+      "case": "gpu_core--xgboost-additional",
+      "family": "xgboost",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\gpu_core\\1w\\val\\xgboost-additional\\model\\model.json",
+      "model_manifest_sha256": "e616b02d6839fe093d7a996b2e977c74babf033200667e1584a3758fd03af5b3",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "a7966174f99740116f1758ed08baee264bb0e20632f79ae4d8380716b986a217",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {
+          "n_jobs": 4,
+          "random_state": 42,
+          "tree_method": "hist",
+          "n_estimators": 1000,
+          "max_depth": 6,
+          "learning_rate": 0.03
+        }
+      }
+    },
+    {
+      "horizon": "1d",
+      "case": "graph--frozen-graph-catboost-hybrid",
+      "family": "graph_hybrid",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\graph\\1d\\val\\frozen-graph-catboost-hybrid\\model\\model.json",
+      "model_manifest_sha256": "8ff04c49dc8970115a095027a7151e9193c11324d09f02086646a319f6d12aec",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "1e33aca38c34679496f8a7bd3021b0c95108a817a48726e7ed499842e4d3e652",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {},
+        "native_graph_params_seed": null,
+        "hash_bound_original_source_default": {
+          "source": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\snapshots\\20261206T201827Z-baseline-native\\src\\rp_gcn.py",
+          "source_sha256": "113c2204085711f4c1827f59510ad2941db4c86c8f8adf5a7f57dc9ca8093a28",
+          "resolved_default": 42,
+          "actual_adapter_rng_calls": [
+            "torch.manual_seed(int(params.get('seed', 42)))",
+            "np.random.default_rng(int(params.get('seed', 42)))"
+          ],
+          "seed_default_occurrences": [
+            42,
+            42,
+            42
+          ],
+          "claim": "source-resolved seed, not a GPU determinism claim"
+        }
+      }
+    },
+    {
+      "horizon": "1d",
+      "case": "graph--rp-gcn-binary",
+      "family": "rp_gcn",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\graph\\1d\\val\\rp-gcn-binary\\model\\model.json",
+      "model_manifest_sha256": "67553b3b6c58c6975c597d85e67d37304b04ea08ad5114f8465c829a644964b9",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "1e33aca38c34679496f8a7bd3021b0c95108a817a48726e7ed499842e4d3e652",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {},
+        "native_graph_params_seed": null,
+        "hash_bound_original_source_default": {
+          "source": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\snapshots\\20261206T201827Z-baseline-native\\src\\rp_gcn.py",
+          "source_sha256": "113c2204085711f4c1827f59510ad2941db4c86c8f8adf5a7f57dc9ca8093a28",
+          "resolved_default": 42,
+          "actual_adapter_rng_calls": [
+            "torch.manual_seed(int(params.get('seed', 42)))",
+            "np.random.default_rng(int(params.get('seed', 42)))"
+          ],
+          "seed_default_occurrences": [
+            42,
+            42,
+            42
+          ],
+          "claim": "source-resolved seed, not a GPU determinism claim"
+        }
+      }
+    },
+    {
+      "horizon": "1d",
+      "case": "graph--rp-gcn-weighted",
+      "family": "rp_gcn",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\graph\\1d\\val\\rp-gcn-weighted\\model\\model.json",
+      "model_manifest_sha256": "176764089110773652fb25b1d1be04904b5cc40600291fbb9b65381c1f1c741c",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "1e33aca38c34679496f8a7bd3021b0c95108a817a48726e7ed499842e4d3e652",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {},
+        "native_graph_params_seed": null,
+        "hash_bound_original_source_default": {
+          "source": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\snapshots\\20261206T201827Z-baseline-native\\src\\rp_gcn.py",
+          "source_sha256": "113c2204085711f4c1827f59510ad2941db4c86c8f8adf5a7f57dc9ca8093a28",
+          "resolved_default": 42,
+          "actual_adapter_rng_calls": [
+            "torch.manual_seed(int(params.get('seed', 42)))",
+            "np.random.default_rng(int(params.get('seed', 42)))"
+          ],
+          "seed_default_occurrences": [
+            42,
+            42,
+            42
+          ],
+          "claim": "source-resolved seed, not a GPU determinism claim"
+        }
+      }
+    },
+    {
+      "horizon": "1w",
+      "case": "graph--frozen-graph-catboost-hybrid",
+      "family": "graph_hybrid",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\graph\\1w\\val\\frozen-graph-catboost-hybrid\\model\\model.json",
+      "model_manifest_sha256": "fb6f869ccfbf6da5de2d7b0dee17ecacee752aac57fa444e810e17b2ccc53f44",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "1e33aca38c34679496f8a7bd3021b0c95108a817a48726e7ed499842e4d3e652",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {},
+        "native_graph_params_seed": null,
+        "hash_bound_original_source_default": {
+          "source": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\snapshots\\20261206T201827Z-baseline-native\\src\\rp_gcn.py",
+          "source_sha256": "113c2204085711f4c1827f59510ad2941db4c86c8f8adf5a7f57dc9ca8093a28",
+          "resolved_default": 42,
+          "actual_adapter_rng_calls": [
+            "torch.manual_seed(int(params.get('seed', 42)))",
+            "np.random.default_rng(int(params.get('seed', 42)))"
+          ],
+          "seed_default_occurrences": [
+            42,
+            42,
+            42
+          ],
+          "claim": "source-resolved seed, not a GPU determinism claim"
+        }
+      }
+    },
+    {
+      "horizon": "1w",
+      "case": "graph--rp-gcn-binary",
+      "family": "rp_gcn",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\graph\\1w\\val\\rp-gcn-binary\\model\\model.json",
+      "model_manifest_sha256": "0ae97ef57212f00ee5dfed0f60bf7e2730478b00dcabb0a862daf675511219ae",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "1e33aca38c34679496f8a7bd3021b0c95108a817a48726e7ed499842e4d3e652",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {},
+        "native_graph_params_seed": null,
+        "hash_bound_original_source_default": {
+          "source": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\snapshots\\20261206T201827Z-baseline-native\\src\\rp_gcn.py",
+          "source_sha256": "113c2204085711f4c1827f59510ad2941db4c86c8f8adf5a7f57dc9ca8093a28",
+          "resolved_default": 42,
+          "actual_adapter_rng_calls": [
+            "torch.manual_seed(int(params.get('seed', 42)))",
+            "np.random.default_rng(int(params.get('seed', 42)))"
+          ],
+          "seed_default_occurrences": [
+            42,
+            42,
+            42
+          ],
+          "claim": "source-resolved seed, not a GPU determinism claim"
+        }
+      }
+    },
+    {
+      "horizon": "1w",
+      "case": "graph--rp-gcn-weighted",
+      "family": "rp_gcn",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\graph\\1w\\val\\rp-gcn-weighted\\model\\model.json",
+      "model_manifest_sha256": "afccb22a34bae2f8204e4688ea83bd15946e63b4613b497dedf4b386e47ab5de",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "1e33aca38c34679496f8a7bd3021b0c95108a817a48726e7ed499842e4d3e652",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {},
+        "native_graph_params_seed": null,
+        "hash_bound_original_source_default": {
+          "source": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\snapshots\\20261206T201827Z-baseline-native\\src\\rp_gcn.py",
+          "source_sha256": "113c2204085711f4c1827f59510ad2941db4c86c8f8adf5a7f57dc9ca8093a28",
+          "resolved_default": 42,
+          "actual_adapter_rng_calls": [
+            "torch.manual_seed(int(params.get('seed', 42)))",
+            "np.random.default_rng(int(params.get('seed', 42)))"
+          ],
+          "seed_default_occurrences": [
+            42,
+            42,
+            42
+          ],
+          "claim": "source-resolved seed, not a GPU determinism claim"
+        }
+      }
+    },
+    {
+      "horizon": "1d",
+      "case": "linear5--logistic-elastic",
+      "family": "logistic",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\linear5\\1d\\val\\logistic-elastic\\model\\model.json",
+      "model_manifest_sha256": "e720ec3f9ff742f42f6d6f4b2288ef64b4ff0acdb31bdc2f7ee37945f65d29d4",
+      "source_manifest_sha256": "9c988c5926f8c3a09d0d2f1c57c78044b5ba3245600574241b303540ac36a388",
+      "config_sha256": "e3693480de32ed8d113b0788e1ea9e8be88b158600319b517393c71ef942dca5",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {
+          "loss": "log_loss",
+          "penalty": "elasticnet",
+          "alpha": 5.8558637691852735e-06,
+          "l1_ratio": 0.5,
+          "max_iter": 2000,
+          "tol": 0.0001,
+          "random_state": 42
+        }
+      }
+    },
+    {
+      "horizon": "1d",
+      "case": "linear5--logistic-l1",
+      "family": "logistic",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\linear5\\1d\\val\\logistic-l1\\model\\model.json",
+      "model_manifest_sha256": "1518c5ca48ca299758f286c7479ccc8dfc1bdff38ca1e8eea466d5fcd31d4cbb",
+      "source_manifest_sha256": "9c988c5926f8c3a09d0d2f1c57c78044b5ba3245600574241b303540ac36a388",
+      "config_sha256": "e3693480de32ed8d113b0788e1ea9e8be88b158600319b517393c71ef942dca5",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {
+          "loss": "log_loss",
+          "penalty": "l1",
+          "alpha": 5.8558637691852735e-06,
+          "max_iter": 2000,
+          "tol": 0.0001,
+          "random_state": 42
+        }
+      }
+    },
+    {
+      "horizon": "1d",
+      "case": "linear5--logistic-l2",
+      "family": "logistic",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\linear5\\1d\\val\\logistic-l2\\model\\model.json",
+      "model_manifest_sha256": "0e073f5b219d48d5defcf78ea36cde8d829cd43bedfdb79f1fa0b690c9e8cad6",
+      "source_manifest_sha256": "9c988c5926f8c3a09d0d2f1c57c78044b5ba3245600574241b303540ac36a388",
+      "config_sha256": "e3693480de32ed8d113b0788e1ea9e8be88b158600319b517393c71ef942dca5",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {
+          "solver": "liblinear",
+          "C": 1.0,
+          "max_iter": 1000,
+          "tol": 0.0001,
+          "random_state": 42
+        }
+      }
+    },
+    {
+      "horizon": "1d",
+      "case": "linear5--logistic-temporal-smooth",
+      "family": "logistic_smooth",
+      "status": "no-stochastic-seed-parameter; nominal-primary42; actual-repeat-evidence-recorded",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": null,
+      "stochastic_seed_not_applicable": true,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\linear5\\1d\\val\\logistic-temporal-smooth\\model\\model.json",
+      "model_manifest_sha256": "0af4f8fdb8b3c2726bb7bb5024a4df90778b233f4cd6a777db64285037f555f7",
+      "source_manifest_sha256": "9c988c5926f8c3a09d0d2f1c57c78044b5ba3245600574241b303540ac36a388",
+      "config_sha256": "e3693480de32ed8d113b0788e1ea9e8be88b158600319b517393c71ef942dca5",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {},
+        "nominal_seed_note": "Smooth optimizer has no stochastic seed parameter;42 is the primary evaluation label, not a recorded RNG state.",
+        "actual_repeated_seed_prediction_deltas": [
+          {
+            "horizon": "1d",
+            "raw_case": "linear5--logistic-temporal-smooth",
+            "role": "descriptive-5plus5-CEM-counterpart-not-portfolio-champion",
+            "seed": 42,
+            "case": "linear5--logistic-temporal-smooth",
+            "roc_auc": 0.537245735623157,
+            "cem_5plus5": 169.63637470401906,
+            "max_abs_prediction_delta_from_seed42": 0.0
+          },
+          {
+            "horizon": "1d",
+            "raw_case": "linear5--logistic-temporal-smooth",
+            "role": "descriptive-5plus5-CEM-counterpart-not-portfolio-champion",
+            "seed": 1729,
+            "case": "linear5--logistic-temporal-smooth-seed1729",
+            "roc_auc": 0.537245735623157,
+            "cem_5plus5": 169.63637470401906,
+            "max_abs_prediction_delta_from_seed42": 0.0
+          },
+          {
+            "horizon": "1d",
+            "raw_case": "linear5--logistic-temporal-smooth",
+            "role": "descriptive-5plus5-CEM-counterpart-not-portfolio-champion",
+            "seed": 2026,
+            "case": "linear5--logistic-temporal-smooth-seed2026",
+            "roc_auc": 0.537245735623157,
+            "cem_5plus5": 169.63637470401906,
+            "max_abs_prediction_delta_from_seed42": 0.0
+          }
+        ],
+        "observed_equal_to_primary_at_1e12": true
+      }
+    },
+    {
+      "horizon": "1d",
+      "case": "linear5--time-series-ridge",
+      "family": "linear_return",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\linear5\\1d\\val\\time-series-ridge\\model\\model.json",
+      "model_manifest_sha256": "daffa584e319610ddee66fee093cc808c3901e41a9d4a6197c99a7e73d6a4396",
+      "source_manifest_sha256": "9c988c5926f8c3a09d0d2f1c57c78044b5ba3245600574241b303540ac36a388",
+      "config_sha256": "e3693480de32ed8d113b0788e1ea9e8be88b158600319b517393c71ef942dca5",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {},
+        "native_mapper_effective_params": {
+          "solver": "lbfgs",
+          "C": 1000000.0,
+          "max_iter": 20000,
+          "tol": 0.0001,
+          "random_state": 42
+        }
+      }
+    },
+    {
+      "horizon": "1w",
+      "case": "linear5--logistic-elastic",
+      "family": "logistic",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\linear5\\1w\\val\\logistic-elastic\\model\\model.json",
+      "model_manifest_sha256": "6fa174fb1c36c6f3d27af2ef5a3f4162bd9b87ba601d7e7a0bf161b04683ff5a",
+      "source_manifest_sha256": "9c988c5926f8c3a09d0d2f1c57c78044b5ba3245600574241b303540ac36a388",
+      "config_sha256": "e3693480de32ed8d113b0788e1ea9e8be88b158600319b517393c71ef942dca5",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {
+          "loss": "log_loss",
+          "penalty": "elasticnet",
+          "alpha": 5.942512137581041e-06,
+          "l1_ratio": 0.5,
+          "max_iter": 2000,
+          "tol": 0.0001,
+          "random_state": 42
+        }
+      }
+    },
+    {
+      "horizon": "1w",
+      "case": "linear5--logistic-l1",
+      "family": "logistic",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\linear5\\1w\\val\\logistic-l1\\model\\model.json",
+      "model_manifest_sha256": "a522d04f55f0fd7069abadcc8f5742348a153af11f13cae59347c9c60e485ec3",
+      "source_manifest_sha256": "9c988c5926f8c3a09d0d2f1c57c78044b5ba3245600574241b303540ac36a388",
+      "config_sha256": "e3693480de32ed8d113b0788e1ea9e8be88b158600319b517393c71ef942dca5",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {
+          "loss": "log_loss",
+          "penalty": "l1",
+          "alpha": 5.942512137581041e-06,
+          "max_iter": 2000,
+          "tol": 0.0001,
+          "random_state": 42
+        }
+      }
+    },
+    {
+      "horizon": "1w",
+      "case": "linear5--logistic-l2",
+      "family": "logistic",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\linear5\\1w\\val\\logistic-l2\\model\\model.json",
+      "model_manifest_sha256": "d0ebaa7f53cb1f98400f78dce62328a48ccd2cb745f0e9fc8abfab4526cb6e70",
+      "source_manifest_sha256": "9c988c5926f8c3a09d0d2f1c57c78044b5ba3245600574241b303540ac36a388",
+      "config_sha256": "e3693480de32ed8d113b0788e1ea9e8be88b158600319b517393c71ef942dca5",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {
+          "solver": "liblinear",
+          "C": 1.0,
+          "max_iter": 1000,
+          "tol": 0.0001,
+          "random_state": 42
+        }
+      }
+    },
+    {
+      "horizon": "1w",
+      "case": "linear5--logistic-temporal-smooth",
+      "family": "logistic_smooth",
+      "status": "no-stochastic-seed-parameter; nominal-primary42; actual-repeat-evidence-recorded",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": null,
+      "stochastic_seed_not_applicable": true,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\linear5\\1w\\val\\logistic-temporal-smooth\\model\\model.json",
+      "model_manifest_sha256": "e554021e1a9328d390a4b6078fbc1f112d865a30d03feeb7c3059d65e4050085",
+      "source_manifest_sha256": "9c988c5926f8c3a09d0d2f1c57c78044b5ba3245600574241b303540ac36a388",
+      "config_sha256": "e3693480de32ed8d113b0788e1ea9e8be88b158600319b517393c71ef942dca5",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {},
+        "nominal_seed_note": "Smooth optimizer has no stochastic seed parameter;42 is the primary evaluation label, not a recorded RNG state.",
+        "actual_repeated_seed_prediction_deltas": [
+          {
+            "horizon": "1w",
+            "raw_case": "linear5--logistic-temporal-smooth",
+            "role": "descriptive-5plus5-CEM-counterpart-not-portfolio-champion",
+            "seed": 42,
+            "case": "linear5--logistic-temporal-smooth",
+            "roc_auc": 0.5451666894330225,
+            "cem_5plus5": 375.2666471653218,
+            "max_abs_prediction_delta_from_seed42": 0.0
+          },
+          {
+            "horizon": "1w",
+            "raw_case": "linear5--logistic-temporal-smooth",
+            "role": "descriptive-5plus5-CEM-counterpart-not-portfolio-champion",
+            "seed": 1729,
+            "case": "linear5--logistic-temporal-smooth-seed1729",
+            "roc_auc": 0.5451666894330225,
+            "cem_5plus5": 375.2666471653218,
+            "max_abs_prediction_delta_from_seed42": 0.0
+          },
+          {
+            "horizon": "1w",
+            "raw_case": "linear5--logistic-temporal-smooth",
+            "role": "descriptive-5plus5-CEM-counterpart-not-portfolio-champion",
+            "seed": 2026,
+            "case": "linear5--logistic-temporal-smooth-seed2026",
+            "roc_auc": 0.5451666894330225,
+            "cem_5plus5": 375.2666471653218,
+            "max_abs_prediction_delta_from_seed42": 0.0
+          }
+        ],
+        "observed_equal_to_primary_at_1e12": true
+      }
+    },
+    {
+      "horizon": "1w",
+      "case": "linear5--time-series-ridge",
+      "family": "linear_return",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\linear5\\1w\\val\\time-series-ridge\\model\\model.json",
+      "model_manifest_sha256": "a16564629a1d617572b0a8068e8057a2abd35673b969ab3b87012143012fbb31",
+      "source_manifest_sha256": "9c988c5926f8c3a09d0d2f1c57c78044b5ba3245600574241b303540ac36a388",
+      "config_sha256": "e3693480de32ed8d113b0788e1ea9e8be88b158600319b517393c71ef942dca5",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {},
+        "native_mapper_effective_params": {
+          "solver": "lbfgs",
+          "C": 1000000.0,
+          "max_iter": 20000,
+          "tol": 0.0001,
+          "random_state": 42
+        }
+      }
+    },
+    {
+      "horizon": "1d",
+      "case": "stat--arima",
+      "family": "arima",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\stat\\1d\\val\\arima\\model\\model.json",
+      "model_manifest_sha256": "1b97f141aeb2a62239fdc0c541578154301a4b8deaddad2c12879fb6c0ed5837",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "f29ccdaf0fe737ed7e23c044cf7846e19cebcb2e1933ba95c4bcf1fd8768ee67",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {},
+        "native_mapper_effective_params": {
+          "solver": "lbfgs",
+          "C": 1000000.0,
+          "max_iter": 20000,
+          "tol": 0.0001,
+          "random_state": 42
+        }
+      }
+    },
+    {
+      "horizon": "1d",
+      "case": "stat--exponential-smoothing",
+      "family": "exponential_smoothing",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\stat\\1d\\val\\exponential-smoothing\\model\\model.json",
+      "model_manifest_sha256": "3adf44a5d6ae28791b03f59b8cc209025bb65dd5b4e07feafb9eb18150c7bbb6",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "f29ccdaf0fe737ed7e23c044cf7846e19cebcb2e1933ba95c4bcf1fd8768ee67",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {},
+        "native_mapper_effective_params": {
+          "solver": "lbfgs",
+          "C": 1000000.0,
+          "max_iter": 20000,
+          "tol": 0.0001,
+          "random_state": 42
+        }
+      }
+    },
+    {
+      "horizon": "1d",
+      "case": "stat--sarima",
+      "family": "sarima",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\stat\\1d\\val\\sarima\\model\\model.json",
+      "model_manifest_sha256": "12a1ee0262034ed71a394f7080c18b0974c75ad18235acfe5e583845e2ef5a38",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "f29ccdaf0fe737ed7e23c044cf7846e19cebcb2e1933ba95c4bcf1fd8768ee67",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {},
+        "native_mapper_effective_params": {
+          "solver": "lbfgs",
+          "C": 1000000.0,
+          "max_iter": 20000,
+          "tol": 0.0001,
+          "random_state": 42
+        }
+      }
+    },
+    {
+      "horizon": "1d",
+      "case": "stat--sarimax",
+      "family": "sarimax",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\stat\\1d\\val\\sarimax\\model\\model.json",
+      "model_manifest_sha256": "a7e34ca867d4b70a7b6f34bddf49a349304f3701523b7f90da8d0ce335bf1444",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "f29ccdaf0fe737ed7e23c044cf7846e19cebcb2e1933ba95c4bcf1fd8768ee67",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {},
+        "native_mapper_effective_params": {
+          "solver": "lbfgs",
+          "C": 1000000.0,
+          "max_iter": 20000,
+          "tol": 0.0001,
+          "random_state": 42
+        }
+      }
+    },
+    {
+      "horizon": "1w",
+      "case": "stat--arima",
+      "family": "arima",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\stat\\1w\\val\\arima\\model\\model.json",
+      "model_manifest_sha256": "f428fe817a852e0a4dcc6b3795779cc2a057ffcadd9bf0aa545da0c214631c7e",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "f29ccdaf0fe737ed7e23c044cf7846e19cebcb2e1933ba95c4bcf1fd8768ee67",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {},
+        "native_mapper_effective_params": {
+          "solver": "lbfgs",
+          "C": 1000000.0,
+          "max_iter": 20000,
+          "tol": 0.0001,
+          "random_state": 42
+        }
+      }
+    },
+    {
+      "horizon": "1w",
+      "case": "stat--exponential-smoothing",
+      "family": "exponential_smoothing",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\stat\\1w\\val\\exponential-smoothing\\model\\model.json",
+      "model_manifest_sha256": "96c4fb071a98300f469e9bcf74cbd5af1f2f97ce8fc352c1ed5536cfa37f3d04",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "f29ccdaf0fe737ed7e23c044cf7846e19cebcb2e1933ba95c4bcf1fd8768ee67",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {},
+        "native_mapper_effective_params": {
+          "solver": "lbfgs",
+          "C": 1000000.0,
+          "max_iter": 20000,
+          "tol": 0.0001,
+          "random_state": 42
+        }
+      }
+    },
+    {
+      "horizon": "1w",
+      "case": "stat--sarima",
+      "family": "sarima",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\stat\\1w\\val\\sarima\\model\\model.json",
+      "model_manifest_sha256": "28272efd6c40eccb27d4c0fce73d35eff9636e507df32d7c0ed506f6a854e1a0",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "f29ccdaf0fe737ed7e23c044cf7846e19cebcb2e1933ba95c4bcf1fd8768ee67",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {},
+        "native_mapper_effective_params": {
+          "solver": "lbfgs",
+          "C": 1000000.0,
+          "max_iter": 20000,
+          "tol": 0.0001,
+          "random_state": 42
+        }
+      }
+    },
+    {
+      "horizon": "1w",
+      "case": "stat--sarimax",
+      "family": "sarimax",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\stat\\1w\\val\\sarimax\\model\\model.json",
+      "model_manifest_sha256": "c9ae7529430db2785a673c548fe37c83cee7a5f65ce14a83c01effac74d7e512",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "f29ccdaf0fe737ed7e23c044cf7846e19cebcb2e1933ba95c4bcf1fd8768ee67",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {},
+        "native_mapper_effective_params": {
+          "solver": "lbfgs",
+          "C": 1000000.0,
+          "max_iter": 20000,
+          "tol": 0.0001,
+          "random_state": 42
+        }
+      }
+    },
+    {
+      "horizon": "1d",
+      "case": "selectors--cb-mi128",
+      "family": "catboost",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\selectors\\1d\\val\\cb-mi128\\model\\model.json",
+      "model_manifest_sha256": "07907acb60ce69c0ae1f758c0f152de9d5f1c4f9c3525315f77a9e47eb4a7704",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "5b5e9b5d39874c5c204c926d407811bc20e143fbdd184bb506f22c217a16619d",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {
+          "iterations": 1000,
+          "depth": 6,
+          "learning_rate": 0.03,
+          "l2_leaf_reg": 10,
+          "bootstrap_type": "Bernoulli",
+          "subsample": 0.8,
+          "random_strength": 2,
+          "loss_function": "Logloss",
+          "random_seed": 42,
+          "thread_count": 4,
+          "allow_writing_files": false,
+          "verbose": false,
+          "task_type": "CPU"
+        }
+      }
+    },
+    {
+      "horizon": "1d",
+      "case": "selectors--cb-mi256",
+      "family": "catboost",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\selectors\\1d\\val\\cb-mi256\\model\\model.json",
+      "model_manifest_sha256": "8f90eedf4660af76b411e51bad3bf16cda41f199f2831e481f20d588c62b4a50",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "5b5e9b5d39874c5c204c926d407811bc20e143fbdd184bb506f22c217a16619d",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {
+          "iterations": 1000,
+          "depth": 6,
+          "learning_rate": 0.03,
+          "l2_leaf_reg": 10,
+          "bootstrap_type": "Bernoulli",
+          "subsample": 0.8,
+          "random_strength": 2,
+          "loss_function": "Logloss",
+          "random_seed": 42,
+          "thread_count": 4,
+          "allow_writing_files": false,
+          "verbose": false,
+          "task_type": "CPU"
+        }
+      }
+    },
+    {
+      "horizon": "1d",
+      "case": "selectors--cb-mi32",
+      "family": "catboost",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\selectors\\1d\\val\\cb-mi32\\model\\model.json",
+      "model_manifest_sha256": "61267160bed27756f77f9752db759188be1456858ffb670ae4ed9cd9d68b46c6",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "5b5e9b5d39874c5c204c926d407811bc20e143fbdd184bb506f22c217a16619d",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {
+          "iterations": 1000,
+          "depth": 6,
+          "learning_rate": 0.03,
+          "l2_leaf_reg": 10,
+          "bootstrap_type": "Bernoulli",
+          "subsample": 0.8,
+          "random_strength": 2,
+          "loss_function": "Logloss",
+          "random_seed": 42,
+          "thread_count": 4,
+          "allow_writing_files": false,
+          "verbose": false,
+          "task_type": "CPU"
+        }
+      }
+    },
+    {
+      "horizon": "1d",
+      "case": "selectors--cb-mi64",
+      "family": "catboost",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\selectors\\1d\\val\\cb-mi64\\model\\model.json",
+      "model_manifest_sha256": "d4bdf18f3418e303dad58a74b7d6b7a5b866f336b5a53d900a3d2e4ed8d54b5d",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "5b5e9b5d39874c5c204c926d407811bc20e143fbdd184bb506f22c217a16619d",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {
+          "iterations": 1000,
+          "depth": 6,
+          "learning_rate": 0.03,
+          "l2_leaf_reg": 10,
+          "bootstrap_type": "Bernoulli",
+          "subsample": 0.8,
+          "random_strength": 2,
+          "loss_function": "Logloss",
+          "random_seed": 42,
+          "thread_count": 4,
+          "allow_writing_files": false,
+          "verbose": false,
+          "task_type": "CPU"
+        }
+      }
+    },
+    {
+      "horizon": "1d",
+      "case": "selectors--cb-mrmr128",
+      "family": "catboost",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\selectors\\1d\\val\\cb-mrmr128\\model\\model.json",
+      "model_manifest_sha256": "0e41024ec4bd5cd3522c67b60c8cd125f1781dbdcc0d585b1a9e5d218e9ab245",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "5b5e9b5d39874c5c204c926d407811bc20e143fbdd184bb506f22c217a16619d",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {
+          "iterations": 1000,
+          "depth": 6,
+          "learning_rate": 0.03,
+          "l2_leaf_reg": 10,
+          "bootstrap_type": "Bernoulli",
+          "subsample": 0.8,
+          "random_strength": 2,
+          "loss_function": "Logloss",
+          "random_seed": 42,
+          "thread_count": 4,
+          "allow_writing_files": false,
+          "verbose": false,
+          "task_type": "CPU"
+        }
+      }
+    },
+    {
+      "horizon": "1d",
+      "case": "selectors--cb-mrmr256",
+      "family": "catboost",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\selectors\\1d\\val\\cb-mrmr256\\model\\model.json",
+      "model_manifest_sha256": "98da1aa19b9823707cbd384d51f80d104f3b1b9f8193008527065edbcb5896e7",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "5b5e9b5d39874c5c204c926d407811bc20e143fbdd184bb506f22c217a16619d",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {
+          "iterations": 1000,
+          "depth": 6,
+          "learning_rate": 0.03,
+          "l2_leaf_reg": 10,
+          "bootstrap_type": "Bernoulli",
+          "subsample": 0.8,
+          "random_strength": 2,
+          "loss_function": "Logloss",
+          "random_seed": 42,
+          "thread_count": 4,
+          "allow_writing_files": false,
+          "verbose": false,
+          "task_type": "CPU"
+        }
+      }
+    },
+    {
+      "horizon": "1d",
+      "case": "selectors--cb-mrmr32",
+      "family": "catboost",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\selectors\\1d\\val\\cb-mrmr32\\model\\model.json",
+      "model_manifest_sha256": "651823a924d6faf1c5be09d956d61d72d6e042749ac10f2b2b5cdb1f400ae4f5",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "5b5e9b5d39874c5c204c926d407811bc20e143fbdd184bb506f22c217a16619d",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {
+          "iterations": 1000,
+          "depth": 6,
+          "learning_rate": 0.03,
+          "l2_leaf_reg": 10,
+          "bootstrap_type": "Bernoulli",
+          "subsample": 0.8,
+          "random_strength": 2,
+          "loss_function": "Logloss",
+          "random_seed": 42,
+          "thread_count": 4,
+          "allow_writing_files": false,
+          "verbose": false,
+          "task_type": "CPU"
+        }
+      }
+    },
+    {
+      "horizon": "1d",
+      "case": "selectors--cb-mrmr64",
+      "family": "catboost",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\selectors\\1d\\val\\cb-mrmr64\\model\\model.json",
+      "model_manifest_sha256": "05b32b0e1844c9415de65a18eb0edef5be8d30f8ab21d98608942ebc4bba90f3",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "5b5e9b5d39874c5c204c926d407811bc20e143fbdd184bb506f22c217a16619d",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {
+          "iterations": 1000,
+          "depth": 6,
+          "learning_rate": 0.03,
+          "l2_leaf_reg": 10,
+          "bootstrap_type": "Bernoulli",
+          "subsample": 0.8,
+          "random_strength": 2,
+          "loss_function": "Logloss",
+          "random_seed": 42,
+          "thread_count": 4,
+          "allow_writing_files": false,
+          "verbose": false,
+          "task_type": "CPU"
+        }
+      }
+    },
+    {
+      "horizon": "1d",
+      "case": "selectors--cb-shap128",
+      "family": "catboost",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\selectors\\1d\\val\\cb-shap128\\model\\model.json",
+      "model_manifest_sha256": "82da59cd9430f64d9b7ef3d2117303307e238c21033b68f5c775286a3e2fd6da",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "5b5e9b5d39874c5c204c926d407811bc20e143fbdd184bb506f22c217a16619d",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {
+          "iterations": 1000,
+          "depth": 6,
+          "learning_rate": 0.03,
+          "l2_leaf_reg": 10,
+          "bootstrap_type": "Bernoulli",
+          "subsample": 0.8,
+          "random_strength": 2,
+          "loss_function": "Logloss",
+          "random_seed": 42,
+          "thread_count": 4,
+          "allow_writing_files": false,
+          "verbose": false,
+          "task_type": "CPU"
+        }
+      }
+    },
+    {
+      "horizon": "1d",
+      "case": "selectors--cb-shap256",
+      "family": "catboost",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\selectors\\1d\\val\\cb-shap256\\model\\model.json",
+      "model_manifest_sha256": "526f841a5275e5c56bdf599153d641dad44c5c9085bf7ae33dc385bc4ff4de55",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "5b5e9b5d39874c5c204c926d407811bc20e143fbdd184bb506f22c217a16619d",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {
+          "iterations": 1000,
+          "depth": 6,
+          "learning_rate": 0.03,
+          "l2_leaf_reg": 10,
+          "bootstrap_type": "Bernoulli",
+          "subsample": 0.8,
+          "random_strength": 2,
+          "loss_function": "Logloss",
+          "random_seed": 42,
+          "thread_count": 4,
+          "allow_writing_files": false,
+          "verbose": false,
+          "task_type": "CPU"
+        }
+      }
+    },
+    {
+      "horizon": "1d",
+      "case": "selectors--cb-shap32",
+      "family": "catboost",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\selectors\\1d\\val\\cb-shap32\\model\\model.json",
+      "model_manifest_sha256": "85cdec0ce8c3c495ca0aff2141cfe233edc19a96a72e9f2e699bb27b7122aebb",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "5b5e9b5d39874c5c204c926d407811bc20e143fbdd184bb506f22c217a16619d",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {
+          "iterations": 1000,
+          "depth": 6,
+          "learning_rate": 0.03,
+          "l2_leaf_reg": 10,
+          "bootstrap_type": "Bernoulli",
+          "subsample": 0.8,
+          "random_strength": 2,
+          "loss_function": "Logloss",
+          "random_seed": 42,
+          "thread_count": 4,
+          "allow_writing_files": false,
+          "verbose": false,
+          "task_type": "CPU"
+        }
+      }
+    },
+    {
+      "horizon": "1d",
+      "case": "selectors--cb-shap64",
+      "family": "catboost",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\selectors\\1d\\val\\cb-shap64\\model\\model.json",
+      "model_manifest_sha256": "2f98c909a3abbafc861e0c0f159357cc97605947e724e3a4a6c9d7da8964505c",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "5b5e9b5d39874c5c204c926d407811bc20e143fbdd184bb506f22c217a16619d",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {
+          "iterations": 1000,
+          "depth": 6,
+          "learning_rate": 0.03,
+          "l2_leaf_reg": 10,
+          "bootstrap_type": "Bernoulli",
+          "subsample": 0.8,
+          "random_strength": 2,
+          "loss_function": "Logloss",
+          "random_seed": 42,
+          "thread_count": 4,
+          "allow_writing_files": false,
+          "verbose": false,
+          "task_type": "CPU"
+        }
+      }
+    },
+    {
+      "horizon": "1w",
+      "case": "selectors--cb-mi128",
+      "family": "catboost",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\selectors\\1w\\val\\cb-mi128\\model\\model.json",
+      "model_manifest_sha256": "30f2b9abd236ad5e682b10a53396ed952d3b1dfc12d25a6b548c04cc2be79b6b",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "5b5e9b5d39874c5c204c926d407811bc20e143fbdd184bb506f22c217a16619d",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {
+          "iterations": 1000,
+          "depth": 6,
+          "learning_rate": 0.03,
+          "l2_leaf_reg": 10,
+          "bootstrap_type": "Bernoulli",
+          "subsample": 0.8,
+          "random_strength": 2,
+          "loss_function": "Logloss",
+          "random_seed": 42,
+          "thread_count": 4,
+          "allow_writing_files": false,
+          "verbose": false,
+          "task_type": "CPU"
+        }
+      }
+    },
+    {
+      "horizon": "1w",
+      "case": "selectors--cb-mi256",
+      "family": "catboost",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\selectors\\1w\\val\\cb-mi256\\model\\model.json",
+      "model_manifest_sha256": "ab44e72bbfdede2b718844099fcfee094274fb9e5c9055c45040f5cfca2ca03c",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "5b5e9b5d39874c5c204c926d407811bc20e143fbdd184bb506f22c217a16619d",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {
+          "iterations": 1000,
+          "depth": 6,
+          "learning_rate": 0.03,
+          "l2_leaf_reg": 10,
+          "bootstrap_type": "Bernoulli",
+          "subsample": 0.8,
+          "random_strength": 2,
+          "loss_function": "Logloss",
+          "random_seed": 42,
+          "thread_count": 4,
+          "allow_writing_files": false,
+          "verbose": false,
+          "task_type": "CPU"
+        }
+      }
+    },
+    {
+      "horizon": "1w",
+      "case": "selectors--cb-mi32",
+      "family": "catboost",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\selectors\\1w\\val\\cb-mi32\\model\\model.json",
+      "model_manifest_sha256": "e41642376be21bb362aa36044839f4cd3e5f54066efa12b3af13c43319f32032",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "5b5e9b5d39874c5c204c926d407811bc20e143fbdd184bb506f22c217a16619d",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {
+          "iterations": 1000,
+          "depth": 6,
+          "learning_rate": 0.03,
+          "l2_leaf_reg": 10,
+          "bootstrap_type": "Bernoulli",
+          "subsample": 0.8,
+          "random_strength": 2,
+          "loss_function": "Logloss",
+          "random_seed": 42,
+          "thread_count": 4,
+          "allow_writing_files": false,
+          "verbose": false,
+          "task_type": "CPU"
+        }
+      }
+    },
+    {
+      "horizon": "1w",
+      "case": "selectors--cb-mi64",
+      "family": "catboost",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\selectors\\1w\\val\\cb-mi64\\model\\model.json",
+      "model_manifest_sha256": "eea5a7174f682b85917a6632efd56da22bfe17c67dc57960c92ffc4db44c6ea9",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "5b5e9b5d39874c5c204c926d407811bc20e143fbdd184bb506f22c217a16619d",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {
+          "iterations": 1000,
+          "depth": 6,
+          "learning_rate": 0.03,
+          "l2_leaf_reg": 10,
+          "bootstrap_type": "Bernoulli",
+          "subsample": 0.8,
+          "random_strength": 2,
+          "loss_function": "Logloss",
+          "random_seed": 42,
+          "thread_count": 4,
+          "allow_writing_files": false,
+          "verbose": false,
+          "task_type": "CPU"
+        }
+      }
+    },
+    {
+      "horizon": "1w",
+      "case": "selectors--cb-mrmr128",
+      "family": "catboost",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\selectors\\1w\\val\\cb-mrmr128\\model\\model.json",
+      "model_manifest_sha256": "65ffa915aa353cf196b362acc940ca3d9390a54b140c6457f70201e2f9b658b8",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "5b5e9b5d39874c5c204c926d407811bc20e143fbdd184bb506f22c217a16619d",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {
+          "iterations": 1000,
+          "depth": 6,
+          "learning_rate": 0.03,
+          "l2_leaf_reg": 10,
+          "bootstrap_type": "Bernoulli",
+          "subsample": 0.8,
+          "random_strength": 2,
+          "loss_function": "Logloss",
+          "random_seed": 42,
+          "thread_count": 4,
+          "allow_writing_files": false,
+          "verbose": false,
+          "task_type": "CPU"
+        }
+      }
+    },
+    {
+      "horizon": "1w",
+      "case": "selectors--cb-mrmr256",
+      "family": "catboost",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\selectors\\1w\\val\\cb-mrmr256\\model\\model.json",
+      "model_manifest_sha256": "056f344a6b0a0c7f54cb46764dc81b0133577e507ae944dc5fb9463d5376272c",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "5b5e9b5d39874c5c204c926d407811bc20e143fbdd184bb506f22c217a16619d",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {
+          "iterations": 1000,
+          "depth": 6,
+          "learning_rate": 0.03,
+          "l2_leaf_reg": 10,
+          "bootstrap_type": "Bernoulli",
+          "subsample": 0.8,
+          "random_strength": 2,
+          "loss_function": "Logloss",
+          "random_seed": 42,
+          "thread_count": 4,
+          "allow_writing_files": false,
+          "verbose": false,
+          "task_type": "CPU"
+        }
+      }
+    },
+    {
+      "horizon": "1w",
+      "case": "selectors--cb-mrmr32",
+      "family": "catboost",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\selectors\\1w\\val\\cb-mrmr32\\model\\model.json",
+      "model_manifest_sha256": "361dbef43fd538a3a89d2f2d85cbc29fb5eb088d29af85001101d5372e779135",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "5b5e9b5d39874c5c204c926d407811bc20e143fbdd184bb506f22c217a16619d",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {
+          "iterations": 1000,
+          "depth": 6,
+          "learning_rate": 0.03,
+          "l2_leaf_reg": 10,
+          "bootstrap_type": "Bernoulli",
+          "subsample": 0.8,
+          "random_strength": 2,
+          "loss_function": "Logloss",
+          "random_seed": 42,
+          "thread_count": 4,
+          "allow_writing_files": false,
+          "verbose": false,
+          "task_type": "CPU"
+        }
+      }
+    },
+    {
+      "horizon": "1w",
+      "case": "selectors--cb-mrmr64",
+      "family": "catboost",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\selectors\\1w\\val\\cb-mrmr64\\model\\model.json",
+      "model_manifest_sha256": "8e9f5b9e325b167413d8b55b07437d475d2be59eb0fa8a6b281f8acca2890503",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "5b5e9b5d39874c5c204c926d407811bc20e143fbdd184bb506f22c217a16619d",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {
+          "iterations": 1000,
+          "depth": 6,
+          "learning_rate": 0.03,
+          "l2_leaf_reg": 10,
+          "bootstrap_type": "Bernoulli",
+          "subsample": 0.8,
+          "random_strength": 2,
+          "loss_function": "Logloss",
+          "random_seed": 42,
+          "thread_count": 4,
+          "allow_writing_files": false,
+          "verbose": false,
+          "task_type": "CPU"
+        }
+      }
+    },
+    {
+      "horizon": "1w",
+      "case": "selectors--cb-shap128",
+      "family": "catboost",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\selectors\\1w\\val\\cb-shap128\\model\\model.json",
+      "model_manifest_sha256": "14bf0d597b11cc7f29bc5def3a18196ad752239b6b4dc1833571105f99e2ddb8",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "5b5e9b5d39874c5c204c926d407811bc20e143fbdd184bb506f22c217a16619d",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {
+          "iterations": 1000,
+          "depth": 6,
+          "learning_rate": 0.03,
+          "l2_leaf_reg": 10,
+          "bootstrap_type": "Bernoulli",
+          "subsample": 0.8,
+          "random_strength": 2,
+          "loss_function": "Logloss",
+          "random_seed": 42,
+          "thread_count": 4,
+          "allow_writing_files": false,
+          "verbose": false,
+          "task_type": "CPU"
+        }
+      }
+    },
+    {
+      "horizon": "1w",
+      "case": "selectors--cb-shap256",
+      "family": "catboost",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\selectors\\1w\\val\\cb-shap256\\model\\model.json",
+      "model_manifest_sha256": "b0e619c331044886f7496d96efab61d63e0729afe15fc1e619324662c635cc60",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "5b5e9b5d39874c5c204c926d407811bc20e143fbdd184bb506f22c217a16619d",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {
+          "iterations": 1000,
+          "depth": 6,
+          "learning_rate": 0.03,
+          "l2_leaf_reg": 10,
+          "bootstrap_type": "Bernoulli",
+          "subsample": 0.8,
+          "random_strength": 2,
+          "loss_function": "Logloss",
+          "random_seed": 42,
+          "thread_count": 4,
+          "allow_writing_files": false,
+          "verbose": false,
+          "task_type": "CPU"
+        }
+      }
+    },
+    {
+      "horizon": "1w",
+      "case": "selectors--cb-shap32",
+      "family": "catboost",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\selectors\\1w\\val\\cb-shap32\\model\\model.json",
+      "model_manifest_sha256": "52265cb6fa4ebf461790a8d7cdca51ce565d896341c1bef22e689bcafe6a4698",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "5b5e9b5d39874c5c204c926d407811bc20e143fbdd184bb506f22c217a16619d",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {
+          "iterations": 1000,
+          "depth": 6,
+          "learning_rate": 0.03,
+          "l2_leaf_reg": 10,
+          "bootstrap_type": "Bernoulli",
+          "subsample": 0.8,
+          "random_strength": 2,
+          "loss_function": "Logloss",
+          "random_seed": 42,
+          "thread_count": 4,
+          "allow_writing_files": false,
+          "verbose": false,
+          "task_type": "CPU"
+        }
+      }
+    },
+    {
+      "horizon": "1w",
+      "case": "selectors--cb-shap64",
+      "family": "catboost",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\selectors\\1w\\val\\cb-shap64\\model\\model.json",
+      "model_manifest_sha256": "fd3dfaf072e90a5821f73715042e75a5666e9951433664d6acf591cd8403426b",
+      "source_manifest_sha256": "7bb9c50c72782486ed21b4acd8f6368e8d82e1702fafd472660f76ed445c9103",
+      "config_sha256": "5b5e9b5d39874c5c204c926d407811bc20e143fbdd184bb506f22c217a16619d",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {
+          "iterations": 1000,
+          "depth": 6,
+          "learning_rate": 0.03,
+          "l2_leaf_reg": 10,
+          "bootstrap_type": "Bernoulli",
+          "subsample": 0.8,
+          "random_strength": 2,
+          "loss_function": "Logloss",
+          "random_seed": 42,
+          "thread_count": 4,
+          "allow_writing_files": false,
+          "verbose": false,
+          "task_type": "CPU"
+        }
+      }
+    },
+    {
+      "horizon": "1d",
+      "case": "statfeat-light--cb-plus-arima",
+      "family": "catboost",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\statfeat-light\\1d\\val\\cb-plus-arima\\model\\model.json",
+      "model_manifest_sha256": "af543156cfc71a14a7b7cc6460905f1ad168d427127a26f55dc38d81589557c4",
+      "source_manifest_sha256": "4671b69e5952cb37ff62fd2dee93a5de9a1ce1774b7f288527c4bccdf678fd02",
+      "config_sha256": "ae25af266b1975737d4bf7f0e523537dd37966e6b0b551a39a9f4af6774de1c6",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {
+          "iterations": 1000,
+          "depth": 6,
+          "learning_rate": 0.03,
+          "l2_leaf_reg": 10,
+          "bootstrap_type": "Bernoulli",
+          "subsample": 0.8,
+          "random_strength": 2,
+          "loss_function": "Logloss",
+          "random_seed": 42,
+          "thread_count": 4,
+          "allow_writing_files": false,
+          "verbose": false,
+          "task_type": "CPU"
+        }
+      }
+    },
+    {
+      "horizon": "1d",
+      "case": "statfeat-light--cb-plus-es",
+      "family": "catboost",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\statfeat-light\\1d\\val\\cb-plus-es\\model\\model.json",
+      "model_manifest_sha256": "a01ee7fb0d8eb08daa52690c9f35a4cc3a36d4d853171e3cce1b8c7fcada1b3f",
+      "source_manifest_sha256": "4671b69e5952cb37ff62fd2dee93a5de9a1ce1774b7f288527c4bccdf678fd02",
+      "config_sha256": "ae25af266b1975737d4bf7f0e523537dd37966e6b0b551a39a9f4af6774de1c6",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {
+          "iterations": 1000,
+          "depth": 6,
+          "learning_rate": 0.03,
+          "l2_leaf_reg": 10,
+          "bootstrap_type": "Bernoulli",
+          "subsample": 0.8,
+          "random_strength": 2,
+          "loss_function": "Logloss",
+          "random_seed": 42,
+          "thread_count": 4,
+          "allow_writing_files": false,
+          "verbose": false,
+          "task_type": "CPU"
+        }
+      }
+    },
+    {
+      "horizon": "1d",
+      "case": "statfeat-light--cb-stat-matched-without-forecast",
+      "family": "catboost",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\statfeat-light\\1d\\val\\cb-stat-matched-without-forecast\\model\\model.json",
+      "model_manifest_sha256": "8fd8d5602eaf9955a2554299326676abfdc317e92a3d4e19f9a21aaae0a41f2e",
+      "source_manifest_sha256": "4671b69e5952cb37ff62fd2dee93a5de9a1ce1774b7f288527c4bccdf678fd02",
+      "config_sha256": "ae25af266b1975737d4bf7f0e523537dd37966e6b0b551a39a9f4af6774de1c6",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {
+          "iterations": 1000,
+          "depth": 6,
+          "learning_rate": 0.03,
+          "l2_leaf_reg": 10,
+          "bootstrap_type": "Bernoulli",
+          "subsample": 0.8,
+          "random_strength": 2,
+          "loss_function": "Logloss",
+          "random_seed": 42,
+          "thread_count": 4,
+          "allow_writing_files": false,
+          "verbose": false,
+          "task_type": "CPU"
+        }
+      }
+    },
+    {
+      "horizon": "1w",
+      "case": "statfeat-light--cb-plus-arima",
+      "family": "catboost",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\statfeat-light\\1w\\val\\cb-plus-arima\\model\\model.json",
+      "model_manifest_sha256": "83bbbad73c70ab6762897794b1b082d7f551f646bd9f20c00dc6f207bf85048c",
+      "source_manifest_sha256": "4671b69e5952cb37ff62fd2dee93a5de9a1ce1774b7f288527c4bccdf678fd02",
+      "config_sha256": "ae25af266b1975737d4bf7f0e523537dd37966e6b0b551a39a9f4af6774de1c6",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {
+          "iterations": 1000,
+          "depth": 6,
+          "learning_rate": 0.03,
+          "l2_leaf_reg": 10,
+          "bootstrap_type": "Bernoulli",
+          "subsample": 0.8,
+          "random_strength": 2,
+          "loss_function": "Logloss",
+          "random_seed": 42,
+          "thread_count": 4,
+          "allow_writing_files": false,
+          "verbose": false,
+          "task_type": "CPU"
+        }
+      }
+    },
+    {
+      "horizon": "1w",
+      "case": "statfeat-light--cb-plus-es",
+      "family": "catboost",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\statfeat-light\\1w\\val\\cb-plus-es\\model\\model.json",
+      "model_manifest_sha256": "c56303e4059b629284aadcb362deb4f8e6f1b298dc62058d491dfa2b7a158537",
+      "source_manifest_sha256": "4671b69e5952cb37ff62fd2dee93a5de9a1ce1774b7f288527c4bccdf678fd02",
+      "config_sha256": "ae25af266b1975737d4bf7f0e523537dd37966e6b0b551a39a9f4af6774de1c6",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {
+          "iterations": 1000,
+          "depth": 6,
+          "learning_rate": 0.03,
+          "l2_leaf_reg": 10,
+          "bootstrap_type": "Bernoulli",
+          "subsample": 0.8,
+          "random_strength": 2,
+          "loss_function": "Logloss",
+          "random_seed": 42,
+          "thread_count": 4,
+          "allow_writing_files": false,
+          "verbose": false,
+          "task_type": "CPU"
+        }
+      }
+    },
+    {
+      "horizon": "1w",
+      "case": "statfeat-light--cb-stat-matched-without-forecast",
+      "family": "catboost",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\statfeat-light\\1w\\val\\cb-stat-matched-without-forecast\\model\\model.json",
+      "model_manifest_sha256": "1af8c57d129a3c1770addbea9844ff71320bb6625e0c05815c6108e621238722",
+      "source_manifest_sha256": "4671b69e5952cb37ff62fd2dee93a5de9a1ce1774b7f288527c4bccdf678fd02",
+      "config_sha256": "ae25af266b1975737d4bf7f0e523537dd37966e6b0b551a39a9f4af6774de1c6",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": null,
+        "persisted_model_seed": null,
+        "native_effective_params": {
+          "iterations": 1000,
+          "depth": 6,
+          "learning_rate": 0.03,
+          "l2_leaf_reg": 10,
+          "bootstrap_type": "Bernoulli",
+          "subsample": 0.8,
+          "random_strength": 2,
+          "loss_function": "Logloss",
+          "random_seed": 42,
+          "thread_count": 4,
+          "allow_writing_files": false,
+          "verbose": false,
+          "task_type": "CPU"
+        }
+      }
+    },
+    {
+      "horizon": "1d",
+      "case": "selected-trees-1d--catboost-current-default",
+      "family": "catboost",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\short-finish-20261207T151133Z\\selected-trees-1d\\1d\\val\\catboost-current-default\\model\\model.json",
+      "model_manifest_sha256": "ac35dc0c91c68c2b822dab3d594785405741d3b4920059e8425bf4c12c2a4cc2",
+      "source_manifest_sha256": "daa0a4c258c5046c6c5475ff2364c338007c33f0ea109166cc7583914f8c6dbf",
+      "config_sha256": "f5d038d48eacc41708150e29c64b272fb87671dc9994b7f9b70a940a7b55a3eb",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": 42,
+        "persisted_model_seed": 42,
+        "native_effective_params": {
+          "iterations": 43,
+          "depth": 4,
+          "learning_rate": 0.03266391859229439,
+          "l2_leaf_reg": 10,
+          "bootstrap_type": "Bernoulli",
+          "subsample": 0.8,
+          "random_strength": 2,
+          "loss_function": "Logloss",
+          "random_seed": 42,
+          "thread_count": 4,
+          "allow_writing_files": false,
+          "verbose": false,
+          "task_type": "CPU"
+        }
+      }
+    },
+    {
+      "horizon": "1d",
+      "case": "selected-trees-1d--lightgbm",
+      "family": "lightgbm",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\short-finish-20261207T151133Z\\selected-trees-1d\\1d\\val\\lightgbm\\model\\model.json",
+      "model_manifest_sha256": "af5dcabc7053cc27b34ca24d7410e75efc640f43ffc282991a768bfb14ba2dc2",
+      "source_manifest_sha256": "daa0a4c258c5046c6c5475ff2364c338007c33f0ea109166cc7583914f8c6dbf",
+      "config_sha256": "f5d038d48eacc41708150e29c64b272fb87671dc9994b7f9b70a940a7b55a3eb",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": 42,
+        "persisted_model_seed": 42,
+        "native_effective_params": {
+          "n_jobs": 4,
+          "random_state": 42,
+          "verbosity": -1,
+          "n_estimators": 645,
+          "max_depth": 2,
+          "learning_rate": 0.020282722892876515
+        }
+      }
+    },
+    {
+      "horizon": "1d",
+      "case": "selected-trees-1d--xgboost-additional",
+      "family": "xgboost",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\short-finish-20261207T151133Z\\selected-trees-1d\\1d\\val\\xgboost-additional\\model\\model.json",
+      "model_manifest_sha256": "796da098f78cbb932a148d1fa1e9d3ed252a4e713534a9bf39ce51ed30f476c0",
+      "source_manifest_sha256": "daa0a4c258c5046c6c5475ff2364c338007c33f0ea109166cc7583914f8c6dbf",
+      "config_sha256": "f5d038d48eacc41708150e29c64b272fb87671dc9994b7f9b70a940a7b55a3eb",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": 42,
+        "persisted_model_seed": 42,
+        "native_effective_params": {
+          "n_jobs": 4,
+          "random_state": 42,
+          "tree_method": "hist",
+          "n_estimators": 1357,
+          "max_depth": 2,
+          "learning_rate": 0.010972797251091501
+        }
+      }
+    },
+    {
+      "horizon": "1d",
+      "case": "selected-sgd-1d--logistic-regularized-sgd",
+      "family": "logistic",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\short-finish-20261207T151133Z\\selected-sgd-1d\\1d\\val\\logistic-regularized-sgd\\model\\model.json",
+      "model_manifest_sha256": "85cd8c8ee566b2861e2b6c81414d4bba1573ea6f566304cde03f86b35d7c36f2",
+      "source_manifest_sha256": "daa0a4c258c5046c6c5475ff2364c338007c33f0ea109166cc7583914f8c6dbf",
+      "config_sha256": "293cd6bcf1efd15e0b2e9dd3e7322166e0da8d53d9b471ac2bed1a764993ada1",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": 42,
+        "persisted_model_seed": 42,
+        "native_effective_params": {
+          "loss": "log_loss",
+          "penalty": "elasticnet",
+          "alpha": 0.0010502409668550863,
+          "l1_ratio": 0.5,
+          "max_iter": 2000,
+          "tol": 0.0001,
+          "random_state": 42
+        }
+      }
+    },
+    {
+      "horizon": "1w",
+      "case": "selected-trees-1w--catboost-current-default",
+      "family": "catboost",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\short-finish-20261207T151133Z\\selected-trees-1w\\1w\\val\\catboost-current-default\\model\\model.json",
+      "model_manifest_sha256": "1f77e48767603c20daf97833d0cdf027c56ab17df150497504fde28c4fd6dd32",
+      "source_manifest_sha256": "daa0a4c258c5046c6c5475ff2364c338007c33f0ea109166cc7583914f8c6dbf",
+      "config_sha256": "57f304ceeff68b75cb986dcb3ea7ae34922bea974b4f3277e814ad7247d78ca0",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": 42,
+        "persisted_model_seed": 42,
+        "native_effective_params": {
+          "iterations": 1320,
+          "depth": 3,
+          "learning_rate": 0.027901244948523106,
+          "l2_leaf_reg": 10,
+          "bootstrap_type": "Bernoulli",
+          "subsample": 0.8,
+          "random_strength": 2,
+          "loss_function": "Logloss",
+          "random_seed": 42,
+          "thread_count": 4,
+          "allow_writing_files": false,
+          "verbose": false,
+          "task_type": "CPU"
+        }
+      }
+    },
+    {
+      "horizon": "1w",
+      "case": "selected-trees-1w--lightgbm",
+      "family": "lightgbm",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\short-finish-20261207T151133Z\\selected-trees-1w\\1w\\val\\lightgbm\\model\\model.json",
+      "model_manifest_sha256": "0cda3d4dc155e79b48280568e739e984d7f8c850286c311ec1bd08ca0adf18a8",
+      "source_manifest_sha256": "daa0a4c258c5046c6c5475ff2364c338007c33f0ea109166cc7583914f8c6dbf",
+      "config_sha256": "57f304ceeff68b75cb986dcb3ea7ae34922bea974b4f3277e814ad7247d78ca0",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": 42,
+        "persisted_model_seed": 42,
+        "native_effective_params": {
+          "n_jobs": 4,
+          "random_state": 42,
+          "verbosity": -1,
+          "n_estimators": 522,
+          "max_depth": 7,
+          "learning_rate": 0.010543976530256828
+        }
+      }
+    },
+    {
+      "horizon": "1w",
+      "case": "selected-trees-1w--xgboost-additional",
+      "family": "xgboost",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\short-finish-20261207T151133Z\\selected-trees-1w\\1w\\val\\xgboost-additional\\model\\model.json",
+      "model_manifest_sha256": "75b52482a4d98d42961e363f04e3fe1ee48524c6a945b246e7c60589da119b8b",
+      "source_manifest_sha256": "daa0a4c258c5046c6c5475ff2364c338007c33f0ea109166cc7583914f8c6dbf",
+      "config_sha256": "57f304ceeff68b75cb986dcb3ea7ae34922bea974b4f3277e814ad7247d78ca0",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": 42,
+        "persisted_model_seed": 42,
+        "native_effective_params": {
+          "n_jobs": 4,
+          "random_state": 42,
+          "tree_method": "hist",
+          "n_estimators": 32,
+          "max_depth": 6,
+          "learning_rate": 0.029524574850226512
+        }
+      }
+    },
+    {
+      "horizon": "1w",
+      "case": "selected-sgd-1w--logistic-regularized-sgd",
+      "family": "logistic",
+      "status": "verified-recorded-or-source-resolved42",
+      "reported_primary_evaluation_seed": 42,
+      "resolved_stochastic_seed": 42,
+      "stochastic_seed_not_applicable": false,
+      "model_manifest": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\short-finish-20261207T151133Z\\selected-sgd-1w\\1w\\val\\logistic-regularized-sgd\\model\\model.json",
+      "model_manifest_sha256": "1451506274975e7f6b21253e44f7d12c3f35108ae107208aa5ed5204377efc47",
+      "source_manifest_sha256": "daa0a4c258c5046c6c5475ff2364c338007c33f0ea109166cc7583914f8c6dbf",
+      "config_sha256": "f35242871dfd90a603dad222a5d1f9c782de8bba33a56f17ed6ff359cfed0327",
+      "runtime_guard_verified": true,
+      "evidence": {
+        "config_seed": 42,
+        "persisted_model_seed": 42,
+        "native_effective_params": {
+          "loss": "log_loss",
+          "penalty": "elasticnet",
+          "alpha": 0.00034417388610612405,
+          "l1_ratio": 0.5,
+          "max_iter": 2000,
+          "tol": 0.0001,
+          "random_state": 42
+        }
+      }
+    }
+  ],
+  "unknown_stochastic_cases": 0,
+  "mismatched_stochastic_cases": 0,
+  "refits_due_to_audit": 0,
+  "source_resolved_defaults_are_not_determinism_claims": true
+}

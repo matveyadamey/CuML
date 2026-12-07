@@ -1,0 +1,953 @@
+{
+  "horizons": {
+    "1d": {
+      "output": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\short-finish-20261207T151133Z\\selected-trees-1d",
+      "config": {
+        "protocol_version": "stage3-partition-local-cold64-v2",
+        "horizons": [
+          "1d"
+        ],
+        "threads": 4,
+        "hpo": {
+          "stage1_trials": 20,
+          "stage2_trials": 20,
+          "temporal_configs": 12
+        },
+        "resources": {
+          "max_gpu_fits": 1,
+          "max_cpu_workers": 1,
+          "blas_threads_per_fit": 4,
+          "feature_cache_mb": 256,
+          "inventory_required_before_training": true
+        },
+        "runtime": {
+          "authorized": true,
+          "hostname": "DESKTOP-MD09P0K",
+          "executable": "C:/ml/CuML-stage3/20261206T201647Z-remote/.venv/Scripts/python.exe",
+          "forbidden_local_hostname": "huaweinote15"
+        },
+        "features": {
+          "engineer": true,
+          "selection": "all",
+          "anomalies": "keep",
+          "seed": 42,
+          "diagnostic_days": 128,
+          "diagnostic_max_rows": 20000,
+          "mi_bins": 8,
+          "null_permutations": 100,
+          "shap_samples": 2048
+        },
+        "policies": [
+          {
+            "threshold": 0.6,
+            "max_shares": 100,
+            "sizing": "confidence",
+            "allow_short": true,
+            "commission_bps": 0,
+            "slippage_bps": 0
+          },
+          {
+            "threshold": 0.6,
+            "max_shares": 100,
+            "sizing": "confidence",
+            "allow_short": true,
+            "commission_bps": 5,
+            "slippage_bps": 5
+          },
+          {
+            "threshold": 0.6,
+            "max_shares": 100,
+            "sizing": "confidence",
+            "allow_short": true,
+            "commission_bps": 10,
+            "slippage_bps": 10
+          }
+        ],
+        "arms": [
+          {
+            "name": "catboost-current-default",
+            "family": "catboost",
+            "params": {
+              "iterations": 43,
+              "depth": 4,
+              "learning_rate": 0.03266391859229439,
+              "random_seed": 42,
+              "seed": 42
+            }
+          },
+          {
+            "name": "lightgbm",
+            "family": "lightgbm",
+            "params": {
+              "n_estimators": 645,
+              "max_depth": 2,
+              "learning_rate": 0.020282722892876515,
+              "seed": 42
+            }
+          },
+          {
+            "name": "xgboost-additional",
+            "family": "xgboost",
+            "params": {
+              "n_estimators": 1357,
+              "max_depth": 2,
+              "learning_rate": 0.010972797251091501,
+              "seed": 42
+            }
+          }
+        ],
+        "search_arms": [
+          {
+            "name": "catboost-current-default",
+            "family": "catboost",
+            "params": {
+              "iterations": 2000,
+              "depth": 3,
+              "learning_rate": 0.03,
+              "random_seed": 42
+            }
+          },
+          {
+            "name": "lightgbm",
+            "family": "lightgbm",
+            "params": {
+              "n_estimators": 1000,
+              "max_depth": 6,
+              "learning_rate": 0.03
+            }
+          },
+          {
+            "name": "xgboost-additional",
+            "family": "xgboost",
+            "params": {
+              "n_estimators": 1000,
+              "max_depth": 6,
+              "learning_rate": 0.03
+            }
+          }
+        ],
+        "temporal_search_arms": [
+          {
+            "name": "cb-refit-weekly",
+            "family": "catboost",
+            "temporal": {
+              "mode": "refit",
+              "frequency": "weekly"
+            },
+            "params": {
+              "iterations": 1000,
+              "depth": 6
+            }
+          },
+          {
+            "name": "cb-refit-monthly",
+            "family": "catboost",
+            "temporal": {
+              "mode": "refit",
+              "frequency": "monthly"
+            },
+            "params": {
+              "iterations": 1000,
+              "depth": 6
+            }
+          },
+          {
+            "name": "cb-daily-append",
+            "family": "catboost",
+            "temporal": {
+              "mode": "append",
+              "window_weeks": 8,
+              "append_trees": 3
+            },
+            "params": {
+              "iterations": 1000,
+              "depth": 6
+            }
+          },
+          {
+            "name": "cb-daily-append-monthly-reset",
+            "family": "catboost",
+            "temporal": {
+              "mode": "append",
+              "window_weeks": 8,
+              "append_trees": 3,
+              "reset_monthly": true
+            },
+            "params": {
+              "iterations": 1000,
+              "depth": 6
+            }
+          },
+          {
+            "name": "cb-recency2",
+            "family": "catboost",
+            "temporal": {
+              "mode": "refit",
+              "frequency": "weekly",
+              "window_weeks": 8
+            },
+            "params": {
+              "iterations": 1000,
+              "depth": 6,
+              "recency_multiplier": 2
+            }
+          },
+          {
+            "name": "cb-recency3",
+            "family": "catboost",
+            "temporal": {
+              "mode": "refit",
+              "frequency": "weekly",
+              "window_weeks": 8
+            },
+            "params": {
+              "iterations": 1000,
+              "depth": 6,
+              "recency_multiplier": 3
+            }
+          },
+          {
+            "name": "cb-dyadic-mean",
+            "family": "catboost",
+            "temporal": {
+              "mode": "dyadic_mean",
+              "weeks": [
+                1,
+                2,
+                4,
+                8,
+                16,
+                32,
+                64
+              ]
+            },
+            "params": {
+              "iterations": 1000,
+              "depth": 6
+            }
+          },
+          {
+            "name": "cb-dyadic-stack",
+            "family": "catboost",
+            "temporal": {
+              "mode": "dyadic_stack",
+              "weeks": [
+                1,
+                2,
+                4,
+                8,
+                16,
+                32,
+                64
+              ]
+            },
+            "params": {
+              "iterations": 1000,
+              "depth": 6
+            }
+          },
+          {
+            "name": "cb-bounded-current-gradient",
+            "family": "catboost",
+            "temporal": {
+              "mode": "corrector",
+              "window_weeks": 8,
+              "max_corrections": 8,
+              "corrector_rate": 0.1
+            },
+            "params": {
+              "iterations": 1000,
+              "depth": 6
+            }
+          },
+          {
+            "name": "cb-bounded-monthly-reset",
+            "family": "catboost",
+            "temporal": {
+              "mode": "corrector",
+              "window_weeks": 8,
+              "max_corrections": 8,
+              "corrector_rate": 0.1,
+              "reset_monthly": true
+            },
+            "params": {
+              "iterations": 1000,
+              "depth": 6
+            }
+          },
+          {
+            "name": "cb-odd-weeks",
+            "family": "catboost",
+            "temporal": {
+              "mode": "refit",
+              "frequency": "weekly",
+              "diversity": "odd_weeks"
+            },
+            "params": {
+              "iterations": 1000,
+              "depth": 6
+            }
+          },
+          {
+            "name": "cb-even-weeks",
+            "family": "catboost",
+            "temporal": {
+              "mode": "refit",
+              "frequency": "weekly",
+              "diversity": "even_weeks"
+            },
+            "params": {
+              "iterations": 1000,
+              "depth": 6
+            }
+          }
+        ],
+        "selection_role": "comparison"
+      },
+      "provenance": [
+        {
+          "selection": {
+            "horizon": "1d",
+            "arm": "catboost-current-default",
+            "family": "catboost",
+            "params": {
+              "iterations": 43,
+              "depth": 4,
+              "learning_rate": 0.03266391859229439,
+              "random_seed": 42,
+              "seed": 42
+            },
+            "trial": 13,
+            "inner_roc_auc": 0.5472732116691335,
+            "complexity": 688,
+            "registry_order": 0
+          },
+          "trial_root": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\catboost-current-default\\trial-00013",
+          "trial_config_sha256": "6ac7869fd483335dd8f5529f64c391e182d139a80ce5610bda9aebbd10ddec99",
+          "trial_source": {
+            "files": {
+              "anomalies.py": "0c44b54e3fb9b1c4d8d0ff411d2d12f9f49e8428ea35a788cb12567004014c9d",
+              "data.py": "bdb675b4433fed0616e938f0e11ea4de6ef75a40f121336586c9e6f2217e93a7",
+              "ensemble.py": "ad39952d927a431c14e77b9db1decbac34785600542a19b612d83908cfb27e5b",
+              "experiment_search.py": "5d0542d0e24b9ebaabe70b5a3569b6894d85edf6ac576f9d126d761a4dc3d4fe",
+              "features.py": "3e272acbe0320425c6d35a398c112523e18c93b9cebbc46fd6816db5d2415c2c",
+              "labels.py": "d8611e9855df3f6cdf877f29c885f78f76c15c1c94c6800050cb5092bfdf0ed2",
+              "metrics.py": "fdb644ac6c5247adac82eed2906071344479d7d9b86616b449db9943039c00e3",
+              "online.py": "3b87a780515d2dd57b7ad21022cdef3d6bc026d0a7d991e4c3fa349c8fc96bd3",
+              "pipeline.py": "46409f2d9349f060fd1d2aed15bad14bf8605df780a81759c2e169de0d032ced",
+              "pretrain.py": "a37fddd5afd24115ca69da9939b155b26973ee33e371caf811bbc019ff91d97c",
+              "profit.py": "50ee8d4dc12ce19ea079bca0eca49bafde18fcc01e4905f9a49d6259af46c596",
+              "rp_gcn.py": "113c2204085711f4c1827f59510ad2941db4c86c8f8adf5a7f57dc9ca8093a28",
+              "scheduler.py": "2b5631b107079f39f455db25a849fd577e76dd406b6f0179203c4bea70f857a5",
+              "study.py": "69c63cbdbabf15ca848d7bc0e1ced1f4eecbd573186dcd1152411df06a41520d",
+              "study_diagnostics.py": "7b8322bb55e66788eaee37e78c67e4fa272d4b16377621e88b2043733fcd4c45",
+              "study_features.py": "3a4fee39e630a8b00a78435aaf28e33e2bb8789ec28dd063871a3e14a90bdc32",
+              "study_models.py": "3f64d61e5022a3ee7b47cd8699107a302cc2a87650985f5d7149a94b13b1e35d",
+              "study_report.py": "4879a2899210d06adc001305a20fa26243546327bcd308b6953caf4a65eae5a8",
+              "study_search.py": "d926a3ca3311bafb977992f26ccb0739c6c6987811bce3fd2a40dbc85681a8ac",
+              "study_stat_features.py": "b658eca74cc0054a756b835afdb2f62802376c80a65aa19ab02dd2a5b1a81e2a",
+              "study_temporal.py": "d8dd9ee260b94ba9d12d20c33d068990f609ad5a0b229fffc74393fecb9dc6d4",
+              "study_train_diagnostics.py": "1a21cb10561cb147bed2582f9b469b6bc5708553a5f91cdbeaef78ea17c8d9f1",
+              "tracking.py": "f7d566bebadf07cff1d67f327a3793f6296cfdc50f271ddaea2706afad1a64c6",
+              "validation.py": "33247ad57600dfab8a6816854b9ed410b9e900d4494fadb55952e853a4b9889f",
+              "walkforward.py": "3513dd1f545e5e4cd6ffec866d061cdd4570e11efd6d4db2d7d4adf350bda9e6",
+              "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "sha256": "61930dcc689a839d03c14ade46c0edb169909cbb15bbc3e1858975dd414fd481"
+          },
+          "OOF": [
+            "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\catboost-current-default\\trial-00013\\1d\\fold0\\catboost-current-default\\predictions.csv",
+            "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\catboost-current-default\\trial-00013\\1d\\fold1\\catboost-current-default\\predictions.csv",
+            "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\catboost-current-default\\trial-00013\\1d\\fold2\\catboost-current-default\\predictions.csv"
+          ]
+        },
+        {
+          "selection": {
+            "horizon": "1d",
+            "arm": "lightgbm",
+            "family": "lightgbm",
+            "params": {
+              "n_estimators": 645,
+              "max_depth": 2,
+              "learning_rate": 0.020282722892876515,
+              "seed": 42
+            },
+            "trial": 17,
+            "inner_roc_auc": 0.5432789603066626,
+            "complexity": 2580,
+            "registry_order": 1
+          },
+          "trial_root": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\lightgbm\\trial-00017",
+          "trial_config_sha256": "9d4eedc0863878301d898207a5bdca93ce8c91f65a27ff265dc43838d9d62212",
+          "trial_source": {
+            "files": {
+              "anomalies.py": "0c44b54e3fb9b1c4d8d0ff411d2d12f9f49e8428ea35a788cb12567004014c9d",
+              "data.py": "bdb675b4433fed0616e938f0e11ea4de6ef75a40f121336586c9e6f2217e93a7",
+              "ensemble.py": "ad39952d927a431c14e77b9db1decbac34785600542a19b612d83908cfb27e5b",
+              "experiment_search.py": "5d0542d0e24b9ebaabe70b5a3569b6894d85edf6ac576f9d126d761a4dc3d4fe",
+              "features.py": "3e272acbe0320425c6d35a398c112523e18c93b9cebbc46fd6816db5d2415c2c",
+              "labels.py": "d8611e9855df3f6cdf877f29c885f78f76c15c1c94c6800050cb5092bfdf0ed2",
+              "metrics.py": "fdb644ac6c5247adac82eed2906071344479d7d9b86616b449db9943039c00e3",
+              "online.py": "3b87a780515d2dd57b7ad21022cdef3d6bc026d0a7d991e4c3fa349c8fc96bd3",
+              "pipeline.py": "46409f2d9349f060fd1d2aed15bad14bf8605df780a81759c2e169de0d032ced",
+              "pretrain.py": "a37fddd5afd24115ca69da9939b155b26973ee33e371caf811bbc019ff91d97c",
+              "profit.py": "50ee8d4dc12ce19ea079bca0eca49bafde18fcc01e4905f9a49d6259af46c596",
+              "rp_gcn.py": "113c2204085711f4c1827f59510ad2941db4c86c8f8adf5a7f57dc9ca8093a28",
+              "scheduler.py": "2b5631b107079f39f455db25a849fd577e76dd406b6f0179203c4bea70f857a5",
+              "study.py": "69c63cbdbabf15ca848d7bc0e1ced1f4eecbd573186dcd1152411df06a41520d",
+              "study_diagnostics.py": "7b8322bb55e66788eaee37e78c67e4fa272d4b16377621e88b2043733fcd4c45",
+              "study_features.py": "3a4fee39e630a8b00a78435aaf28e33e2bb8789ec28dd063871a3e14a90bdc32",
+              "study_models.py": "3f64d61e5022a3ee7b47cd8699107a302cc2a87650985f5d7149a94b13b1e35d",
+              "study_report.py": "4879a2899210d06adc001305a20fa26243546327bcd308b6953caf4a65eae5a8",
+              "study_search.py": "d926a3ca3311bafb977992f26ccb0739c6c6987811bce3fd2a40dbc85681a8ac",
+              "study_stat_features.py": "b658eca74cc0054a756b835afdb2f62802376c80a65aa19ab02dd2a5b1a81e2a",
+              "study_temporal.py": "d8dd9ee260b94ba9d12d20c33d068990f609ad5a0b229fffc74393fecb9dc6d4",
+              "study_train_diagnostics.py": "1a21cb10561cb147bed2582f9b469b6bc5708553a5f91cdbeaef78ea17c8d9f1",
+              "tracking.py": "f7d566bebadf07cff1d67f327a3793f6296cfdc50f271ddaea2706afad1a64c6",
+              "validation.py": "33247ad57600dfab8a6816854b9ed410b9e900d4494fadb55952e853a4b9889f",
+              "walkforward.py": "3513dd1f545e5e4cd6ffec866d061cdd4570e11efd6d4db2d7d4adf350bda9e6",
+              "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "sha256": "61930dcc689a839d03c14ade46c0edb169909cbb15bbc3e1858975dd414fd481"
+          },
+          "OOF": [
+            "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\lightgbm\\trial-00017\\1d\\fold0\\lightgbm\\predictions.csv",
+            "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\lightgbm\\trial-00017\\1d\\fold1\\lightgbm\\predictions.csv",
+            "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\lightgbm\\trial-00017\\1d\\fold2\\lightgbm\\predictions.csv"
+          ]
+        },
+        {
+          "selection": {
+            "horizon": "1d",
+            "arm": "xgboost-additional",
+            "family": "xgboost",
+            "params": {
+              "n_estimators": 1357,
+              "max_depth": 2,
+              "learning_rate": 0.010972797251091501,
+              "seed": 42
+            },
+            "trial": 12,
+            "inner_roc_auc": 0.5427682024415483,
+            "complexity": 5428,
+            "registry_order": 2
+          },
+          "trial_root": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\xgboost-additional\\trial-00012",
+          "trial_config_sha256": "a643b68791efb7fcf72d89d953da99f8c05771eb508362aca010f6f9e800b147",
+          "trial_source": {
+            "files": {
+              "anomalies.py": "0c44b54e3fb9b1c4d8d0ff411d2d12f9f49e8428ea35a788cb12567004014c9d",
+              "data.py": "bdb675b4433fed0616e938f0e11ea4de6ef75a40f121336586c9e6f2217e93a7",
+              "ensemble.py": "ad39952d927a431c14e77b9db1decbac34785600542a19b612d83908cfb27e5b",
+              "experiment_search.py": "5d0542d0e24b9ebaabe70b5a3569b6894d85edf6ac576f9d126d761a4dc3d4fe",
+              "features.py": "3e272acbe0320425c6d35a398c112523e18c93b9cebbc46fd6816db5d2415c2c",
+              "labels.py": "d8611e9855df3f6cdf877f29c885f78f76c15c1c94c6800050cb5092bfdf0ed2",
+              "metrics.py": "fdb644ac6c5247adac82eed2906071344479d7d9b86616b449db9943039c00e3",
+              "online.py": "3b87a780515d2dd57b7ad21022cdef3d6bc026d0a7d991e4c3fa349c8fc96bd3",
+              "pipeline.py": "46409f2d9349f060fd1d2aed15bad14bf8605df780a81759c2e169de0d032ced",
+              "pretrain.py": "a37fddd5afd24115ca69da9939b155b26973ee33e371caf811bbc019ff91d97c",
+              "profit.py": "50ee8d4dc12ce19ea079bca0eca49bafde18fcc01e4905f9a49d6259af46c596",
+              "rp_gcn.py": "113c2204085711f4c1827f59510ad2941db4c86c8f8adf5a7f57dc9ca8093a28",
+              "scheduler.py": "2b5631b107079f39f455db25a849fd577e76dd406b6f0179203c4bea70f857a5",
+              "study.py": "69c63cbdbabf15ca848d7bc0e1ced1f4eecbd573186dcd1152411df06a41520d",
+              "study_diagnostics.py": "7b8322bb55e66788eaee37e78c67e4fa272d4b16377621e88b2043733fcd4c45",
+              "study_features.py": "3a4fee39e630a8b00a78435aaf28e33e2bb8789ec28dd063871a3e14a90bdc32",
+              "study_models.py": "3f64d61e5022a3ee7b47cd8699107a302cc2a87650985f5d7149a94b13b1e35d",
+              "study_report.py": "4879a2899210d06adc001305a20fa26243546327bcd308b6953caf4a65eae5a8",
+              "study_search.py": "d926a3ca3311bafb977992f26ccb0739c6c6987811bce3fd2a40dbc85681a8ac",
+              "study_stat_features.py": "b658eca74cc0054a756b835afdb2f62802376c80a65aa19ab02dd2a5b1a81e2a",
+              "study_temporal.py": "d8dd9ee260b94ba9d12d20c33d068990f609ad5a0b229fffc74393fecb9dc6d4",
+              "study_train_diagnostics.py": "1a21cb10561cb147bed2582f9b469b6bc5708553a5f91cdbeaef78ea17c8d9f1",
+              "tracking.py": "f7d566bebadf07cff1d67f327a3793f6296cfdc50f271ddaea2706afad1a64c6",
+              "validation.py": "33247ad57600dfab8a6816854b9ed410b9e900d4494fadb55952e853a4b9889f",
+              "walkforward.py": "3513dd1f545e5e4cd6ffec866d061cdd4570e11efd6d4db2d7d4adf350bda9e6",
+              "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "sha256": "61930dcc689a839d03c14ade46c0edb169909cbb15bbc3e1858975dd414fd481"
+          },
+          "OOF": [
+            "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\xgboost-additional\\trial-00012\\1d\\fold0\\xgboost-additional\\predictions.csv",
+            "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\xgboost-additional\\trial-00012\\1d\\fold1\\xgboost-additional\\predictions.csv",
+            "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1d\\xgboost-additional\\trial-00012\\1d\\fold2\\xgboost-additional\\predictions.csv"
+          ]
+        }
+      ]
+    },
+    "1w": {
+      "output": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\short-finish-20261207T151133Z\\selected-trees-1w",
+      "config": {
+        "protocol_version": "stage3-partition-local-cold64-v2",
+        "horizons": [
+          "1w"
+        ],
+        "threads": 4,
+        "hpo": {
+          "stage1_trials": 20,
+          "stage2_trials": 20,
+          "temporal_configs": 12
+        },
+        "resources": {
+          "max_gpu_fits": 1,
+          "max_cpu_workers": 1,
+          "blas_threads_per_fit": 4,
+          "feature_cache_mb": 256,
+          "inventory_required_before_training": true
+        },
+        "runtime": {
+          "authorized": true,
+          "hostname": "DESKTOP-MD09P0K",
+          "executable": "C:/ml/CuML-stage3/20261206T201647Z-remote/.venv/Scripts/python.exe",
+          "forbidden_local_hostname": "huaweinote15"
+        },
+        "features": {
+          "engineer": true,
+          "selection": "all",
+          "anomalies": "keep",
+          "seed": 42,
+          "diagnostic_days": 128,
+          "diagnostic_max_rows": 20000,
+          "mi_bins": 8,
+          "null_permutations": 100,
+          "shap_samples": 2048
+        },
+        "policies": [
+          {
+            "threshold": 0.6,
+            "max_shares": 100,
+            "sizing": "confidence",
+            "allow_short": true,
+            "commission_bps": 0,
+            "slippage_bps": 0
+          },
+          {
+            "threshold": 0.6,
+            "max_shares": 100,
+            "sizing": "confidence",
+            "allow_short": true,
+            "commission_bps": 5,
+            "slippage_bps": 5
+          },
+          {
+            "threshold": 0.6,
+            "max_shares": 100,
+            "sizing": "confidence",
+            "allow_short": true,
+            "commission_bps": 10,
+            "slippage_bps": 10
+          }
+        ],
+        "arms": [
+          {
+            "name": "catboost-current-default",
+            "family": "catboost",
+            "params": {
+              "iterations": 1320,
+              "depth": 3,
+              "learning_rate": 0.027901244948523106,
+              "random_seed": 42,
+              "seed": 42
+            }
+          },
+          {
+            "name": "lightgbm",
+            "family": "lightgbm",
+            "params": {
+              "n_estimators": 522,
+              "max_depth": 7,
+              "learning_rate": 0.010543976530256828,
+              "seed": 42
+            }
+          },
+          {
+            "name": "xgboost-additional",
+            "family": "xgboost",
+            "params": {
+              "n_estimators": 32,
+              "max_depth": 6,
+              "learning_rate": 0.029524574850226512,
+              "seed": 42
+            }
+          }
+        ],
+        "search_arms": [
+          {
+            "name": "catboost-current-default",
+            "family": "catboost",
+            "params": {
+              "iterations": 2000,
+              "depth": 3,
+              "learning_rate": 0.03,
+              "random_seed": 42
+            }
+          },
+          {
+            "name": "lightgbm",
+            "family": "lightgbm",
+            "params": {
+              "n_estimators": 1000,
+              "max_depth": 6,
+              "learning_rate": 0.03
+            }
+          },
+          {
+            "name": "xgboost-additional",
+            "family": "xgboost",
+            "params": {
+              "n_estimators": 1000,
+              "max_depth": 6,
+              "learning_rate": 0.03
+            }
+          }
+        ],
+        "temporal_search_arms": [
+          {
+            "name": "cb-refit-weekly",
+            "family": "catboost",
+            "temporal": {
+              "mode": "refit",
+              "frequency": "weekly"
+            },
+            "params": {
+              "iterations": 1000,
+              "depth": 6
+            }
+          },
+          {
+            "name": "cb-refit-monthly",
+            "family": "catboost",
+            "temporal": {
+              "mode": "refit",
+              "frequency": "monthly"
+            },
+            "params": {
+              "iterations": 1000,
+              "depth": 6
+            }
+          },
+          {
+            "name": "cb-daily-append",
+            "family": "catboost",
+            "temporal": {
+              "mode": "append",
+              "window_weeks": 8,
+              "append_trees": 3
+            },
+            "params": {
+              "iterations": 1000,
+              "depth": 6
+            }
+          },
+          {
+            "name": "cb-daily-append-monthly-reset",
+            "family": "catboost",
+            "temporal": {
+              "mode": "append",
+              "window_weeks": 8,
+              "append_trees": 3,
+              "reset_monthly": true
+            },
+            "params": {
+              "iterations": 1000,
+              "depth": 6
+            }
+          },
+          {
+            "name": "cb-recency2",
+            "family": "catboost",
+            "temporal": {
+              "mode": "refit",
+              "frequency": "weekly",
+              "window_weeks": 8
+            },
+            "params": {
+              "iterations": 1000,
+              "depth": 6,
+              "recency_multiplier": 2
+            }
+          },
+          {
+            "name": "cb-recency3",
+            "family": "catboost",
+            "temporal": {
+              "mode": "refit",
+              "frequency": "weekly",
+              "window_weeks": 8
+            },
+            "params": {
+              "iterations": 1000,
+              "depth": 6,
+              "recency_multiplier": 3
+            }
+          },
+          {
+            "name": "cb-dyadic-mean",
+            "family": "catboost",
+            "temporal": {
+              "mode": "dyadic_mean",
+              "weeks": [
+                1,
+                2,
+                4,
+                8,
+                16,
+                32,
+                64
+              ]
+            },
+            "params": {
+              "iterations": 1000,
+              "depth": 6
+            }
+          },
+          {
+            "name": "cb-dyadic-stack",
+            "family": "catboost",
+            "temporal": {
+              "mode": "dyadic_stack",
+              "weeks": [
+                1,
+                2,
+                4,
+                8,
+                16,
+                32,
+                64
+              ]
+            },
+            "params": {
+              "iterations": 1000,
+              "depth": 6
+            }
+          },
+          {
+            "name": "cb-bounded-current-gradient",
+            "family": "catboost",
+            "temporal": {
+              "mode": "corrector",
+              "window_weeks": 8,
+              "max_corrections": 8,
+              "corrector_rate": 0.1
+            },
+            "params": {
+              "iterations": 1000,
+              "depth": 6
+            }
+          },
+          {
+            "name": "cb-bounded-monthly-reset",
+            "family": "catboost",
+            "temporal": {
+              "mode": "corrector",
+              "window_weeks": 8,
+              "max_corrections": 8,
+              "corrector_rate": 0.1,
+              "reset_monthly": true
+            },
+            "params": {
+              "iterations": 1000,
+              "depth": 6
+            }
+          },
+          {
+            "name": "cb-odd-weeks",
+            "family": "catboost",
+            "temporal": {
+              "mode": "refit",
+              "frequency": "weekly",
+              "diversity": "odd_weeks"
+            },
+            "params": {
+              "iterations": 1000,
+              "depth": 6
+            }
+          },
+          {
+            "name": "cb-even-weeks",
+            "family": "catboost",
+            "temporal": {
+              "mode": "refit",
+              "frequency": "weekly",
+              "diversity": "even_weeks"
+            },
+            "params": {
+              "iterations": 1000,
+              "depth": 6
+            }
+          }
+        ],
+        "selection_role": "comparison"
+      },
+      "provenance": [
+        {
+          "selection": {
+            "horizon": "1w",
+            "arm": "catboost-current-default",
+            "family": "catboost",
+            "params": {
+              "iterations": 1320,
+              "depth": 3,
+              "learning_rate": 0.027901244948523106,
+              "random_seed": 42,
+              "seed": 42
+            },
+            "trial": 14,
+            "inner_roc_auc": 0.518965794594874,
+            "complexity": 10560,
+            "registry_order": 0
+          },
+          "trial_root": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\catboost-current-default\\trial-00014",
+          "trial_config_sha256": "36f33bb855a24efc32055f0df4c24d13afcc1a89d0d8c70aec15f58fe82bceea",
+          "trial_source": {
+            "files": {
+              "anomalies.py": "0c44b54e3fb9b1c4d8d0ff411d2d12f9f49e8428ea35a788cb12567004014c9d",
+              "data.py": "bdb675b4433fed0616e938f0e11ea4de6ef75a40f121336586c9e6f2217e93a7",
+              "ensemble.py": "ad39952d927a431c14e77b9db1decbac34785600542a19b612d83908cfb27e5b",
+              "experiment_search.py": "5d0542d0e24b9ebaabe70b5a3569b6894d85edf6ac576f9d126d761a4dc3d4fe",
+              "features.py": "3e272acbe0320425c6d35a398c112523e18c93b9cebbc46fd6816db5d2415c2c",
+              "labels.py": "d8611e9855df3f6cdf877f29c885f78f76c15c1c94c6800050cb5092bfdf0ed2",
+              "metrics.py": "fdb644ac6c5247adac82eed2906071344479d7d9b86616b449db9943039c00e3",
+              "online.py": "3b87a780515d2dd57b7ad21022cdef3d6bc026d0a7d991e4c3fa349c8fc96bd3",
+              "pipeline.py": "46409f2d9349f060fd1d2aed15bad14bf8605df780a81759c2e169de0d032ced",
+              "pretrain.py": "a37fddd5afd24115ca69da9939b155b26973ee33e371caf811bbc019ff91d97c",
+              "profit.py": "50ee8d4dc12ce19ea079bca0eca49bafde18fcc01e4905f9a49d6259af46c596",
+              "rp_gcn.py": "113c2204085711f4c1827f59510ad2941db4c86c8f8adf5a7f57dc9ca8093a28",
+              "scheduler.py": "2b5631b107079f39f455db25a849fd577e76dd406b6f0179203c4bea70f857a5",
+              "study.py": "69c63cbdbabf15ca848d7bc0e1ced1f4eecbd573186dcd1152411df06a41520d",
+              "study_diagnostics.py": "7b8322bb55e66788eaee37e78c67e4fa272d4b16377621e88b2043733fcd4c45",
+              "study_features.py": "3a4fee39e630a8b00a78435aaf28e33e2bb8789ec28dd063871a3e14a90bdc32",
+              "study_models.py": "3f64d61e5022a3ee7b47cd8699107a302cc2a87650985f5d7149a94b13b1e35d",
+              "study_report.py": "4879a2899210d06adc001305a20fa26243546327bcd308b6953caf4a65eae5a8",
+              "study_search.py": "d926a3ca3311bafb977992f26ccb0739c6c6987811bce3fd2a40dbc85681a8ac",
+              "study_stat_features.py": "b658eca74cc0054a756b835afdb2f62802376c80a65aa19ab02dd2a5b1a81e2a",
+              "study_temporal.py": "d8dd9ee260b94ba9d12d20c33d068990f609ad5a0b229fffc74393fecb9dc6d4",
+              "study_train_diagnostics.py": "1a21cb10561cb147bed2582f9b469b6bc5708553a5f91cdbeaef78ea17c8d9f1",
+              "tracking.py": "f7d566bebadf07cff1d67f327a3793f6296cfdc50f271ddaea2706afad1a64c6",
+              "validation.py": "33247ad57600dfab8a6816854b9ed410b9e900d4494fadb55952e853a4b9889f",
+              "walkforward.py": "3513dd1f545e5e4cd6ffec866d061cdd4570e11efd6d4db2d7d4adf350bda9e6",
+              "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "sha256": "61930dcc689a839d03c14ade46c0edb169909cbb15bbc3e1858975dd414fd481"
+          },
+          "OOF": [
+            "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\catboost-current-default\\trial-00014\\1w\\fold0\\catboost-current-default\\predictions.csv",
+            "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\catboost-current-default\\trial-00014\\1w\\fold1\\catboost-current-default\\predictions.csv",
+            "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\catboost-current-default\\trial-00014\\1w\\fold2\\catboost-current-default\\predictions.csv"
+          ]
+        },
+        {
+          "selection": {
+            "horizon": "1w",
+            "arm": "lightgbm",
+            "family": "lightgbm",
+            "params": {
+              "n_estimators": 522,
+              "max_depth": 7,
+              "learning_rate": 0.010543976530256828,
+              "seed": 42
+            },
+            "trial": 15,
+            "inner_roc_auc": 0.5351190119418883,
+            "complexity": 66816,
+            "registry_order": 1
+          },
+          "trial_root": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\lightgbm\\trial-00015",
+          "trial_config_sha256": "c7be2ea8d8e8abe72db719dcf03080bb0aa873693c7fae9e1a8d96bf3bc198a2",
+          "trial_source": {
+            "files": {
+              "anomalies.py": "0c44b54e3fb9b1c4d8d0ff411d2d12f9f49e8428ea35a788cb12567004014c9d",
+              "data.py": "bdb675b4433fed0616e938f0e11ea4de6ef75a40f121336586c9e6f2217e93a7",
+              "ensemble.py": "ad39952d927a431c14e77b9db1decbac34785600542a19b612d83908cfb27e5b",
+              "experiment_search.py": "5d0542d0e24b9ebaabe70b5a3569b6894d85edf6ac576f9d126d761a4dc3d4fe",
+              "features.py": "3e272acbe0320425c6d35a398c112523e18c93b9cebbc46fd6816db5d2415c2c",
+              "labels.py": "d8611e9855df3f6cdf877f29c885f78f76c15c1c94c6800050cb5092bfdf0ed2",
+              "metrics.py": "fdb644ac6c5247adac82eed2906071344479d7d9b86616b449db9943039c00e3",
+              "online.py": "3b87a780515d2dd57b7ad21022cdef3d6bc026d0a7d991e4c3fa349c8fc96bd3",
+              "pipeline.py": "46409f2d9349f060fd1d2aed15bad14bf8605df780a81759c2e169de0d032ced",
+              "pretrain.py": "a37fddd5afd24115ca69da9939b155b26973ee33e371caf811bbc019ff91d97c",
+              "profit.py": "50ee8d4dc12ce19ea079bca0eca49bafde18fcc01e4905f9a49d6259af46c596",
+              "rp_gcn.py": "113c2204085711f4c1827f59510ad2941db4c86c8f8adf5a7f57dc9ca8093a28",
+              "scheduler.py": "2b5631b107079f39f455db25a849fd577e76dd406b6f0179203c4bea70f857a5",
+              "study.py": "69c63cbdbabf15ca848d7bc0e1ced1f4eecbd573186dcd1152411df06a41520d",
+              "study_diagnostics.py": "7b8322bb55e66788eaee37e78c67e4fa272d4b16377621e88b2043733fcd4c45",
+              "study_features.py": "3a4fee39e630a8b00a78435aaf28e33e2bb8789ec28dd063871a3e14a90bdc32",
+              "study_models.py": "3f64d61e5022a3ee7b47cd8699107a302cc2a87650985f5d7149a94b13b1e35d",
+              "study_report.py": "4879a2899210d06adc001305a20fa26243546327bcd308b6953caf4a65eae5a8",
+              "study_search.py": "d926a3ca3311bafb977992f26ccb0739c6c6987811bce3fd2a40dbc85681a8ac",
+              "study_stat_features.py": "b658eca74cc0054a756b835afdb2f62802376c80a65aa19ab02dd2a5b1a81e2a",
+              "study_temporal.py": "d8dd9ee260b94ba9d12d20c33d068990f609ad5a0b229fffc74393fecb9dc6d4",
+              "study_train_diagnostics.py": "1a21cb10561cb147bed2582f9b469b6bc5708553a5f91cdbeaef78ea17c8d9f1",
+              "tracking.py": "f7d566bebadf07cff1d67f327a3793f6296cfdc50f271ddaea2706afad1a64c6",
+              "validation.py": "33247ad57600dfab8a6816854b9ed410b9e900d4494fadb55952e853a4b9889f",
+              "walkforward.py": "3513dd1f545e5e4cd6ffec866d061cdd4570e11efd6d4db2d7d4adf350bda9e6",
+              "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "sha256": "61930dcc689a839d03c14ade46c0edb169909cbb15bbc3e1858975dd414fd481"
+          },
+          "OOF": [
+            "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\lightgbm\\trial-00015\\1w\\fold0\\lightgbm\\predictions.csv",
+            "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\lightgbm\\trial-00015\\1w\\fold1\\lightgbm\\predictions.csv",
+            "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\lightgbm\\trial-00015\\1w\\fold2\\lightgbm\\predictions.csv"
+          ]
+        },
+        {
+          "selection": {
+            "horizon": "1w",
+            "arm": "xgboost-additional",
+            "family": "xgboost",
+            "params": {
+              "n_estimators": 32,
+              "max_depth": 6,
+              "learning_rate": 0.029524574850226512,
+              "seed": 42
+            },
+            "trial": 13,
+            "inner_roc_auc": 0.541455522597841,
+            "complexity": 2048,
+            "registry_order": 2
+          },
+          "trial_root": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\xgboost-additional\\trial-00013",
+          "trial_config_sha256": "0247a4cfdc44f0ef3754ad71ab992812d169848763a36237575b8695cb1e31aa",
+          "trial_source": {
+            "files": {
+              "anomalies.py": "0c44b54e3fb9b1c4d8d0ff411d2d12f9f49e8428ea35a788cb12567004014c9d",
+              "data.py": "bdb675b4433fed0616e938f0e11ea4de6ef75a40f121336586c9e6f2217e93a7",
+              "ensemble.py": "ad39952d927a431c14e77b9db1decbac34785600542a19b612d83908cfb27e5b",
+              "experiment_search.py": "5d0542d0e24b9ebaabe70b5a3569b6894d85edf6ac576f9d126d761a4dc3d4fe",
+              "features.py": "3e272acbe0320425c6d35a398c112523e18c93b9cebbc46fd6816db5d2415c2c",
+              "labels.py": "d8611e9855df3f6cdf877f29c885f78f76c15c1c94c6800050cb5092bfdf0ed2",
+              "metrics.py": "fdb644ac6c5247adac82eed2906071344479d7d9b86616b449db9943039c00e3",
+              "online.py": "3b87a780515d2dd57b7ad21022cdef3d6bc026d0a7d991e4c3fa349c8fc96bd3",
+              "pipeline.py": "46409f2d9349f060fd1d2aed15bad14bf8605df780a81759c2e169de0d032ced",
+              "pretrain.py": "a37fddd5afd24115ca69da9939b155b26973ee33e371caf811bbc019ff91d97c",
+              "profit.py": "50ee8d4dc12ce19ea079bca0eca49bafde18fcc01e4905f9a49d6259af46c596",
+              "rp_gcn.py": "113c2204085711f4c1827f59510ad2941db4c86c8f8adf5a7f57dc9ca8093a28",
+              "scheduler.py": "2b5631b107079f39f455db25a849fd577e76dd406b6f0179203c4bea70f857a5",
+              "study.py": "69c63cbdbabf15ca848d7bc0e1ced1f4eecbd573186dcd1152411df06a41520d",
+              "study_diagnostics.py": "7b8322bb55e66788eaee37e78c67e4fa272d4b16377621e88b2043733fcd4c45",
+              "study_features.py": "3a4fee39e630a8b00a78435aaf28e33e2bb8789ec28dd063871a3e14a90bdc32",
+              "study_models.py": "3f64d61e5022a3ee7b47cd8699107a302cc2a87650985f5d7149a94b13b1e35d",
+              "study_report.py": "4879a2899210d06adc001305a20fa26243546327bcd308b6953caf4a65eae5a8",
+              "study_search.py": "d926a3ca3311bafb977992f26ccb0739c6c6987811bce3fd2a40dbc85681a8ac",
+              "study_stat_features.py": "b658eca74cc0054a756b835afdb2f62802376c80a65aa19ab02dd2a5b1a81e2a",
+              "study_temporal.py": "d8dd9ee260b94ba9d12d20c33d068990f609ad5a0b229fffc74393fecb9dc6d4",
+              "study_train_diagnostics.py": "1a21cb10561cb147bed2582f9b469b6bc5708553a5f91cdbeaef78ea17c8d9f1",
+              "tracking.py": "f7d566bebadf07cff1d67f327a3793f6296cfdc50f271ddaea2706afad1a64c6",
+              "validation.py": "33247ad57600dfab8a6816854b9ed410b9e900d4494fadb55952e853a4b9889f",
+              "walkforward.py": "3513dd1f545e5e4cd6ffec866d061cdd4570e11efd6d4db2d7d4adf350bda9e6",
+              "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "sha256": "61930dcc689a839d03c14ade46c0edb169909cbb15bbc3e1858975dd414fd481"
+          },
+          "OOF": [
+            "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\xgboost-additional\\trial-00013\\1w\\fold0\\xgboost-additional\\predictions.csv",
+            "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\xgboost-additional\\trial-00013\\1w\\fold1\\xgboost-additional\\predictions.csv",
+            "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\research\\run2\\search3-s_trees\\trials\\1w\\xgboost-additional\\trial-00013\\1w\\fold2\\xgboost-additional\\predictions.csv"
+          ]
+        }
+      ]
+    }
+  },
+  "new_base_fits": 6,
+  "new_inner_fold_fits": 0,
+  "test_loaded": false
+}

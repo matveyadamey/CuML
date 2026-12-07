@@ -1,0 +1,65 @@
+{
+  "status": "completed",
+  "training_performed": true,
+  "scope": "explicit-owner-approved-short-finish; original full matrix deferred, not completed",
+  "acceptance": {
+    "selected_HPO_same_cohort_validation": {
+      "status": "passed",
+      "selected_configs": 8,
+      "eligible_rows": {
+        "1d": 63698,
+        "1w": 62681
+      },
+      "new_inner_fold_fits": 0
+    },
+    "CEM_absolute_baseline_delta_same_costs": {
+      "status": "passed",
+      "scenarios_per_case": 3,
+      "policy": [
+        {
+          "threshold": 0.6,
+          "max_shares": 100,
+          "sizing": "confidence",
+          "allow_short": true,
+          "commission_bps": 0,
+          "slippage_bps": 0
+        },
+        {
+          "threshold": 0.6,
+          "max_shares": 100,
+          "sizing": "confidence",
+          "allow_short": true,
+          "commission_bps": 5,
+          "slippage_bps": 5
+        },
+        {
+          "threshold": 0.6,
+          "max_shares": 100,
+          "sizing": "confidence",
+          "allow_short": true,
+          "commission_bps": 10,
+          "slippage_bps": 10
+        }
+      ],
+      "portfolio_claim": false
+    },
+    "finalist_seed_period_ticker_stability": {
+      "status": "passed",
+      "finalist_configs": 4,
+      "seeds": [
+        42,
+        1729,
+        2026
+      ],
+      "bootstrap_replicates": 200,
+      "luckiest_seed_selection": false
+    },
+    "honest_raw_Platt_isotonic_and_CEM": {
+      "status": "passed",
+      "base_configs": 4,
+      "scalar_fits": 16,
+      "fit_on_validation": false,
+      "reload_verified": true
+    }
+  }
+}

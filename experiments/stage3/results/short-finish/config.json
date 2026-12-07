@@ -1,0 +1,35 @@
+{
+  "policies": [
+    {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+    },
+    {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+    },
+    {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+    }
+  ],
+  "runtime": {
+    "authorized": true,
+    "hostname": "DESKTOP-MD09P0K",
+    "executable": "C:/ml/CuML-stage3/20261206T201647Z-remote/.venv/Scripts/python.exe",
+    "forbidden_local_hostname": "huaweinote15"
+  },
+  "scope": "explicit-owner-approved-short-finish; original full matrix deferred, not completed"
+}

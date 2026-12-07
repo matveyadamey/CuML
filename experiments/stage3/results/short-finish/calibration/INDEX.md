@@ -1,0 +1,1 @@
+`manifest.json` records four raw finalists' train-OOF audit choices and raw/Platt/isotonic validation metrics/economics, including null zero-trade CEM; persisted maps are in the portable weights ZIP, not validation-fitted.

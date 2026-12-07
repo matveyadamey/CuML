@@ -1,0 +1,128 @@
+{
+  "performed_after_original_driver": true,
+  "input_summary_sha256": "ba9e77ced0aef839397a433c26d2917d0bae57b3cb85606a66399cd321c2b361",
+  "checks": [
+    {
+      "horizon": "1w",
+      "case": "gpu_core--cb-no-causal-decomposition",
+      "rows": 62681,
+      "native_max_abs_error": 1.1102230246251565e-16,
+      "calibrators": [
+        {
+          "method": "raw",
+          "final_max_abs_error": 1.1102230246251565e-16,
+          "old_csv_pipeline_max_abs_error": 1.1102230246251565e-16,
+          "tolerance": 1e-12
+        },
+        {
+          "method": "platt",
+          "final_max_abs_error": 1.6653345369377348e-16,
+          "old_csv_pipeline_max_abs_error": 1.6653345369377348e-16,
+          "tolerance": 1e-12
+        },
+        {
+          "method": "isotonic",
+          "final_max_abs_error": 4.996003610813204e-16,
+          "old_csv_pipeline_max_abs_error": 4.996003610813204e-16,
+          "tolerance": 1e-12
+        }
+      ]
+    },
+    {
+      "horizon": "1d",
+      "case": "linear5--logistic-temporal-smooth",
+      "rows": 63698,
+      "native_max_abs_error": 5.551115123125783e-17,
+      "calibrators": [
+        {
+          "method": "raw",
+          "final_max_abs_error": 5.551115123125783e-17,
+          "old_csv_pipeline_max_abs_error": 5.551115123125783e-17,
+          "tolerance": 1e-12
+        },
+        {
+          "method": "platt",
+          "final_max_abs_error": 1.6653345369377348e-16,
+          "old_csv_pipeline_max_abs_error": 1.6653345369377348e-16,
+          "tolerance": 1e-12
+        },
+        {
+          "method": "isotonic",
+          "final_max_abs_error": 5.551115123125783e-17,
+          "old_csv_pipeline_max_abs_error": 1.8205437157803317e-12,
+          "tolerance": 1e-12
+        }
+      ]
+    },
+    {
+      "horizon": "1w",
+      "case": "linear5--logistic-temporal-smooth",
+      "rows": 62681,
+      "native_max_abs_error": 8.326672684688674e-17,
+      "calibrators": [
+        {
+          "method": "raw",
+          "final_max_abs_error": 8.326672684688674e-17,
+          "old_csv_pipeline_max_abs_error": 8.326672684688674e-17,
+          "tolerance": 1e-12
+        },
+        {
+          "method": "platt",
+          "final_max_abs_error": 1.6653345369377348e-16,
+          "old_csv_pipeline_max_abs_error": 1.6653345369377348e-16,
+          "tolerance": 1e-12
+        },
+        {
+          "method": "isotonic",
+          "final_max_abs_error": 5.551115123125783e-17,
+          "old_csv_pipeline_max_abs_error": 5.551115123125783e-17,
+          "tolerance": 1e-12
+        }
+      ]
+    },
+    {
+      "horizon": "1d",
+      "case": "selected-sgd-1d--logistic-regularized-sgd",
+      "rows": 63698,
+      "native_max_abs_error": 8.326672684688674e-17,
+      "calibrators": [
+        {
+          "method": "raw",
+          "final_max_abs_error": 8.326672684688674e-17,
+          "old_csv_pipeline_max_abs_error": 8.326672684688674e-17,
+          "tolerance": 1e-12
+        },
+        {
+          "method": "platt",
+          "final_max_abs_error": 1.6653345369377348e-16,
+          "old_csv_pipeline_max_abs_error": 1.6653345369377348e-16,
+          "tolerance": 1e-12
+        },
+        {
+          "method": "isotonic",
+          "final_max_abs_error": 3.0175861809311755e-13,
+          "old_csv_pipeline_max_abs_error": 3.0175861809311755e-13,
+          "tolerance": 1e-12
+        }
+      ]
+    }
+  ],
+  "corrections": [
+    {
+      "horizon": "1d",
+      "raw_case": "linear5--logistic-temporal-smooth",
+      "method": "isotonic",
+      "old_prediction_sha256": "27b0169682b5b00a4ce6df78cb16a82194f74996d7b79a55214ee1e14e68f859",
+      "new_prediction_sha256": "a138e8f83b7ae4fa63f8c5d740e780aa4d984b48d87a5dbe24ace6daeadc5cda",
+      "max_old_csv_pipeline_discrepancy": 1.8205437157803317e-12,
+      "calibrator_sha256_unchanged": "f7616fbc65f0a0f78a987af93c49b380e7c7b1c0629d963c696690afec562725",
+      "train_audit_selection_unchanged": true,
+      "new_fits": 0
+    }
+  ],
+  "explanation": "Tiny accepted native/CSV probability differences can cross near-adjacent isotonic knots. Affected validation probabilities were recomputed from the actual copied native model and unchanged train-OOF map, not tolerance-loosened or refitted.",
+  "new_model_fits": 0,
+  "new_scalar_calibration_fits": 0,
+  "thresholds_changed": false,
+  "train_audit_selection_changed": false
+}
