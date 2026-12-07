@@ -41,20 +41,20 @@
 
 Победитель по ROC-AUC (val): **cb-no-causal-decomposition** — 0.5479
 Δ к baseline: +0.0447
-Валидированных кейсов: 25
+Валидированных кейсов: 30
 
 | место | arm | ROC-AUC | AP | Brier |
 |---:|---|---:|---:|---:|
 | 1 | cb-no-causal-decomposition | 0.5479 | 0.5479 | 0.2742 |
 | 2 | cb-shap128 | 0.5479 | 0.5562 | 0.2808 |
-| 3 | catboost-current-default | 0.5445 | 0.5476 | 0.2706 |
-| 4 | lightgbm | 0.5358 | 0.5398 | 0.2918 |
-| 5 | cb-price-only | 0.5329 | 0.5216 | 0.2515 |
-| 6 | cb-shap64 | 0.5320 | 0.5350 | 0.2876 |
-| 7 | cb-price-peer | 0.5288 | 0.5275 | 0.2701 |
-| 8 | arima | 0.5277 | 0.5081 | 0.2500 |
-| 9 | cb-winsorized | 0.5268 | 0.5293 | 0.2800 |
-| 10 | sarima | 0.5260 | 0.5065 | 0.2500 |
+| 3 | logistic-temporal-smooth | 0.5452 | 0.5406 | 0.2480 |
+| 4 | catboost-current-default | 0.5445 | 0.5476 | 0.2706 |
+| 5 | logistic-l2 | 0.5408 | 0.5376 | 0.2607 |
+| 6 | lightgbm | 0.5358 | 0.5398 | 0.2918 |
+| 7 | cb-price-only | 0.5329 | 0.5216 | 0.2515 |
+| 8 | cb-shap64 | 0.5320 | 0.5350 | 0.2876 |
+| 9 | cb-price-peer | 0.5288 | 0.5275 | 0.2701 |
+| 10 | arima | 0.5277 | 0.5081 | 0.2500 |
 
 Лучший представитель по семействам:
 
@@ -66,6 +66,8 @@
 | cb | cb-no-causal-decomposition | 0.5478986205624747 |
 | exponential | exponential-smoothing | 0.4949522422742637 |
 | lightgbm | lightgbm | 0.5357778117304646 |
+| logistic | logistic-temporal-smooth | 0.5451666894330225 |
 | sarima | sarima | 0.5259874703182109 |
 | sarimax | sarimax | 0.4816205316037745 |
+| time | time-series-ridge | 0.4566725663702398 |
 | xgboost | xgboost-additional | 0.5247064504457482 |
