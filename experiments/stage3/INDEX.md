@@ -6,5 +6,5 @@
 
 Study outputs are created only at new explicit paths; datasets and predictions are not stored in this registry directory. Do not copy fixture output here or label it as model-quality evidence. A genuine study root contains its own config/protocol/source/lifecycle/results manifests and immutable cohort/prediction/model artifacts. Replay outputs belong in a separate new report directory.
 
-Current evidence: canonical no-fit preflight and explicitly selected pure acceptance tests only. Remote hardware/build compatibility and all learned/native fits, HPO, temporal search, finalist choice and quality conclusions remain unverified/unrun. Notebook `notebooks/stepan/stage3_model_selection.ipynb` consumes real study artifacts when available and intentionally contains no fixture results.
+Current evidence: measured remote GPU run - baseline with saved weights, 231+ comparison cases (trees, ablations, MI/mRMR/SHAP selection, statistical, graph, stat-feature, linear arms), replay with cohort verification and validation winners in `results/run2-partial/`. HPO and remaining temporal variants are still running; see IDEA_STATUS.md for per-idea status. Notebook `notebooks/stepan/stage3_model_selection.ipynb` consumes real study artifacts.
 - [IDEA_STATUS.md](IDEA_STATUS.md): статус каждой из 44 идей - измерено / частично / отложено / вне объёма с числами.
