@@ -2,22 +2,22 @@
 
 ## 1d
 
-Победитель по ROC-AUC (val): **catboost-current-default** — 0.5427
-Δ к baseline: +0.0255
-Валидированных кейсов: 28
+Победитель по ROC-AUC (val): **logistic-l2** — 0.5500
+Δ к baseline: +0.0328
+Валидированных кейсов: 33
 
 | место | arm | ROC-AUC | AP | Brier |
 |---:|---|---:|---:|---:|
-| 1 | catboost-current-default | 0.5427 | 0.5131 | 0.2536 |
-| 2 | frozen-graph-catboost-hybrid | 0.5395 | 0.5002 | 0.2585 |
-| 3 | cb-mrmr128 | 0.5338 | 0.4858 | 0.2520 |
-| 4 | cb-mrmr256 | 0.5337 | 0.4861 | 0.2581 |
-| 5 | cb-winsorized | 0.5328 | 0.5045 | 0.2562 |
-| 6 | cb-price-only | 0.5324 | 0.4931 | 0.2490 |
-| 7 | cb-shap256 | 0.5301 | 0.4996 | 0.2608 |
-| 8 | cb-no-causal-decomposition | 0.5299 | 0.5003 | 0.2557 |
-| 9 | xgboost-additional | 0.5292 | 0.4980 | 0.2718 |
-| 10 | rp-gcn-weighted | 0.5284 | 0.4959 | 0.2491 |
+| 1 | logistic-l2 | 0.5500 | 0.5207 | 0.2501 |
+| 2 | catboost-current-default | 0.5427 | 0.5131 | 0.2536 |
+| 3 | frozen-graph-catboost-hybrid | 0.5395 | 0.5002 | 0.2585 |
+| 4 | logistic-l1 | 0.5381 | 0.4969 | 0.3660 |
+| 5 | logistic-temporal-smooth | 0.5372 | 0.5036 | 0.2478 |
+| 6 | cb-mrmr128 | 0.5338 | 0.4858 | 0.2520 |
+| 7 | cb-mrmr256 | 0.5337 | 0.4861 | 0.2581 |
+| 8 | cb-winsorized | 0.5328 | 0.5045 | 0.2562 |
+| 9 | cb-price-only | 0.5324 | 0.4931 | 0.2490 |
+| 10 | cb-shap256 | 0.5301 | 0.4996 | 0.2608 |
 
 Лучший представитель по семействам:
 
@@ -30,9 +30,11 @@
 | exponential | exponential-smoothing | 0.4963255975559315 |
 | frozen | frozen-graph-catboost-hybrid | 0.5395201409825678 |
 | lightgbm | lightgbm | 0.5246192290202628 |
+| logistic | logistic-l2 | 0.550048134415599 |
 | rp | rp-gcn-weighted | 0.5284137602116435 |
 | sarima | sarima | 0.4923599399048443 |
 | sarimax | sarimax | 0.49442114403447934 |
+| time | time-series-ridge | 0.46388160165441367 |
 | xgboost | xgboost-additional | 0.5292094901604505 |
 
 ## 1w
