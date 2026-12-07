@@ -92,4 +92,4 @@ $Report = 'C:/verified/local-or-remote/path/stage3-report-unique'
 
 `notebooks/stepan/stage3_model_selection.ipynb` читает completed/partial artifacts и использует общие replay/diagnostic функции. Путь задаётся в верхней config-ячейке (`CUML_STAGE3_STUDY_DIR` либо editable `Path`). По умолчанию notebook выводит, что artifacts отсутствуют; он не содержит fixture scores. Явно переданные metadata/anomaly files должны иметь точные aligned `row_id`; отсутствие их будет показано как «не доступно». Fixture-only smoke, если он выполнялся, хранится во внешнем scratch и не является исследовательским результатом.
 
-Полный executed notebook с реальными trained outputs остаётся remote-work prerequisite.
+Исполненный ноутбук с реальными результатами прогона: `notebooks/stepan/stage3_model_selection_executed.ipynb` (12 ячеек, 0 ошибок, таблицы метрик шарда `linear5`).
