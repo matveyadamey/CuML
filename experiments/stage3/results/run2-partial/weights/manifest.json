@@ -1,0 +1,199 @@
+{
+  "format_version": 1,
+  "source": "research/run2 (remote sharded execution)",
+  "note": "validation-split representatives; metrics in metrics.json of the same case",
+  "models": {
+    "winner-1d-logistic-l2": {
+      "shard": "linear5",
+      "horizon": "1d",
+      "split": "val",
+      "arm": "logistic-l2",
+      "files": {
+        "features.json": {
+          "sha256": "2900e320e32b7619fabcde5cc4c8ad0f1ec0ced4e1a8deb828e83adfccaa483e",
+          "bytes": 169164
+        },
+        "metrics.json": {
+          "sha256": "d577841834e32911976891f530ae389fb3fef642ee1ac99641ab62b79c56ef9e",
+          "bytes": 2545
+        },
+        "model/model.json": {
+          "sha256": "0e073f5b219d48d5defcf78ea36cde8d829cd43bedfdb79f1fa0b690c9e8cad6",
+          "bytes": 83858
+        }
+      }
+    },
+    "winner-1w-catboost-no-decomp": {
+      "shard": "gpu_core",
+      "horizon": "1w",
+      "split": "val",
+      "arm": "cb-no-causal-decomposition",
+      "files": {
+        "features.json": {
+          "sha256": "fc362dc10257832a6ca4334124af6c9322ed7405b7c7a8405bd7c96e99dd735c",
+          "bytes": 166028
+        },
+        "metrics.json": {
+          "sha256": "d5d60332bc2312e52f58044e1c321fe03db3f128bf04cfb0d4b04cdd6eec6343",
+          "bytes": 2538
+        },
+        "model/model.json": {
+          "sha256": "3d6bb7dcd612502ee1b352ad223d52c8e10a9f71b9ad86a3b33b0361a414eb99",
+          "bytes": 46825
+        },
+        "model/weights.cbm": {
+          "sha256": "c2f646b24c23d0bd130270b61b69d9a2543f7434e689c79fb82c3a045e443086",
+          "bytes": 1211752
+        }
+      }
+    },
+    "family-catboost-1d": {
+      "shard": "gpu_core",
+      "horizon": "1d",
+      "split": "val",
+      "arm": "catboost-current-default",
+      "files": {
+        "features.json": {
+          "sha256": "2900e320e32b7619fabcde5cc4c8ad0f1ec0ced4e1a8deb828e83adfccaa483e",
+          "bytes": 169164
+        },
+        "metrics.json": {
+          "sha256": "933daf36074378fdb4a12f11e4d5ab6f5a22438f87c5b7e83f5253e180975928",
+          "bytes": 2540
+        },
+        "model/model.json": {
+          "sha256": "2d504699812d4f6290dd4bbf1fe4462bedc04ff1e5cc9a15d1a16e666bd0f502",
+          "bytes": 47617
+        },
+        "model/weights.cbm": {
+          "sha256": "1dd3196fcc6dc30a8688d4fa71a4e115e39376e7c36c5a22336fdc9d1c7895c3",
+          "bytes": 480416
+        }
+      }
+    },
+    "family-graph-hybrid-1d": {
+      "shard": "graph",
+      "horizon": "1d",
+      "split": "val",
+      "arm": "frozen-graph-catboost-hybrid",
+      "files": {
+        "features.json": {
+          "sha256": "e84d03caf782e433d2ed24b062a0b91f04206b9e36ca09af5e23d081befb460c",
+          "bytes": 160753
+        },
+        "metrics.json": {
+          "sha256": "00b2ccb4e930e69cb0743ff523c66084502c0c79d8ec052740e8fc7b4a393d8f",
+          "bytes": 2553
+        },
+        "model/graph/boost.cbm": {
+          "sha256": "81e2dcb914a0b9ccc781105a2322115d1463ace51a8e32ba6defd1038f458a4d",
+          "bytes": 1210512
+        },
+        "model/graph/encoder.pt": {
+          "sha256": "4d8b2372b253b23e000accdb74c9c4d38ba9c719d333ca922dc5236099e07f52",
+          "bytes": 7445
+        },
+        "model/graph/graph.json": {
+          "sha256": "9387ec7dd941ce72aad1f565a55833cbaba44c60d4f2a93d0386cbaa69462689",
+          "bytes": 47824
+        },
+        "model/model.json": {
+          "sha256": "8ff04c49dc8970115a095027a7151e9193c11324d09f02086646a319f6d12aec",
+          "bytes": 47799
+        }
+      }
+    },
+    "family-rp-gcn-weighted-1d": {
+      "shard": "graph",
+      "horizon": "1d",
+      "split": "val",
+      "arm": "rp-gcn-weighted",
+      "files": {
+        "features.json": {
+          "sha256": "2900e320e32b7619fabcde5cc4c8ad0f1ec0ced4e1a8deb828e83adfccaa483e",
+          "bytes": 169164
+        },
+        "metrics.json": {
+          "sha256": "52864beb7dbe9de914504f628e38358f6d67f109bccd4da2d99ec3c3a8e64013",
+          "bytes": 2545
+        },
+        "model/graph/encoder.pt": {
+          "sha256": "d367e5382ff5be075dd21c1039cef03509cb68f97afd690ebbae70140e87c4ac",
+          "bytes": 7445
+        },
+        "model/graph/graph.json": {
+          "sha256": "e3b98fd7a76aefde2880ae21e378c80d97753b9ecddff9532e8a44834835bad6",
+          "bytes": 49506
+        },
+        "model/model.json": {
+          "sha256": "176764089110773652fb25b1d1be04904b5cc40600291fbb9b65381c1f1c741c",
+          "bytes": 49465
+        }
+      }
+    },
+    "family-arima-1w": {
+      "shard": "stat",
+      "horizon": "1w",
+      "split": "val",
+      "arm": "arima",
+      "files": {
+        "features.json": {
+          "sha256": "4226d3494fc8dcbc8f9204e7976a5c1f332555a769e3ecaa66a6fc0b3040dac7",
+          "bytes": 161631
+        },
+        "metrics.json": {
+          "sha256": "23f409ea2ea193c643b15ede2a954dbc7ab78be5ded2ca0bdba348d380525aee",
+          "bytes": 2264
+        },
+        "model/model.json": {
+          "sha256": "f428fe817a852e0a4dcc6b3795779cc2a057ffcadd9bf0aa545da0c214631c7e",
+          "bytes": 1821685
+        }
+      }
+    },
+    "family-lightgbm-1w": {
+      "shard": "gpu_core",
+      "horizon": "1w",
+      "split": "val",
+      "arm": "lightgbm",
+      "files": {
+        "features.json": {
+          "sha256": "26ce9928f394807e43f601991c531145858a7cbdb26f89e33a996cbd6863ea27",
+          "bytes": 169481
+        },
+        "metrics.json": {
+          "sha256": "42cc2fceff24c3d0331616c88adc701bfb188cfc9a11f922b6238ed1cf146c34",
+          "bytes": 2534
+        },
+        "model/model.json": {
+          "sha256": "8eb9ff060eee41e74f7e2d5c09c49eb9e4590f29ec83029b4072f39b36c59243",
+          "bytes": 47357
+        },
+        "model/weights.txt": {
+          "sha256": "4986903f5e83d2b288413452f0bc970a9d89f55c6bc32d096fc6477c3abe0c4c",
+          "bytes": 3632487
+        }
+      }
+    },
+    "family-logistic-smooth-1w": {
+      "shard": "linear5",
+      "horizon": "1w",
+      "split": "val",
+      "arm": "logistic-temporal-smooth",
+      "files": {
+        "features.json": {
+          "sha256": "26ce9928f394807e43f601991c531145858a7cbdb26f89e33a996cbd6863ea27",
+          "bytes": 169481
+        },
+        "metrics.json": {
+          "sha256": "dc9e0396d9b94bba0ffcced4e139174fa336661742128a9a14023181a70cc25f",
+          "bytes": 2536
+        },
+        "model/model.json": {
+          "sha256": "e554021e1a9328d390a4b6078fbc1f112d865a30d03feeb7c3059d65e4050085",
+          "bytes": 86326
+        }
+      }
+    }
+  }
+}
