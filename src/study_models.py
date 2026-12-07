@@ -69,9 +69,28 @@ def fit_event(params, name, operation):
         raise
 
 
+def _sgd_logistic(x, y, weights, params):
+    """Dense high-dimensional L1/ElasticNet logistic via SGD: seconds instead of hours."""
+    from sklearn.linear_model import SGDClassifier
+    ratio = float(params.get('l1_ratio', 0))
+    penalty = 'l2' if ratio == 0 else 'l1' if ratio == 1 else 'elasticnet'
+    n = max(len(y), 1)
+    settings = {'loss': 'log_loss', 'penalty': penalty, 'alpha': float(params.get('alpha', 1 / (float(params.get('C', 1)) * n))),
+                'l1_ratio': ratio if penalty == 'elasticnet' else None,
+                'max_iter': int(params.get('max_iter', 2000)), 'tol': float(params.get('tol', 1e-4)),
+                'random_state': int(params.get('seed', 42))}
+    if settings['l1_ratio'] is None:
+        settings.pop('l1_ratio')
+    model = fit_event(params, 'logistic-sgd', lambda: SGDClassifier(**settings).fit(x, y, sample_weight=weights))
+    return {'coef': model.coef_[0].tolist(), 'intercept': float(model.intercept_[0]),
+            'iterations': int(np.max(model.n_iter_)), 'effective_params': settings}
+
+
 def logistic_fit(x, y, weights, params):
     import sklearn
     from sklearn.linear_model import LogisticRegression
+    if params.get('solver') == 'sgd':
+        return _sgd_logistic(x, y, weights, params)
     ratio = float(params.get('l1_ratio', 0))
     # Dense tabular logistic: liblinear wins for both L2 and L1; ElasticNet keeps saga.
     solver = params.get('solver') or ('saga' if 0 < ratio < 1 else 'liblinear')
