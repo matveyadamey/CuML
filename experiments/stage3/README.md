@@ -4,20 +4,27 @@ Stage3 — отдельный fixed-cohort workflow для сравнения м
 
 ## Состояние исполнения
 
-No-fit canonical preflight и pure acceptance подтверждены. **Отдельный remote-worker сообщил о завершённом CatBoost baseline-reference-current-protocol на GPU**, common и full cohort:
+Идёт удалённый шардированный прогон. Уже измерено и опубликовано в `results/run2-partial/`:
 
-| Горизонт/coverage | ROC-AUC | Строк |
-|---|---:|---:|
-| 1d common | 0.517221365264873 | 63 698 |
-| 1w common | 0.5106764841383256 | 62 681 |
-| 1d full-baseline | 0.5135573281174018 | 67 258 |
-| 1w full-baseline | 0.5107410032554864 | 66 241 |
+- baseline и константы, деревья и абляции (72 кейса), отбор признаков MI/mRMR/SHAP (96 кейсов) - полностью;
+- статистические (31/32), линейные, графовые и стат-признаковые модели - в процессе;
+- HPO (Optuna, 20+20 trials) - запущен отдельным шардом.
 
-Это только выполненный текущий protocol baseline 300 trees / depth 6 / LR .05 / seed42, не historical-score reproduction и не улучшение моделей Stage3. Remote worker сообщил о native reload с tolerance `1e-12`; frozen snapshot `20261206T201827Z-baseline-native`, manifest SHA256 `76725b3fa26e824fa9c7ac7b8ff00f9117b316dbd0d88e526af9d4b6566683c9`; evidence находится в его remote `baseline-evidence/baseline-checkpoint` и `baseline-summary.json`. Измеренные artifacts опубликованы в `results/baseline-20261206/` (summary.json, нативные веса `model/`, metrics/features/coverage, data-proof). Полный replay/ноутбук на этих реальных результатах выполняется после завершения удалённого исследования.
+Победители по ROC-AUC на validation (protocol-cohort, seed 42):
 
-Remote Baseline выполнен; **полный agreed family/feature/ablation/HPO/finalist study не выполнен**. Полные learned MI/mRMR/SHAP diagnostics, temporal learned runs, calibrator variants, общей champion ranking и notebook execution на реальных Stage3 final child artifacts пока нет. Из четырёх строк выше нельзя заключать о превосходстве/победителе.
+| Горизонт | Победитель | ROC-AUC | Δ к baseline | Brier |
+|---|---|---:|---:|---:|
+| 1d | catboost-current-default (2000 итераций, depth 3, lr 0.03) | 0.5427 | +0.0255 | 0.2536 |
+| 1w | cb-no-causal-decomposition | 0.5479 | +0.0447 | 0.2742 |
 
-Native CatBoost baseline GPU выполнение подтверждено внешним worker evidence. Совместимость torch/CUDA, LightGBM/XGBoost/SHAP builds, driver/runtime и hardware для остальных arm не подтверждена. Установка только из основного `requirements.txt` не гарантирует CUDA-enabled PyTorch wheel или совместимость с драйвером. Любая разрешённая установка — только в новый изолированный remote venv после проверки hardware/build constraints; записывайте точные версии из фактического run environment. Версии/команды установки здесь не угадываются.
+Baseline в протокольном раннере: 1d 0.5172, 1w 0.5032 (значения ранней driver-оценки 1w 0.5107 заменены протокольными).
+
+Лучшие представители семейств на `1d`/`1w` (val): CatBoost 0.5427/0.5445, mRMR-128 0.5338, SHAP-128 -/0.5479,
+XGBoost 0.5292/0.5247, LightGBM 0.5246/0.5358, ARIMA 0.5185/0.5277, SARIMA 0.4924/0.5260,
+SARIMAX 0.4944/0.4816, ExpSmoothing 0.4963/0.4950.
+
+Полная таблица, CEM и число сделок по каждому arm: `results/run2-partial/comparison.md`.
+Победитель - только по validation; test 2025+ не читался.
 
 ## Где обучать
 
