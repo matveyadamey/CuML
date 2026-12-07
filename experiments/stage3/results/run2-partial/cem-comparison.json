@@ -1,0 +1,1068 @@
+{
+  "source": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote",
+  "snapshot": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\snapshots\\20261207T0715Z-memlight4",
+  "replay": "Saved predictions only; evaluate_predictions; no fitting or inference.",
+  "guard": {
+    "hostname": "DESKTOP-MD09P0K",
+    "executable": "C:\\ml\\CuML-stage3\\20261206T201647Z-remote\\.venv\\Scripts\\python.exe",
+    "virtual_environment_assertion": "sys.prefix != sys.base_prefix"
+  },
+  "policy_set": [
+    {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 0,
+      "slippage_bps": 0
+    },
+    {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 5,
+      "slippage_bps": 5
+    },
+    {
+      "threshold": 0.6,
+      "max_shares": 100,
+      "sizing": "confidence",
+      "allow_short": true,
+      "commission_bps": 10,
+      "slippage_bps": 10
+    }
+  ],
+  "cohort_comparison": "Exact eligible row-ID set and canonical UTC begin / observation_time / target_known_at plus target, entry_price, exit_price, eligibility match to the horizon-specific baseline; no intersection or dropped rows.",
+  "horizons": {
+    "1d": {
+      "cohort_rows": 63698,
+      "cohort_sha256": "a57cccf9eca969b4d64d47c83a560470cb3bec678847372096be78c7680b4b02",
+      "cases": {
+        "baseline": {
+          "study": "gpu_core",
+          "arm": "baseline-reference-current-protocol",
+          "roc_auc": 0.5172262155934688,
+          "prediction_sha256": "f5c1f1dce261948910c8c4f548e1c601c9f4e0cf6bcc8101d1cfb4fcf63ee7a6",
+          "cohort_sha256": "a57cccf9eca969b4d64d47c83a560470cb3bec678847372096be78c7680b4b02",
+          "scenarios": [
+            {
+              "policy": {
+                "threshold": 0.6,
+                "max_shares": 100,
+                "sizing": "confidence",
+                "allow_short": true,
+                "commission_bps": 0,
+                "slippage_bps": 0
+              },
+              "trades": 31486,
+              "cem": 9.242778695438338,
+              "baseline_cem": 9.242778695438338,
+              "delta_cem_vs_baseline": 0.0,
+              "profit_per_entry_notional": 0.0010528837786466742
+            },
+            {
+              "policy": {
+                "threshold": 0.6,
+                "max_shares": 100,
+                "sizing": "confidence",
+                "allow_short": true,
+                "commission_bps": 5,
+                "slippage_bps": 5
+              },
+              "trades": 31486,
+              "cem": -8.301645370207067,
+              "baseline_cem": -8.301645370207067,
+              "delta_cem_vs_baseline": 0.0,
+              "profit_per_entry_notional": -0.000945675324962842
+            },
+            {
+              "policy": {
+                "threshold": 0.6,
+                "max_shares": 100,
+                "sizing": "confidence",
+                "allow_short": true,
+                "commission_bps": 10,
+                "slippage_bps": 10
+              },
+              "trades": 31486,
+              "cem": -25.846069435852467,
+              "baseline_cem": -25.846069435852467,
+              "delta_cem_vs_baseline": 0.0,
+              "profit_per_entry_notional": -0.0029442344285723577
+            }
+          ]
+        },
+        "linear5-logistic-l2": {
+          "study": "linear5",
+          "arm": "logistic-l2",
+          "roc_auc": 0.550048134415599,
+          "prediction_sha256": "c7a98ef1551c39e884f64c99814b80884719966181dd94b1564291fb50066c12",
+          "cohort_sha256": "a57cccf9eca969b4d64d47c83a560470cb3bec678847372096be78c7680b4b02",
+          "scenarios": [
+            {
+              "policy": {
+                "threshold": 0.6,
+                "max_shares": 100,
+                "sizing": "confidence",
+                "allow_short": true,
+                "commission_bps": 0,
+                "slippage_bps": 0
+              },
+              "trades": 16543,
+              "cem": 31.206836723507195,
+              "baseline_cem": 9.242778695438338,
+              "delta_cem_vs_baseline": 21.964058028068855,
+              "profit_per_entry_notional": 0.004449908396980379
+            },
+            {
+              "policy": {
+                "threshold": 0.6,
+                "max_shares": 100,
+                "sizing": "confidence",
+                "allow_short": true,
+                "commission_bps": 5,
+                "slippage_bps": 5
+              },
+              "trades": 16543,
+              "cem": 17.18638450961184,
+              "baseline_cem": -8.301645370207067,
+              "delta_cem_vs_baseline": 25.48802987981891,
+              "profit_per_entry_notional": 0.0024506757099621935
+            },
+            {
+              "policy": {
+                "threshold": 0.6,
+                "max_shares": 100,
+                "sizing": "confidence",
+                "allow_short": true,
+                "commission_bps": 10,
+                "slippage_bps": 10
+              },
+              "trades": 16543,
+              "cem": 3.1659322957164897,
+              "baseline_cem": -25.846069435852467,
+              "delta_cem_vs_baseline": 29.012001731568958,
+              "profit_per_entry_notional": 0.0004514430229440081
+            }
+          ]
+        },
+        "gpu_core-catboost-current-default": {
+          "study": "gpu_core",
+          "arm": "catboost-current-default",
+          "roc_auc": 0.5426859461034336,
+          "prediction_sha256": "20fc15aac5725c2ce1d115ee6feaac16c5d43efa99ea9c4bdc25608c879c2154",
+          "cohort_sha256": "a57cccf9eca969b4d64d47c83a560470cb3bec678847372096be78c7680b4b02",
+          "scenarios": [
+            {
+              "policy": {
+                "threshold": 0.6,
+                "max_shares": 100,
+                "sizing": "confidence",
+                "allow_short": true,
+                "commission_bps": 0,
+                "slippage_bps": 0
+              },
+              "trades": 27313,
+              "cem": 20.85087865814317,
+              "baseline_cem": 9.242778695438338,
+              "delta_cem_vs_baseline": 11.608099962704832,
+              "profit_per_entry_notional": 0.0022557738530446484
+            },
+            {
+              "policy": {
+                "threshold": 0.6,
+                "max_shares": 100,
+                "sizing": "confidence",
+                "allow_short": true,
+                "commission_bps": 5,
+                "slippage_bps": 5
+              },
+              "trades": 27313,
+              "cem": 2.379079195074726,
+              "baseline_cem": -8.301645370207067,
+              "delta_cem_vs_baseline": 10.680724565281793,
+              "profit_per_entry_notional": 0.0002573831410445699
+            },
+            {
+              "policy": {
+                "threshold": 0.6,
+                "max_shares": 100,
+                "sizing": "confidence",
+                "allow_short": true,
+                "commission_bps": 10,
+                "slippage_bps": 10
+              },
+              "trades": 27313,
+              "cem": -16.09272026799372,
+              "baseline_cem": -25.846069435852467,
+              "delta_cem_vs_baseline": 9.753349167858747,
+              "profit_per_entry_notional": -0.0017410075709555087
+            }
+          ]
+        },
+        "gpu_core-cb-no-causal-decomposition": {
+          "study": "gpu_core",
+          "arm": "cb-no-causal-decomposition",
+          "roc_auc": 0.529859785450276,
+          "prediction_sha256": "0779564a1744c76c39412cb148043ec71892460c973d558b7efa4e3554cb227e",
+          "cohort_sha256": "a57cccf9eca969b4d64d47c83a560470cb3bec678847372096be78c7680b4b02",
+          "scenarios": [
+            {
+              "policy": {
+                "threshold": 0.6,
+                "max_shares": 100,
+                "sizing": "confidence",
+                "allow_short": true,
+                "commission_bps": 0,
+                "slippage_bps": 0
+              },
+              "trades": 26113,
+              "cem": 14.924146649720178,
+              "baseline_cem": 9.242778695438338,
+              "delta_cem_vs_baseline": 5.681367954281841,
+              "profit_per_entry_notional": 0.0015585997421405417
+            },
+            {
+              "policy": {
+                "threshold": 0.6,
+                "max_shares": 100,
+                "sizing": "confidence",
+                "allow_short": true,
+                "commission_bps": 5,
+                "slippage_bps": 5
+              },
+              "trades": 26113,
+              "cem": -4.213097848073254,
+              "baseline_cem": -8.301645370207067,
+              "delta_cem_vs_baseline": 4.088547522133814,
+              "profit_per_entry_notional": -0.00043999388197803354
+            },
+            {
+              "policy": {
+                "threshold": 0.6,
+                "max_shares": 100,
+                "sizing": "confidence",
+                "allow_short": true,
+                "commission_bps": 10,
+                "slippage_bps": 10
+              },
+              "trades": 26113,
+              "cem": -23.350342345866686,
+              "baseline_cem": -25.846069435852467,
+              "delta_cem_vs_baseline": 2.495727089985781,
+              "profit_per_entry_notional": -0.0024385875060966085
+            }
+          ]
+        },
+        "selectors-cb-shap128": {
+          "study": "selectors",
+          "arm": "cb-shap128",
+          "roc_auc": 0.5222605088810408,
+          "prediction_sha256": "be332ca1b91f52366c76c81eda91364219754fbd2be44a3c19e466067f1832ae",
+          "cohort_sha256": "a57cccf9eca969b4d64d47c83a560470cb3bec678847372096be78c7680b4b02",
+          "scenarios": [
+            {
+              "policy": {
+                "threshold": 0.6,
+                "max_shares": 100,
+                "sizing": "confidence",
+                "allow_short": true,
+                "commission_bps": 0,
+                "slippage_bps": 0
+              },
+              "trades": 32535,
+              "cem": 9.275106807417396,
+              "baseline_cem": 9.242778695438338,
+              "delta_cem_vs_baseline": 0.032328111979058605,
+              "profit_per_entry_notional": 0.0009774857799991845
+            },
+            {
+              "policy": {
+                "threshold": 0.6,
+                "max_shares": 100,
+                "sizing": "confidence",
+                "allow_short": true,
+                "commission_bps": 5,
+                "slippage_bps": 5
+              },
+              "trades": 32535,
+              "cem": -9.692245644954784,
+              "baseline_cem": -8.301645370207067,
+              "delta_cem_vs_baseline": -1.390600274747717,
+              "profit_per_entry_notional": -0.0010214472448582318
+            },
+            {
+              "policy": {
+                "threshold": 0.6,
+                "max_shares": 100,
+                "sizing": "confidence",
+                "allow_short": true,
+                "commission_bps": 10,
+                "slippage_bps": 10
+              },
+              "trades": 32535,
+              "cem": -28.65959809732697,
+              "baseline_cem": -25.846069435852467,
+              "delta_cem_vs_baseline": -2.8135286614745034,
+              "profit_per_entry_notional": -0.0030203802697156483
+            }
+          ]
+        },
+        "statfeat-light-cb-stat-matched-without-forecast": {
+          "study": "statfeat-light",
+          "arm": "cb-stat-matched-without-forecast",
+          "roc_auc": 0.5249891155539198,
+          "prediction_sha256": "12b17666b88436cb6821a6c454466923a16812643c43be50c0e6a89e993035e9",
+          "cohort_sha256": "a57cccf9eca969b4d64d47c83a560470cb3bec678847372096be78c7680b4b02",
+          "scenarios": [
+            {
+              "policy": {
+                "threshold": 0.6,
+                "max_shares": 100,
+                "sizing": "confidence",
+                "allow_short": true,
+                "commission_bps": 0,
+                "slippage_bps": 0
+              },
+              "trades": 29299,
+              "cem": 9.490686439151466,
+              "baseline_cem": 9.242778695438338,
+              "delta_cem_vs_baseline": 0.24790774371312807,
+              "profit_per_entry_notional": 0.0009930754398092148
+            },
+            {
+              "policy": {
+                "threshold": 0.6,
+                "max_shares": 100,
+                "sizing": "confidence",
+                "allow_short": true,
+                "commission_bps": 5,
+                "slippage_bps": 5
+              },
+              "trades": 29299,
+              "cem": -9.612155126320596,
+              "baseline_cem": -8.301645370207067,
+              "delta_cem_vs_baseline": -1.3105097561135288,
+              "profit_per_entry_notional": -0.0010057855394112747
+            },
+            {
+              "policy": {
+                "threshold": 0.6,
+                "max_shares": 100,
+                "sizing": "confidence",
+                "allow_short": true,
+                "commission_bps": 10,
+                "slippage_bps": 10
+              },
+              "trades": 29299,
+              "cem": -28.714996691792656,
+              "baseline_cem": -25.846069435852467,
+              "delta_cem_vs_baseline": -2.8689272559401893,
+              "profit_per_entry_notional": -0.0030046465186317635
+            }
+          ]
+        },
+        "statfeat-light-cb-plus-arima": {
+          "study": "statfeat-light",
+          "arm": "cb-plus-arima",
+          "roc_auc": 0.5324859464944679,
+          "prediction_sha256": "85b1e1a42e5d380a22d29d2e9645f53216bba85c3b4a23b3817042cf8f773244",
+          "cohort_sha256": "a57cccf9eca969b4d64d47c83a560470cb3bec678847372096be78c7680b4b02",
+          "scenarios": [
+            {
+              "policy": {
+                "threshold": 0.6,
+                "max_shares": 100,
+                "sizing": "confidence",
+                "allow_short": true,
+                "commission_bps": 0,
+                "slippage_bps": 0
+              },
+              "trades": 28974,
+              "cem": 14.831275545725433,
+              "baseline_cem": 9.242778695438338,
+              "delta_cem_vs_baseline": 5.588496850287095,
+              "profit_per_entry_notional": 0.0014793684562100565,
+              "matched_no_forecast_comparison": {
+                "comparator_case": "cb-stat-matched-without-forecast",
+                "cem": 9.490686439151466,
+                "delta_cem": 5.340589106573967
+              }
+            },
+            {
+              "policy": {
+                "threshold": 0.6,
+                "max_shares": 100,
+                "sizing": "confidence",
+                "allow_short": true,
+                "commission_bps": 5,
+                "slippage_bps": 5
+              },
+              "trades": 28974,
+              "cem": -5.205357137636014,
+              "baseline_cem": -8.301645370207067,
+              "delta_cem_vs_baseline": 3.0962882325710535,
+              "profit_per_entry_notional": -0.0005192163768372583,
+              "matched_no_forecast_comparison": {
+                "comparator_case": "cb-stat-matched-without-forecast",
+                "cem": -9.612155126320596,
+                "delta_cem": 4.406797988684582
+              }
+            },
+            {
+              "policy": {
+                "threshold": 0.6,
+                "max_shares": 100,
+                "sizing": "confidence",
+                "allow_short": true,
+                "commission_bps": 10,
+                "slippage_bps": 10
+              },
+              "trades": 28974,
+              "cem": -25.241989820997464,
+              "baseline_cem": -25.846069435852467,
+              "delta_cem_vs_baseline": 0.6040796148550029,
+              "profit_per_entry_notional": -0.0025178012098845733,
+              "matched_no_forecast_comparison": {
+                "comparator_case": "cb-stat-matched-without-forecast",
+                "cem": -28.714996691792656,
+                "delta_cem": 3.473006870795192
+              }
+            }
+          ]
+        },
+        "statfeat-light-cb-plus-es": {
+          "study": "statfeat-light",
+          "arm": "cb-plus-es",
+          "roc_auc": 0.5321898429377716,
+          "prediction_sha256": "7337cad0154420993f52d227dc2eee112083dbce7297dbf5dc0d1cd2b15cd213",
+          "cohort_sha256": "a57cccf9eca969b4d64d47c83a560470cb3bec678847372096be78c7680b4b02",
+          "scenarios": [
+            {
+              "policy": {
+                "threshold": 0.6,
+                "max_shares": 100,
+                "sizing": "confidence",
+                "allow_short": true,
+                "commission_bps": 0,
+                "slippage_bps": 0
+              },
+              "trades": 30178,
+              "cem": 18.186988086412235,
+              "baseline_cem": 9.242778695438338,
+              "delta_cem_vs_baseline": 8.944209390973898,
+              "profit_per_entry_notional": 0.0018623499409114249,
+              "matched_no_forecast_comparison": {
+                "comparator_case": "cb-stat-matched-without-forecast",
+                "cem": 9.490686439151466,
+                "delta_cem": 8.69630164726077
+              }
+            },
+            {
+              "policy": {
+                "threshold": 0.6,
+                "max_shares": 100,
+                "sizing": "confidence",
+                "allow_short": true,
+                "commission_bps": 5,
+                "slippage_bps": 5
+              },
+              "trades": 30178,
+              "cem": -1.329611638807259,
+              "baseline_cem": -8.301645370207067,
+              "delta_cem_vs_baseline": 6.972033731399808,
+              "profit_per_entry_notional": -0.0001361524044114731,
+              "matched_no_forecast_comparison": {
+                "comparator_case": "cb-stat-matched-without-forecast",
+                "cem": -9.612155126320596,
+                "delta_cem": 8.282543487513337
+              }
+            },
+            {
+              "policy": {
+                "threshold": 0.6,
+                "max_shares": 100,
+                "sizing": "confidence",
+                "allow_short": true,
+                "commission_bps": 10,
+                "slippage_bps": 10
+              },
+              "trades": 30178,
+              "cem": -20.84621136402675,
+              "baseline_cem": -25.846069435852467,
+              "delta_cem_vs_baseline": 4.999858071825717,
+              "profit_per_entry_notional": -0.002134654749734371,
+              "matched_no_forecast_comparison": {
+                "comparator_case": "cb-stat-matched-without-forecast",
+                "cem": -28.714996691792656,
+                "delta_cem": 7.868785327765906
+              }
+            }
+          ]
+        }
+      }
+    },
+    "1w": {
+      "cohort_rows": 62681,
+      "cohort_sha256": "067161cb7f6958f803b307dc267199ee25b74dd96627ccc7d6bf6a86d1b9ffd2",
+      "cases": {
+        "baseline": {
+          "study": "gpu_core",
+          "arm": "baseline-reference-current-protocol",
+          "roc_auc": 0.5031754535432758,
+          "prediction_sha256": "2ab6855e7de64ab694c947b2e97f259c0865a62962501bad9df4e317202a474e",
+          "cohort_sha256": "067161cb7f6958f803b307dc267199ee25b74dd96627ccc7d6bf6a86d1b9ffd2",
+          "scenarios": [
+            {
+              "policy": {
+                "threshold": 0.6,
+                "max_shares": 100,
+                "sizing": "confidence",
+                "allow_short": true,
+                "commission_bps": 0,
+                "slippage_bps": 0
+              },
+              "trades": 33753,
+              "cem": 92.35316917383274,
+              "baseline_cem": 92.35316917383274,
+              "delta_cem_vs_baseline": 0.0,
+              "profit_per_entry_notional": 0.009921575715963684
+            },
+            {
+              "policy": {
+                "threshold": 0.6,
+                "max_shares": 100,
+                "sizing": "confidence",
+                "allow_short": true,
+                "commission_bps": 5,
+                "slippage_bps": 5
+              },
+              "trades": 33753,
+              "cem": 73.77937710548554,
+              "baseline_cem": 73.77937710548554,
+              "delta_cem_vs_baseline": 0.0,
+              "profit_per_entry_notional": 0.007926178200240027
+            },
+            {
+              "policy": {
+                "threshold": 0.6,
+                "max_shares": 100,
+                "sizing": "confidence",
+                "allow_short": true,
+                "commission_bps": 10,
+                "slippage_bps": 10
+              },
+              "trades": 33753,
+              "cem": 55.20558503713832,
+              "baseline_cem": 55.20558503713832,
+              "delta_cem_vs_baseline": 0.0,
+              "profit_per_entry_notional": 0.005930780684516367
+            }
+          ]
+        },
+        "linear5-logistic-l2": {
+          "study": "linear5",
+          "arm": "logistic-l2",
+          "roc_auc": 0.5407847483417622,
+          "prediction_sha256": "9e170cc4f50a6d49469bce486d660a4a384e3ef5757bcac60461698633cd9687",
+          "cohort_sha256": "067161cb7f6958f803b307dc267199ee25b74dd96627ccc7d6bf6a86d1b9ffd2",
+          "scenarios": [
+            {
+              "policy": {
+                "threshold": 0.6,
+                "max_shares": 100,
+                "sizing": "confidence",
+                "allow_short": true,
+                "commission_bps": 0,
+                "slippage_bps": 0
+              },
+              "trades": 34105,
+              "cem": 84.74164296319852,
+              "baseline_cem": 92.35316917383274,
+              "delta_cem_vs_baseline": -7.611526210634224,
+              "profit_per_entry_notional": 0.010260866950089384
+            },
+            {
+              "policy": {
+                "threshold": 0.6,
+                "max_shares": 100,
+                "sizing": "confidence",
+                "allow_short": true,
+                "commission_bps": 5,
+                "slippage_bps": 5
+              },
+              "trades": 34105,
+              "cem": 68.24165356589305,
+              "baseline_cem": 73.77937710548554,
+              "delta_cem_vs_baseline": -5.537723539592491,
+              "profit_per_entry_notional": 0.008262980315331049
+            },
+            {
+              "policy": {
+                "threshold": 0.6,
+                "max_shares": 100,
+                "sizing": "confidence",
+                "allow_short": true,
+                "commission_bps": 10,
+                "slippage_bps": 10
+              },
+              "trades": 34105,
+              "cem": 51.74166416858759,
+              "baseline_cem": 55.20558503713832,
+              "delta_cem_vs_baseline": -3.46392086855073,
+              "profit_per_entry_notional": 0.0062650936805727165
+            }
+          ]
+        },
+        "gpu_core-catboost-current-default": {
+          "study": "gpu_core",
+          "arm": "catboost-current-default",
+          "roc_auc": 0.5444952468817831,
+          "prediction_sha256": "734d36e920736333527b4f2b3a0b9019a3c8637643720e7c991979fad99428b9",
+          "cohort_sha256": "067161cb7f6958f803b307dc267199ee25b74dd96627ccc7d6bf6a86d1b9ffd2",
+          "scenarios": [
+            {
+              "policy": {
+                "threshold": 0.6,
+                "max_shares": 100,
+                "sizing": "confidence",
+                "allow_short": true,
+                "commission_bps": 0,
+                "slippage_bps": 0
+              },
+              "trades": 36722,
+              "cem": 134.9591714318181,
+              "baseline_cem": 92.35316917383274,
+              "delta_cem_vs_baseline": 42.60600225798537,
+              "profit_per_entry_notional": 0.01167998364160156
+            },
+            {
+              "policy": {
+                "threshold": 0.6,
+                "max_shares": 100,
+                "sizing": "confidence",
+                "allow_short": true,
+                "commission_bps": 5,
+                "slippage_bps": 5
+              },
+              "trades": 36722,
+              "cem": 111.93195705358957,
+              "baseline_cem": 73.77937710548554,
+              "delta_cem_vs_baseline": 38.152579948104034,
+              "profit_per_entry_notional": 0.009687103243804809
+            },
+            {
+              "policy": {
+                "threshold": 0.6,
+                "max_shares": 100,
+                "sizing": "confidence",
+                "allow_short": true,
+                "commission_bps": 10,
+                "slippage_bps": 10
+              },
+              "trades": 36722,
+              "cem": 88.904742675361,
+              "baseline_cem": 55.20558503713832,
+              "delta_cem_vs_baseline": 33.69915763822269,
+              "profit_per_entry_notional": 0.007694222846008056
+            }
+          ]
+        },
+        "gpu_core-cb-no-causal-decomposition": {
+          "study": "gpu_core",
+          "arm": "cb-no-causal-decomposition",
+          "roc_auc": 0.5478986205624747,
+          "prediction_sha256": "9fe9a258176cbc146ec217f70a471c2162bbd5daa699c146ba6d44a5f5e02c25",
+          "cohort_sha256": "067161cb7f6958f803b307dc267199ee25b74dd96627ccc7d6bf6a86d1b9ffd2",
+          "scenarios": [
+            {
+              "policy": {
+                "threshold": 0.6,
+                "max_shares": 100,
+                "sizing": "confidence",
+                "allow_short": true,
+                "commission_bps": 0,
+                "slippage_bps": 0
+              },
+              "trades": 40690,
+              "cem": 118.03117666761372,
+              "baseline_cem": 92.35316917383274,
+              "delta_cem_vs_baseline": 25.67800749378098,
+              "profit_per_entry_notional": 0.009905450917711516
+            },
+            {
+              "policy": {
+                "threshold": 0.6,
+                "max_shares": 100,
+                "sizing": "confidence",
+                "allow_short": true,
+                "commission_bps": 5,
+                "slippage_bps": 5
+              },
+              "trades": 40690,
+              "cem": 94.27464778793889,
+              "baseline_cem": 73.77937710548554,
+              "delta_cem_vs_baseline": 20.495270682453352,
+              "profit_per_entry_notional": 0.007911747750153552
+            },
+            {
+              "policy": {
+                "threshold": 0.6,
+                "max_shares": 100,
+                "sizing": "confidence",
+                "allow_short": true,
+                "commission_bps": 10,
+                "slippage_bps": 10
+              },
+              "trades": 40690,
+              "cem": 70.51811890826411,
+              "baseline_cem": 55.20558503713832,
+              "delta_cem_vs_baseline": 15.312533871125794,
+              "profit_per_entry_notional": 0.0059180445825955915
+            }
+          ]
+        },
+        "selectors-cb-shap128": {
+          "study": "selectors",
+          "arm": "cb-shap128",
+          "roc_auc": 0.5478670999523658,
+          "prediction_sha256": "2653aaeafe3f00667c0258b032676b9cb50b32300ff2ccf75eee1957b37b5374",
+          "cohort_sha256": "067161cb7f6958f803b307dc267199ee25b74dd96627ccc7d6bf6a86d1b9ffd2",
+          "scenarios": [
+            {
+              "policy": {
+                "threshold": 0.6,
+                "max_shares": 100,
+                "sizing": "confidence",
+                "allow_short": true,
+                "commission_bps": 0,
+                "slippage_bps": 0
+              },
+              "trades": 42664,
+              "cem": 119.97783556306447,
+              "baseline_cem": 92.35316917383274,
+              "delta_cem_vs_baseline": 27.624666389231734,
+              "profit_per_entry_notional": 0.009913390740978604
+            },
+            {
+              "policy": {
+                "threshold": 0.6,
+                "max_shares": 100,
+                "sizing": "confidence",
+                "allow_short": true,
+                "commission_bps": 5,
+                "slippage_bps": 5
+              },
+              "trades": 42664,
+              "cem": 95.81758221602743,
+              "baseline_cem": 73.77937710548554,
+              "delta_cem_vs_baseline": 22.038205110541895,
+              "profit_per_entry_notional": 0.007917105087831281
+            },
+            {
+              "policy": {
+                "threshold": 0.6,
+                "max_shares": 100,
+                "sizing": "confidence",
+                "allow_short": true,
+                "commission_bps": 10,
+                "slippage_bps": 10
+              },
+              "trades": 42664,
+              "cem": 71.6573288689904,
+              "baseline_cem": 55.20558503713832,
+              "delta_cem_vs_baseline": 16.451743831852085,
+              "profit_per_entry_notional": 0.005920819434683959
+            }
+          ]
+        },
+        "statfeat-light-cb-stat-matched-without-forecast": {
+          "study": "statfeat-light",
+          "arm": "cb-stat-matched-without-forecast",
+          "roc_auc": 0.5179284094633754,
+          "prediction_sha256": "94cf3e90a4be348a45ae32451c19d5ed1ae816e19c308280fed40ed3a1751ce2",
+          "cohort_sha256": "067161cb7f6958f803b307dc267199ee25b74dd96627ccc7d6bf6a86d1b9ffd2",
+          "scenarios": [
+            {
+              "policy": {
+                "threshold": 0.6,
+                "max_shares": 100,
+                "sizing": "confidence",
+                "allow_short": true,
+                "commission_bps": 0,
+                "slippage_bps": 0
+              },
+              "trades": 43874,
+              "cem": 99.99578295451576,
+              "baseline_cem": 92.35316917383274,
+              "delta_cem_vs_baseline": 7.642613780683021,
+              "profit_per_entry_notional": 0.008527534114256004
+            },
+            {
+              "policy": {
+                "threshold": 0.6,
+                "max_shares": 100,
+                "sizing": "confidence",
+                "allow_short": true,
+                "commission_bps": 5,
+                "slippage_bps": 5
+              },
+              "trades": 43874,
+              "cem": 76.58669736198651,
+              "baseline_cem": 73.77937710548554,
+              "delta_cem_vs_baseline": 2.8073202565009723,
+              "profit_per_entry_notional": 0.006531232169556674
+            },
+            {
+              "policy": {
+                "threshold": 0.6,
+                "max_shares": 100,
+                "sizing": "confidence",
+                "allow_short": true,
+                "commission_bps": 10,
+                "slippage_bps": 10
+              },
+              "trades": 43874,
+              "cem": 53.17761176945725,
+              "baseline_cem": 55.20558503713832,
+              "delta_cem_vs_baseline": -2.0279732676810696,
+              "profit_per_entry_notional": 0.004534930224857343
+            }
+          ]
+        },
+        "statfeat-light-cb-plus-arima": {
+          "study": "statfeat-light",
+          "arm": "cb-plus-arima",
+          "roc_auc": 0.5389737091761365,
+          "prediction_sha256": "f47af154a27673f720b3cc2d53de626ba9f4c712e52dacdd035b56d953c056f5",
+          "cohort_sha256": "067161cb7f6958f803b307dc267199ee25b74dd96627ccc7d6bf6a86d1b9ffd2",
+          "scenarios": [
+            {
+              "policy": {
+                "threshold": 0.6,
+                "max_shares": 100,
+                "sizing": "confidence",
+                "allow_short": true,
+                "commission_bps": 0,
+                "slippage_bps": 0
+              },
+              "trades": 42147,
+              "cem": 130.81853125018262,
+              "baseline_cem": 92.35316917383274,
+              "delta_cem_vs_baseline": 38.46536207634988,
+              "profit_per_entry_notional": 0.010514413238998951,
+              "matched_no_forecast_comparison": {
+                "comparator_case": "cb-stat-matched-without-forecast",
+                "cem": 99.99578295451576,
+                "delta_cem": 30.822748295666855
+              }
+            },
+            {
+              "policy": {
+                "threshold": 0.6,
+                "max_shares": 100,
+                "sizing": "confidence",
+                "allow_short": true,
+                "commission_bps": 5,
+                "slippage_bps": 5
+              },
+              "trades": 42147,
+              "cem": 106.01402322882836,
+              "baseline_cem": 73.77937710548554,
+              "delta_cem_vs_baseline": 32.23464612334283,
+              "profit_per_entry_notional": 0.008520774837511251,
+              "matched_no_forecast_comparison": {
+                "comparator_case": "cb-stat-matched-without-forecast",
+                "cem": 76.58669736198651,
+                "delta_cem": 29.427325866841855
+              }
+            },
+            {
+              "policy": {
+                "threshold": 0.6,
+                "max_shares": 100,
+                "sizing": "confidence",
+                "allow_short": true,
+                "commission_bps": 10,
+                "slippage_bps": 10
+              },
+              "trades": 42147,
+              "cem": 81.20951520747415,
+              "baseline_cem": 55.20558503713832,
+              "delta_cem_vs_baseline": 26.003930170335835,
+              "profit_per_entry_notional": 0.006527136436023554,
+              "matched_no_forecast_comparison": {
+                "comparator_case": "cb-stat-matched-without-forecast",
+                "cem": 53.17761176945725,
+                "delta_cem": 28.031903438016904
+              }
+            }
+          ]
+        },
+        "statfeat-light-cb-plus-es": {
+          "study": "statfeat-light",
+          "arm": "cb-plus-es",
+          "roc_auc": 0.5332520627377231,
+          "prediction_sha256": "ca51c9659af85506d6bbd672d2a25018a2f17406af19f8b346f779ff0d4edf30",
+          "cohort_sha256": "067161cb7f6958f803b307dc267199ee25b74dd96627ccc7d6bf6a86d1b9ffd2",
+          "scenarios": [
+            {
+              "policy": {
+                "threshold": 0.6,
+                "max_shares": 100,
+                "sizing": "confidence",
+                "allow_short": true,
+                "commission_bps": 0,
+                "slippage_bps": 0
+              },
+              "trades": 43818,
+              "cem": 98.13219953961746,
+              "baseline_cem": 92.35316917383274,
+              "delta_cem_vs_baseline": 5.77903036578472,
+              "profit_per_entry_notional": 0.008296008315477004,
+              "matched_no_forecast_comparison": {
+                "comparator_case": "cb-stat-matched-without-forecast",
+                "cem": 99.99578295451576,
+                "delta_cem": -1.8635834148983008
+              }
+            },
+            {
+              "policy": {
+                "threshold": 0.6,
+                "max_shares": 100,
+                "sizing": "confidence",
+                "allow_short": true,
+                "commission_bps": 5,
+                "slippage_bps": 5
+              },
+              "trades": 43818,
+              "cem": 74.52553238621783,
+              "baseline_cem": 73.77937710548554,
+              "delta_cem_vs_baseline": 0.746155280732296,
+              "profit_per_entry_notional": 0.00630032180356674,
+              "matched_no_forecast_comparison": {
+                "comparator_case": "cb-stat-matched-without-forecast",
+                "cem": 76.58669736198651,
+                "delta_cem": -2.0611649757686763
+              }
+            },
+            {
+              "policy": {
+                "threshold": 0.6,
+                "max_shares": 100,
+                "sizing": "confidence",
+                "allow_short": true,
+                "commission_bps": 10,
+                "slippage_bps": 10
+              },
+              "trades": 43818,
+              "cem": 50.91886523281822,
+              "baseline_cem": 55.20558503713832,
+              "delta_cem_vs_baseline": -4.2867198043201,
+              "profit_per_entry_notional": 0.004304635291656478,
+              "matched_no_forecast_comparison": {
+                "comparator_case": "cb-stat-matched-without-forecast",
+                "cem": 53.17761176945725,
+                "delta_cem": -2.2587465366390305
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "search_status": {
+    "snapshot_observed_remote_local": "2026-12-07 17:46",
+    "search4-s_linear-1d": {
+      "configured_trials_per_arm_horizon": 20,
+      "arm": "logistic-regularized-sgd",
+      "ledger_trials": 20,
+      "completed": 17,
+      "failed": 2,
+      "running": 1,
+      "active_trial": 19,
+      "budget_complete": false,
+      "failed_fit_durations_sec": {
+        "trial_1": 1255.297000000006,
+        "trial_10": 1185.188000000002
+      },
+      "first_trial_duration_sec": 154.28199999999924
+    },
+    "search4-s_linear-1w": {
+      "configured_trials_per_arm_horizon": 20,
+      "arm": "logistic-regularized-sgd",
+      "ledger_trials": 18,
+      "completed": 16,
+      "failed": 1,
+      "running": 1,
+      "active_trial": 17,
+      "unstarted_trials": 2,
+      "budget_complete": false,
+      "failed_fit_durations_sec": {
+        "trial_1": 1917.3430000000008
+      },
+      "slow_completed_trial_durations_sec": {
+        "trial_10": 1724.2339999999967
+      },
+      "first_trial_duration_sec": 133.14099999999598
+    },
+    "other_configured_search_arms": {
+      "logistic-temporal-smooth": {
+        "status": "pending",
+        "current_search4_ledger_trials": 0
+      },
+      "time-series-ridge": {
+        "status": "pending",
+        "current_search4_ledger_trials": 0
+      }
+    },
+    "search3-s_linear": {
+      "status": "interrupted",
+      "fit_started": 20,
+      "fit_completed": 19,
+      "fit_interrupted": 1,
+      "fit_failed": 0
+    },
+    "search3-s_trees": {
+      "status": "completed",
+      "fit_started": 360,
+      "fit_completed": 360,
+      "fit_failed": 0,
+      "selected_json_available": true,
+      "stage2_executed": false
+    }
+  },
+  "failed_trial_details": [
+    {
+      "search": "search4-s_linear-1d",
+      "trial": 1,
+      "case": "logistic-regularized-sgd",
+      "split": "fold1",
+      "error": "ConvergenceWarning: Maximum number of iteration reached before convergence. Consider increasing max_iter to improve the fit.",
+      "classification": "failed fit; not convergence evidence"
+    },
+    {
+      "search": "search4-s_linear-1d",
+      "trial": 10,
+      "case": "logistic-regularized-sgd",
+      "split": "fold1",
+      "error": "ConvergenceWarning: Maximum number of iteration reached before convergence. Consider increasing max_iter to improve the fit.",
+      "classification": "failed fit; not convergence evidence"
+    },
+    {
+      "search": "search4-s_linear-1w",
+      "trial": 1,
+      "case": "logistic-regularized-sgd",
+      "split": "fold2",
+      "error": "ConvergenceWarning: Maximum number of iteration reached before convergence. Consider increasing max_iter to improve the fit.",
+      "classification": "failed fit; not convergence evidence"
+    }
+  ],
+  "limits": [
+    "CEM is independent-trade cumulative profit / trades, not portfolio profitability.",
+    "profit_per_entry_notional is kept as raw ratio; no percentage return is inferred.",
+    "Prior Platt Brier change is probability-quality evidence only; no calibrated CEM replay was performed.",
+    "This partial report does not close full agreed Stage3 scope."
+  ]
+}

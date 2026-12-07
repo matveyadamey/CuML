@@ -183,6 +183,17 @@ def build_report(study_dir: Path, output_dir: Path) -> Path:
         row['val_roc_auc_delta_vs_baseline'] = (
             auc - base_auc if row['split'] == 'val' and auc is not None and base_auc is not None else None
         )
+        for economic in row['economics']:
+            baseline_economic = next(
+                (item for item in baseline['economics'] if item['policy'] == economic['policy']),
+                None,
+            ) if baseline and row['split'] == 'val' else None
+            base_cem = baseline_economic['metrics']['cem'] if baseline_economic else None
+            cem = economic['metrics']['cem']
+            economic['baseline_cem'] = base_cem
+            economic['cem_delta_vs_baseline'] = (
+                cem - base_cem if cem is not None and base_cem is not None else None
+            )
     ranking = []
     if complete:
         for horizon in protocol['cohorts']:
@@ -222,9 +233,11 @@ def build_report(study_dir: Path, output_dir: Path) -> Path:
                          f"{value(m['average_precision'])} | {value(m['brier'])} | {value(m['log_loss'])} | "
                          f"{value(m['accuracy'])} | {value(m['ece'])} | {row['rows']} |")
         lines += ['', '### Экономика по validation-когорте', '',
-                  'Сценарии считаются по одинаковым сохранённым прогнозам; показатель CEM не определён при нуле сделок.',
-                  '| Модель | Комиссия, bps/сторона | Проскальзывание, bps/сторона | Сделки | CEM | Прибыль, валовая/после издержек | На входной номинал | Оборот |',
-                  '|---|---:|---:|---:|---:|---:|---:|---:|']
+                  'CEM — средняя денежная прибыль на независимую сделку, не доходность портфеля; при нуле сделок не определён. '
+                  'Baseline и абсолютная Δ CEM = CEM − CEM baseline сравниваются на том же горизонте при точно той же политике и издержках; '
+                  'процентная Δ не используется, в том числе при отрицательном baseline.',
+                  '| Модель | Комиссия, bps/сторона | Проскальзывание, bps/сторона | Сделки | CEM | CEM baseline | Δ CEM | Прибыль, валовая/после издержек | На входной номинал | Оборот |',
+                  '|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|']
         for row in predictions:
             if row['horizon'] != horizon or row['split'] != 'val':
                 continue
@@ -235,6 +248,7 @@ def build_report(study_dir: Path, output_dir: Path) -> Path:
                 cost = (policy.get('commission_bps', 0), policy.get('slippage_bps', 0))
                 lines.append(
                     f"| {row['case']} | {cost[0]} | {cost[1]} | {trade_rows} | {cem} | "
+                    f"{value(economic['baseline_cem'])} | {value(economic['cem_delta_vs_baseline'])} | "
                     f"{value(metrics['cumulative_profit'])} | {value(metrics['profit_per_entry_notional'])} | "
                     f"{value(metrics['profit_per_turnover'])} |"
                 )
