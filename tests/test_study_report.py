@@ -269,3 +269,117 @@ def test_report_consumes_actual_lock_cohort_and_prediction_table_contract(tmp_pa
     assert report["complete_fixed_run"] is True
     assert report["predictions"][0]["metrics"]["roc_auc"] == 1.0
     assert "no HPO/champion claim" in report["selection"]
+
+
+def test_report_compares_cem_to_same_cost_baseline_even_when_baseline_is_negative(tmp_path):
+    study_dir = create_study(tmp_path / "study")
+    config_path = study_dir / "config.json"
+    config = json.loads(config_path.read_text(encoding="utf-8"))
+    config["policies"] = [
+        {"commission_bps": 5, "slippage_bps": 5},
+        {"commission_bps": 0, "slippage_bps": 0},
+        {"commission_bps": 10, "slippage_bps": 10},
+    ]
+    config_path.write_text(json.dumps(config), encoding="utf-8")
+
+    report = json.loads(build_report(study_dir, tmp_path / "report").read_text(encoding="utf-8"))
+
+    for row in report["predictions"]:
+        for economic in row["economics"]:
+            if row["split"] != "val":
+                assert economic["baseline_cem"] is None
+                assert economic["cem_delta_vs_baseline"] is None
+                continue
+            rate = sum(economic["policy"].values()) / 10000
+            # Baseline positions are 80/60/60 shares; candidate positions 60/80/60.
+            baseline = (-100 - 45900 * rate) / 3
+            candidate = baseline if row["case"].startswith("baseline") else (-700 - 49300 * rate) / 3
+            assert economic["metrics"]["cem"] == pytest.approx(candidate)
+            assert economic["baseline_cem"] == pytest.approx(baseline)
+            assert economic["cem_delta_vs_baseline"] == pytest.approx(candidate - baseline)
+
+
+@pytest.mark.parametrize("no_trade_arm", ["baseline-reference-current-protocol", "arm-b"])
+def test_report_does_not_invent_cem_delta_when_either_side_has_no_trades(tmp_path, no_trade_arm):
+    study_dir = create_study(tmp_path / "study")
+    path = study_dir / "1d" / "val" / no_trade_arm / "predictions.csv"
+    frame = pd.read_csv(path)
+    frame["p_up"] = 0.5
+    frame.to_csv(path, index=False)
+
+    report = json.loads(build_report(study_dir, tmp_path / "report").read_text(encoding="utf-8"))
+    candidate = next(row for row in report["predictions"] if row["split"] == "val" and row["case"] == "arm-b")
+    economic = candidate["economics"][0]
+
+    assert economic["cem_delta_vs_baseline"] is None
+    if no_trade_arm.startswith("baseline"):
+        assert economic["baseline_cem"] is None
+        assert economic["metrics"]["cem"] is not None
+    else:
+        assert economic["baseline_cem"] == pytest.approx(-100 / 3)
+        assert economic["metrics"]["cem"] is None
+
+
+@pytest.mark.parametrize("missing_baseline", ["unregistered", "missing-validation"])
+def test_report_leaves_cem_comparison_undefined_without_validation_baseline(tmp_path, missing_baseline):
+    arms = ("arm-b",) if missing_baseline == "unregistered" else (
+        "baseline-reference-current-protocol", "arm-b")
+    study_dir = create_study(tmp_path / "study", expected_arms=arms)
+    if missing_baseline == "missing-validation":
+        (study_dir / "1d" / "val" / "baseline-reference-current-protocol" / "predictions.csv").unlink()
+
+    report = json.loads(build_report(study_dir, tmp_path / "report").read_text(encoding="utf-8"))
+
+    candidate = next(row for row in report["predictions"] if row["split"] == "val" and row["case"] == "arm-b")
+    assert candidate["economics"][0]["metrics"]["cem"] == pytest.approx(-700 / 3)
+    assert candidate["economics"][0]["baseline_cem"] is None
+    assert candidate["economics"][0]["cem_delta_vs_baseline"] is None
+
+
+def test_report_cem_comparison_uses_each_horizons_own_validation_baseline(tmp_path):
+    study_dir = create_study(tmp_path / "study")
+    weekly = create_study(tmp_path / "weekly")
+    for path in (weekly / "1d").rglob("*.csv"):
+        frame = pd.read_csv(path)
+        frame[["entry_price", "exit_price"]] *= 2
+        frame.to_csv(path, index=False)
+    (weekly / "1d").rename(study_dir / "1w")
+    protocol_path = study_dir / "protocol.json"
+    protocol = json.loads(protocol_path.read_text(encoding="utf-8"))
+    protocol["cohorts"]["1w"] = protocol["cohorts"]["1d"]
+    protocol_path.write_text(json.dumps(protocol), encoding="utf-8")
+    results_path = study_dir / "results.json"
+    results = json.loads(results_path.read_text(encoding="utf-8"))
+    results["results"] += [{**row, "horizon": "1w"} for row in results["results"]]
+    results_path.write_text(json.dumps(results), encoding="utf-8")
+
+    report = json.loads(build_report(study_dir, tmp_path / "report").read_text(encoding="utf-8"))
+
+    assert report["complete_fixed_run"] is True
+    for row in report["predictions"]:
+        if row["split"] != "val":
+            continue
+        scale = 1 if row["horizon"] == "1d" else 2
+        economic = row["economics"][0]
+        assert economic["baseline_cem"] == pytest.approx(-100 / 3 * scale)
+        expected_delta = 0 if row["case"].startswith("baseline") else -200 * scale
+        assert economic["cem_delta_vs_baseline"] == pytest.approx(expected_delta)
+
+
+def test_report_matches_baseline_by_full_policy_not_only_transaction_costs(tmp_path):
+    study_dir = create_study(tmp_path / "study")
+    config_path = study_dir / "config.json"
+    config = json.loads(config_path.read_text(encoding="utf-8"))
+    config["policies"] = [{}, {"sizing": "fixed"}, {"threshold": 0.85}]
+    config_path.write_text(json.dumps(config), encoding="utf-8")
+
+    report = json.loads(build_report(study_dir, tmp_path / "report").read_text(encoding="utf-8"))
+
+    candidate = next(row for row in report["predictions"] if row["split"] == "val" and row["case"] == "arm-b")
+    # Confidence sizing: baseline -100 / 3; fixed: (1000 - 2000 + 500) / 3.
+    # At threshold .85 each arm trades only its .9 signal: +800 versus -1600.
+    for economic, baseline_cem, delta in zip(
+        candidate["economics"], [-100 / 3, -500 / 3, 800], [-200, 0, -2400]
+    ):
+        assert economic["baseline_cem"] == pytest.approx(baseline_cem)
+        assert economic["cem_delta_vs_baseline"] == pytest.approx(delta)
