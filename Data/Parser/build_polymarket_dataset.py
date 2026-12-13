@@ -1,4 +1,4 @@
-"""Rebuild the Polymarket feature tables and labeled CuML dataset from pinned inputs."""
+"""Build one labeled CuML dataset with MOEX, expanded and Polymarket features."""
 import argparse
 import json
 import shutil
@@ -241,8 +241,21 @@ def build_features(base: pd.DataFrame, output: Path) -> tuple[pd.DataFrame, pd.T
     return sidecar, first_signal
 
 
+def expanded_for_export(base: pd.DataFrame, first_observation: pd.Timestamp,
+                        export_keys: pd.MultiIndex) -> tuple[pd.DataFrame, list[str]]:
+    """Keep the historical prefix for generation and align the output by candle key."""
+    from src.features import prepare_features
+
+    stocks = base.loc[~base.ticker.isin(INDEX_TICKERS)]
+    print(f"Calculating expanded features on {len(stocks):,} bank candles", flush=True)
+    expanded, names = prepare_features(stocks, groups="expanded")
+    in_period = expanded.observation_time.ge(first_observation)
+    features = expanded.loc[in_period, KEYS + names].set_index(KEYS, verify_integrity=True)
+    return features.reindex(export_keys), names
+
+
 def write_final_dataset(base: pd.DataFrame, sidecar: pd.DataFrame, output: Path,
-                        first_signal: pd.Timestamp) -> dict:
+                        first_signal: pd.Timestamp, *, pm_only: bool = False) -> dict:
     labeled = build_labels(base)
     joined = labeled.merge(sidecar, on=KEYS, how="inner", validate="one_to_one", sort=False)
     if len(joined) != len(sidecar):
@@ -274,16 +287,29 @@ def write_final_dataset(base: pd.DataFrame, sidecar: pd.DataFrame, output: Path,
                     "p_rows": int(price.count()), "d24h_rows": int(joined.loc[mask, f"pm_{topic}_d24h"].count()),
                     "p_pct": round(100 * price.notna().mean(), 3) if len(price) else 0,
                 })
-    recognized = feature_columns(joined)
-    if set(recognized) != set(feature_columns(base)) | set(FEATURES):
+    expanded_names = []
+    if not pm_only:
+        export_keys = pd.MultiIndex.from_frame(joined[KEYS])
+        expanded, expanded_names = expanded_for_export(base, time.min(), export_keys)
+        if set(expanded_names).intersection(joined.columns):
+            raise ValueError("An expanded feature collides with a MOEX or Polymarket column")
+        joined = pd.concat([joined, expanded.set_axis(joined.index)], axis=1, copy=False)
+    base_names = feature_columns(base)
+    predictors = base_names + expanded_names + FEATURES
+    if len(predictors) != len(set(predictors)) or set(feature_columns(joined)) != set(predictors):
         raise ValueError("CuML feature_columns did not recognize the expected schema")
+    if not time.ge(first_signal.tz_convert("Europe/Moscow").tz_localize(None)).all():
+        raise ValueError("Output includes candles from before the first Polymarket signal")
+
     write_table(output, "moex_pm_labeled", joined, row_group_size=60000)
     pd.DataFrame(coverage).to_csv(output / "split_coverage.csv", index=False)
-    write_json(output, "features.json", {"base": feature_columns(base), "pm": FEATURES})
+    write_json(output, "features.json", {"base": base_names, "expanded": expanded_names, "pm": FEATURES})
     return {
         "snapshot_sha256": SNAPSHOT_SHA, "moex_sha256": MOEX_SHA,
         "first_signal_utc": first_signal.isoformat(), "first_observation_msk": time.min().isoformat(),
-        "last_observation_msk": end.isoformat(), "rows": len(joined), "pm_features": len(FEATURES),
+        "last_observation_msk": end.isoformat(), "rows": len(joined),
+        "base_features": len(base_names), "expanded_features": len(expanded_names),
+        "pm_features": len(FEATURES), "total_features": len(predictors),
         "splits": summary,
     }
 
@@ -294,6 +320,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--snapshot", type=Path, help="Local copy of the v1.1 Polymarket release ZIP")
     parser.add_argument("--output", type=Path, default=LOCAL / "Polymarket",
                         help="New output directory (default: Data/DatasetLocal/Polymarket)")
+    parser.add_argument("--pm-only", action="store_true", help="Build only base and Polymarket features")
     args = parser.parse_args(argv)
     if args.output.exists():
         parser.error(f"Output already exists: {args.output}. Choose a new --output directory.")
@@ -308,7 +335,7 @@ def main(argv: list[str] | None = None) -> int:
         extract_inputs(snapshot, output)
         base = prepare(pd.read_parquet(moex))
         sidecar, first_signal = build_features(base, output)
-        report = write_final_dataset(base, sidecar, output, first_signal)
+        report = write_final_dataset(base, sidecar, output, first_signal, pm_only=args.pm_only)
         write_json(output, "build_summary.json", report)
         output.rename(args.output)
     print(json.dumps({"output": str(args.output), **report}, ensure_ascii=False, indent=2))
