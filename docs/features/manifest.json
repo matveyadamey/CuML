@@ -1,0 +1,33 @@
+{
+  "input_sha256": "ba9b07dfb91d39480aca556f913e15de51bc50f9a3c0ab7a99cfb61a17e9f8f4",
+  "output_sha256": "be76b7aff76d0af262c7b896677bd87ded6ec78e7aba5a50302aefc4e44cd47d",
+  "rows": 171614,
+  "from": "2011-11-17 11:00:00",
+  "to": "2022-12-31 00:00:00",
+  "tickers": [
+    "AVAN",
+    "BSPB",
+    "BSPBP",
+    "CBOM",
+    "ROSB",
+    "SBER",
+    "SBERP",
+    "T",
+    "USBN",
+    "VTBR"
+  ],
+  "features": 1205,
+  "groups": {
+    "base": 82,
+    "eda": 38,
+    "forecast": 33,
+    "interactions": 74,
+    "macro": 155,
+    "ofz": 375,
+    "quotes": 78,
+    "rl": 9,
+    "stats": 361
+  },
+  "empty": [],
+  "constant": []
+}
