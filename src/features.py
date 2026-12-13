@@ -1,10 +1,11 @@
 import numpy as np
 import pandas as pd
 from numpy.lib.stride_tricks import sliding_window_view
-from arch import arch_model
-from statsmodels.tsa.arima.model import ARIMA
-from statsmodels.tsa.seasonal import STL
-from statsmodels.tsa.stattools import adfuller, kpss
+
+from . import feature_bank
+from .feature_descriptions import LABELS
+from .feature_bank import add_rl_features
+from .feature_forecasts import add_stat_features, hurst, stat
 
 
 def add_time_features(df: pd.DataFrame) -> pd.DataFrame:
@@ -170,143 +171,68 @@ def add_tech_features(df: pd.DataFrame) -> pd.DataFrame:
     return pd.concat([tech(g.sort_values("begin", kind="stable")) for _, g in df.groupby("ticker", sort=False)]).loc[df.index]
 
 
-def prepare_features(df: pd.DataFrame) -> tuple[pd.DataFrame, list[str]]:
+GROUPS = ("eda", "quotes", "rl", "forecast", "ofz", "macro", "stats", "interactions")
+
+
+def feature_groups(groups):
+    """Canonical order and dependencies for one set of predictors."""
+    if isinstance(groups, str):
+        groups = groups.split("+")
+    selected = set(groups)
+    if "expanded" in selected:
+        selected.remove("expanded")
+        selected.update(GROUPS)
+    if "interactions" in selected:
+        selected.update(("ofz", "macro", "stats"))
+    if selected.difference(GROUPS):
+        raise ValueError(f"Unknown feature groups: {selected.difference(GROUPS)}")
+    return [key for key in GROUPS if key in selected]
+
+
+def prepare_features(df: pd.DataFrame, *, groups=("eda",), forecast_options=None,
+                     rl_options=None, catalog=None) -> tuple[pd.DataFrame, list[str]]:
+    """Return sorted candles and names added, preserving the original EDA default.
+
+    groups="expanded" includes all families. For partial runs pass e.g.
+    groups=["ofz", "macro", "rl"]. Use a full historical prefix (all tickers)
+    and only closed candles. Pass a dict as catalog for per-column metadata.
     """
-    Вход: df со свечами
-    Выход: копия, отсортированная по (ticker, begin), с add_time_features и add_tech_features, и имена новых колонок;
-           признак строки t зависит только от свечей тикера до t включительно
-    """
-    out = df.sort_values(["ticker", "begin"], kind="stable").reset_index(drop=True)
-    out = add_tech_features(add_time_features(out))
-    return out, [col for col in out.columns if col not in df.columns]
-
-
-def hurst(w: np.ndarray) -> float:
-    """
-    Вход: w - доходности без NaN
-    Выход: показатель Хёрста по R/S на отрезках 8, 16, 32, 64
-    """
-    lags = [8, 16, 32, 64]
-    rs = []
-    for lag in lags:
-        x = w[:len(w) // lag * lag].reshape(-1, lag)
-        d = np.cumsum(x - x.mean(axis=1, keepdims=True), axis=1)
-        rs.append(np.nanmean((d.max(axis=1) - d.min(axis=1)) / x.std(axis=1)))
-
-    return np.polyfit(np.log(lags), np.log(rs), 1)[0]
-
-
-def stat(g: pd.DataFrame, max_p: int, max_q: int, window: int, refit: int, diag_window: int, diag_every: int, season: int) -> pd.DataFrame:
-    """
-    Вход: g - свечи одного тикера по возрастанию begin, max_p / max_q - перебор порядка ARMA по AIC, window - окно обучения,
-          refit - шаг переобучения, diag_window / diag_every - окно и шаг диагностики, season - период STL
-    Выход: копия с ARMA, SARIMAX по imoex_return_1h, GARCH, диагностикой ряда, beta_imoex, autocorr_1/5/20
-    """
-    g = g.copy()
-    y = g["return_1h"].to_numpy()
-    m = np.nan_to_num(g["imoex_return_1h"].to_numpy())
-    n = len(y)
-    cols = ["arma_pred", "arma_next", "arma_ar1", "arma_ma1", "arma_aic", "sarimax_pred", "sarimax_beta",
-            "garch_vol_next", "garch_alpha", "garch_beta", "adf_pvalue", "kpss_pvalue", "hurst", "stl_trend", "stl_seasonal", "stl_resid"]
-    out = {c: np.full(n, np.nan) for c in cols}
-
-    for t in range(window, n, refit):
-        end = min(t + refit, n)
-        lo, hi = t - window, min(end + 1, n)
-        arma = min((ARIMA(y[lo:t], order=(p, 0, q), trend="c").fit() for p in range(max_p + 1) for q in range(max_q + 1)), key=lambda r: r.aic)
-        f = arma.apply(y[lo:hi]).fittedvalues
-        out["arma_pred"][t:end] = f[window:window + end - t]
-        out["arma_next"][t:end] = np.append(f[window + 1:], np.nan)[:end - t]
-        out["arma_ar1"][t:end] = arma.arparams[0] if len(arma.arparams) else np.nan
-        out["arma_ma1"][t:end] = arma.maparams[0] if len(arma.maparams) else np.nan
-        out["arma_aic"][t:end] = arma.aic
-
-        sx = ARIMA(y[lo:t], exog=m[lo:t], order=arma.model.order, trend="c").fit()
-        out["sarimax_pred"][t:end] = sx.apply(y[lo:end], exog=m[lo:end]).fittedvalues[window:]
-        out["sarimax_beta"][t:end] = sx.params[1]
-
-        e = np.clip(np.nan_to_num(y[lo:end]), -0.1, 0.1) * 100
-        gp = arch_model(e[:window], vol="GARCH", p=1, q=1).fit(disp="off").params
-        res = arch_model(e, vol="GARCH", p=1, q=1).fix(gp)
-        s2 = gp["omega"] + gp["alpha[1]"] * res.resid[window:] ** 2 + gp["beta[1]"] * res.conditional_volatility[window:] ** 2
-        out["garch_vol_next"][t:end] = np.sqrt(s2) / 100
-        out["garch_alpha"][t:end], out["garch_beta"][t:end] = gp["alpha[1]"], gp["beta[1]"]
-
-    for t in range(diag_window, n, diag_every):
-        w = y[t - diag_window:t]
-        w = w[~np.isnan(w)]
-        stl = STL(w, period=season, robust=True).fit()
-        out["adf_pvalue"][t:t + diag_every] = adfuller(w, autolag="AIC")[1]
-        out["kpss_pvalue"][t:t + diag_every] = kpss(w, regression="c", nlags="auto")[1]
-        out["hurst"][t:t + diag_every] = hurst(w)
-        out["stl_trend"][t:t + diag_every] = stl.trend[-1]
-        out["stl_seasonal"][t:t + diag_every] = stl.seasonal[-1]
-        out["stl_resid"][t:t + diag_every] = stl.resid[-1]
-
-    for c in cols:
-        g[c] = out[c]
-    g["arma_resid"] = g["return_1h"] - g["arma_pred"]
-    r = g["arma_resid"].rolling(50)
-    g["arma_resid_z"] = (g["arma_resid"] - r.mean()) / r.std()
-    g["sarimax_resid"] = g["return_1h"] - g["sarimax_pred"]
-
-    ret, mr = g["return_1h"], g["imoex_return_1h"]
-    g["beta_imoex"] = ret.rolling(250, min_periods=50).cov(mr) / mr.rolling(250, min_periods=50).var()
-    for k in (1, 5, 20):
-        g[f"autocorr_{k}"] = ret.rolling(250, min_periods=50).corr(ret.shift(k))
-
-    return g
-
-
-def add_stat_features(
-    df: pd.DataFrame,
-    max_p: int = 2,
-    max_q: int = 2,
-    window: int = 1000,
-    refit: int = 1000,
-    diag_window: int = 250,
-    diag_every: int = 50,
-    season: int = 9,
-) -> pd.DataFrame:
-    """
-    Вход: df с ticker, begin, return_1h, imoex_return_1h; параметры - как в stat()
-    Выход: копия с stat() по каждому тикеру; модели и порядок ARMA подбираются только на прошлых window свечах тикера,
-           прогноз на свечу t строится по данным до t - 1 (SARIMAX ещё по IMOEX за тот же час), arma_next и garch_vol_next -
-           прогноз на следующую свечу, диагностика - по прошлым diag_window свечам
-    """
-    return pd.concat([stat(g.sort_values("begin"), max_p, max_q, window, refit, diag_window, diag_every, season) for _, g in df.groupby("ticker", sort=False)]).loc[df.index]
-
-
-def add_rl_features(df: pd.DataFrame, n_vol_bins: int = 3, gamma: float = 0.9, alpha: float = 0.1) -> pd.DataFrame:
-    """
-    Вход: df с ticker, begin, return_1h; n_vol_bins - число корзин волатильности, gamma, alpha - параметры Q-learning
-    Выход: копия с rl_q_sell / hold / buy, rl_value, rl_advantage_buy / sell, rl_policy;
-           состояние - знак доходности и ранг волатильности за прошлые 500 свечей тикера,
-           общая Q-таблица обучается онлайн по времени, значения в строке t учитывают только переходы до t включительно
-    """
-    df = df.copy()
-    a = np.array([-1, 0, 1])
-    ret = df["return_1h"]
-    vol = ret.groupby(df["ticker"]).transform(lambda x: x.rolling(24, min_periods=3).std())
-    rank = vol.groupby(df["ticker"]).transform(lambda x: x.rolling(500, min_periods=50).rank(pct=True))
-    s = (np.select([ret < -0.005, ret > 0.005], [0, 2], 1) * n_vol_bins + np.minimum((rank.fillna(0.5) * n_vol_bins).astype(int), n_vol_bins - 1)).to_numpy()
-    r = ret.fillna(0).to_numpy()
-    tick = df["ticker"].to_numpy()
-
-    Q = np.zeros((3 * n_vol_bins, 3))
-    q = np.zeros((len(df), 3))
-    prev = {}
-    for i in np.argsort(df["begin"].to_numpy(), kind="stable"):
-        if tick[i] in prev:
-            k = prev[tick[i]]
-            Q[k] += alpha * (a * r[i] + gamma * Q[s[i]].max() - Q[k])
-        prev[tick[i]] = s[i]
-        q[i] = Q[s[i]]
-
-    df["rl_q_sell"], df["rl_q_hold"], df["rl_q_buy"] = q[:, 0], q[:, 1], q[:, 2]
-    df["rl_value"] = q.max(axis=1)
-    df["rl_advantage_buy"] = df["rl_q_buy"] - df["rl_value"]
-    df["rl_advantage_sell"] = df["rl_q_sell"] - df["rl_value"]
-    df["rl_policy"] = a[q.argmax(axis=1)]
-
-    return df
+    selected = feature_groups(groups)
+    frame = df.sort_values(["ticker", "begin"], kind="stable").reset_index(drop=True)
+    if set(selected) - {"eda"}:
+        if frame.empty or frame.duplicated(["ticker","begin"]).any() or frame[["ticker","begin"]].isna().any().any():
+            raise ValueError("Expanded features require unique, nonempty ticker/begin keys")
+        if "observation_time" in frame and not frame.observation_time.eq(frame.begin + pd.Timedelta(hours=1)).all():
+            raise ValueError("Expected completed hourly candles")
+    names = []
+    blocks = {}
+    for group in selected:
+        descriptions = {}
+        if group == "eda":
+            technical = add_tech_features(add_time_features(frame))
+            block = technical[[k for k in technical if k not in frame]]
+            del technical
+        elif group == "rl":
+            descriptions = feature_bank.RL
+            block = add_rl_features(frame, **(rl_options or {}))[list(descriptions)]
+        elif group == "forecast":
+            from .feature_forecasts import DESCRIPTIONS
+            descriptions = DESCRIPTIONS
+            block = add_stat_features(frame, **(forecast_options or {}))[list(descriptions)]
+        elif group == "interactions":
+            # Only narrow, already generated inputs are needed for cross-products.
+            block = feature_bank.interactions(frame, blocks, descriptions)
+        else:
+            block = getattr(feature_bank, group)(frame, descriptions)
+        if not block.index.equals(frame.index):
+            raise ValueError(f"Row order changed in {group}")
+        if group != "eda":
+            block = block.astype("float32").replace([np.inf, -np.inf], np.nan)
+        for col in block:
+            if col in frame or col in names or col.startswith("target_"):
+                raise ValueError(f"Invalid or duplicate feature: {col}")
+            if catalog is not None:
+                catalog[col] = {"group":group, "description":descriptions.get(col, LABELS.get(col, col))}
+            names.append(col)
+        blocks[group] = block
+    return pd.concat([frame, *blocks.values()], axis=1), names

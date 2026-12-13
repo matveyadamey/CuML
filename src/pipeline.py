@@ -8,7 +8,7 @@ import pandas as pd
 
 from .anomalies import CLEAN_FEATURES, AnomalyCleaner, AnomalyDetectors, anomaly_features, anomaly_type
 from .data import feature_columns, load_dataset, trainable_mask
-from .features import prepare_features
+from .features import feature_groups, prepare_features
 from .labels import build_labels, sha256
 from .metrics import compute_metrics
 from .online import OnlineModel
@@ -34,6 +34,13 @@ def save_json(path: Path, value: object) -> None:
     Выход: None; JSON без NaN
     """
     Path(path).write_text(json.dumps(jsonable(value), ensure_ascii=False, indent=2, allow_nan=False), encoding="utf-8")
+
+
+def requested_groups(feature_set: str) -> list[str]:
+    base, *groups = feature_set.split("+")
+    if base != "base":
+        raise ValueError(f"Expected feature set base[+group...], got {feature_set}")
+    return feature_groups(groups)
 
 
 def check_config(config: dict, allow_test: bool) -> tuple[pd.Timestamp, pd.Timestamp]:
@@ -125,9 +132,15 @@ def _prepare(config: dict, data_path: str | Path, *, with_eda: bool, allow_test:
     start, end = check_config(config, allow_test)
     path = Path(data_path).resolve()
     data, stored = load(path, config["horizons"], end)
-    base, eda = feature_columns(data), []
-    if with_eda and "base+eda" in config["feature_sets"]:
-        data, eda = prepare_features(data)
+    base = feature_columns(data)
+    requested = {key: requested_groups(key) for key in config["feature_sets"]}
+    groups = feature_groups([g for subset in requested.values() for g in subset])
+    catalog = {}
+    if with_eda and groups:
+        data, _ = prepare_features(data, groups=groups, catalog=catalog,
+                                   forecast_options=config.get("forecast_options"),
+                                   rl_options=config.get("rl_options"))
+    grouped = {g: [k for k, info in catalog.items() if info["group"] == g] for g in groups}
 
     scheduler = make_scheduler(config)
     cutoff = initial_fit_cutoff(config, start)
@@ -136,7 +149,8 @@ def _prepare(config: dict, data_path: str | Path, *, with_eda: bool, allow_test:
         "data_sha256": sha256(path),
         "period": {"start": str(start), "end": str(end), "split": config.get("split", "val")},
         "base_features": base,
-        "eda_features": eda,
+        "eda_features": grouped.get("eda", []),
+        "feature_groups": grouped,
         "counts": {h: counts(data, h, training_frame(data, cutoff, h, scheduler), start, end) for h in config["horizons"]},
         "regenerated_stored_targets": stored,
         "initial_train_cutoff": str(cutoff),
@@ -241,14 +255,15 @@ def save_result(directory: Path, preds: pd.DataFrame, policy: dict, descriptor: 
 
 def run_case(output: Path, data: pd.DataFrame, horizon: str, feature_set: str, method: str, initial: pd.DataFrame, scheduler: Scheduler, manifest: dict) -> tuple[Path, pd.DataFrame]:
     """
-    Вход: output, data, horizon, feature_set - base | base+eda, method - keep | winsorized, initial - строки первого обучения, scheduler, manifest
+    Вход: output, data, horizon, feature_set - base[+группа...], method - keep | winsorized, initial - строки первого обучения, scheduler, manifest
     Выход: (папка варианта output/catboost_{horizon}_{features}_{method} с моделями и final.cbm, прогнозы validate())
     """
     cfg = manifest["config"]
     case = output / f"catboost_{horizon}_{feature_set.replace('+', '_')}_{method}"
     case.mkdir()
-    features = manifest["base_features"] + (manifest["eda_features"] if feature_set == "base+eda" else [])
     cleaner = AnomalyCleaner(CLEAN_FEATURES).fit(initial) if method == "winsorized" else None
+    features = manifest["base_features"] + [col for group in requested_groups(feature_set)
+                                            for col in manifest["feature_groups"][group]]
 
     preds, _ = validate(
         data, pd.Timestamp(manifest["period"]["start"]), pd.Timestamp(manifest["period"]["end"]), horizon, scheduler=scheduler,
