@@ -110,6 +110,20 @@ def test_expanded_causal_order_and_catalog():
                        check_exact=False,rtol=1e-5,atol=1e-7)
 
 
+def test_expanded_output_start_preserves_historical_lags_and_interactions():
+    history = sample()
+    cutoff = history.observation_time.iloc[120]
+    full, full_names = prepare_features(history, groups="expanded")
+    cropped, names = prepare_features(history, groups="expanded", output_start=cutoff)
+
+    assert names == full_names
+    assert_frame_equal(cropped, full.loc[full.observation_time.ge(cutoff)].reset_index(drop=True),
+                       check_exact=True)
+    first = cropped.iloc[0]
+    assert first.observation_time == cutoff
+    assert first.quote_close_lag_1h == np.float32(history.close.iloc[119])
+
+
 def test_pipeline_combines_groups_without_leaking_into_base(tmp_path):
     d = sample(240)
     p = tmp_path/"data.parquet"
