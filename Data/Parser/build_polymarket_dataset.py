@@ -248,9 +248,12 @@ def expanded_for_export(base: pd.DataFrame, first_observation: pd.Timestamp,
 
     stocks = base.loc[~base.ticker.isin(INDEX_TICKERS)]
     print(f"Calculating expanded features on {len(stocks):,} bank candles", flush=True)
-    expanded, names = prepare_features(stocks, groups="expanded")
-    in_period = expanded.observation_time.ge(first_observation)
-    features = expanded.loc[in_period, KEYS + names].set_index(KEYS, verify_integrity=True)
+    expanded, names = prepare_features(stocks, groups="expanded", output_start=first_observation)
+    keys = pd.MultiIndex.from_frame(expanded[KEYS])
+    if not keys.is_unique:
+        raise ValueError("Expanded features contain duplicate candle keys")
+    features = expanded[names]
+    features.index = keys
     return features.reindex(export_keys), names
 
 
