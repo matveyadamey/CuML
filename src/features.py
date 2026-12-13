@@ -190,12 +190,14 @@ def feature_groups(groups):
 
 
 def prepare_features(df: pd.DataFrame, *, groups=("eda",), forecast_options=None,
-                     rl_options=None, catalog=None) -> tuple[pd.DataFrame, list[str]]:
+                     rl_options=None, catalog=None, output_start=None) -> tuple[pd.DataFrame, list[str]]:
     """Return sorted candles and names added, preserving the original EDA default.
 
     groups="expanded" includes all families. For partial runs pass e.g.
     groups=["ofz", "macro", "rl"]. Use a full historical prefix (all tickers)
     and only closed candles. Pass a dict as catalog for per-column metadata.
+    output_start limits returned rows by observation time while keeping the
+    full history for rolling calculations and forecasts.
     """
     selected = feature_groups(groups)
     frame = df.sort_values(["ticker", "begin"], kind="stable").reset_index(drop=True)
@@ -204,6 +206,10 @@ def prepare_features(df: pd.DataFrame, *, groups=("eda",), forecast_options=None
             raise ValueError("Expanded features require unique, nonempty ticker/begin keys")
         if "observation_time" in frame and not frame.observation_time.eq(frame.begin + pd.Timedelta(hours=1)).all():
             raise ValueError("Expected completed hourly candles")
+    output = frame
+    if output_start is not None:
+        observed = frame["observation_time"] if "observation_time" in frame else frame.begin + pd.Timedelta(hours=1)
+        output = frame.loc[observed.ge(pd.Timestamp(output_start))]
     names = []
     blocks = {}
     for group in selected:
@@ -221,11 +227,14 @@ def prepare_features(df: pd.DataFrame, *, groups=("eda",), forecast_options=None
             block = add_stat_features(frame, **(forecast_options or {}))[list(descriptions)]
         elif group == "interactions":
             # Only narrow, already generated inputs are needed for cross-products.
-            block = feature_bank.interactions(frame, blocks, descriptions)
+            block = feature_bank.interactions(output, blocks, descriptions)
         else:
             block = getattr(feature_bank, group)(frame, descriptions)
-        if not block.index.equals(frame.index):
+        expected = output.index if group == "interactions" else frame.index
+        if not block.index.equals(expected):
             raise ValueError(f"Row order changed in {group}")
+        if output_start is not None and group != "interactions":
+            block = block.loc[output.index]
         if group != "eda":
             block = block.astype("float32").replace([np.inf, -np.inf], np.nan)
         for col in block:
@@ -235,4 +244,7 @@ def prepare_features(df: pd.DataFrame, *, groups=("eda",), forecast_options=None
                 catalog[col] = {"group":group, "description":descriptions.get(col, LABELS.get(col, col))}
             names.append(col)
         blocks[group] = block
-    return pd.concat([frame, *blocks.values()], axis=1), names
+    result = pd.concat([output, *blocks.values()], axis=1)
+    if output_start is not None:
+        result.index = pd.RangeIndex(len(result))
+    return result, names
