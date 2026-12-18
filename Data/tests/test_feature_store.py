@@ -133,6 +133,41 @@ def test_source_range_fault_is_flagged_not_invented(built_store, tmp_path):
     assert row.close == hourly.iloc[0].close
 
 
+def test_new_build_preserves_real_key_rate_revision_through_source_readback(built_store, tmp_path):
+    from src.data import load_source
+
+    root = tmp_path / "inputs"
+    macro = root / "macro"
+    source = pd.DataFrame({
+        "date": pd.to_datetime(["2022-12-29", "2022-12-29"]),
+        "key_rate_pct": [7.5, 7.6],
+        "available_from": pd.to_datetime(["2022-12-29 00:00:00", "2022-12-30 12:00:00"]),
+        "revision_observed_at": pd.to_datetime([None, "2022-12-30 12:00:00"]),
+    })
+    source.to_parquet(macro / "cbr_key_rate_daily_revisions.parquet", index=False)
+    hourly = pd.read_parquet(root / "moex_banks_hourly_master.parquet")
+    hourly = hourly.loc[hourly.begin < pd.Timestamp("2023-01-01")]
+    result = builder.build_features(
+        hourly, macro, root / "smartlab/smartlab_bank_fundamentals_history.parquet"
+    )
+    assert "key_rate_revision_observed_at" in result
+    at11 = result.loc[result.observation_time.eq(pd.Timestamp("2022-12-30 11:00"))]
+    at12 = result.loc[result.observation_time.eq(pd.Timestamp("2022-12-30 12:00"))]
+    assert at11.key_rate_pct.eq(7.5).all()
+    assert at12.key_rate_pct.eq(7.6).all()
+    assert at12.key_rate_revision_observed_at.eq(pd.Timestamp("2022-12-30 12:00")).all()
+    path = tmp_path / "new-source-with-real-revision.parquet"
+    result.to_parquet(path, index=False)
+    restored = load_source(path, until="2023-01-01")
+    pd.testing.assert_frame_equal(
+        restored[result.columns].reset_index(drop=True), result.reset_index(drop=True)
+    )
+
+
+def test_new_build_without_real_rate_revisions_does_not_add_empty_column(built_store):
+    assert "key_rate_revision_observed_at" not in built_store
+
+
 def test_unverified_financial_numbers_are_not_exposed_as_model_inputs(built_store):
     assert not set(builder.FUNDAMENTAL_COLS).intersection(built_store.columns)
     assert not built_store.fundamental_historical_vintage_verified.any()

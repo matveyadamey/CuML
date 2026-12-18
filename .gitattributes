@@ -1,0 +1,7 @@
+# Keep published result files byte-identical to their archived counterparts.
+notebooks/stepan/CuML_Stage4_Ensembles_*.ipynb -text
+notebooks/stepan/CuML_Stage4_Ensembles_*.csv -text
+notebooks/stepan/CuML_Stage4_Ensembles_*.zip binary
+experiments/stage4/*.csv -text
+experiments/stage4/selection_scores.json -text
+docs/stage4-pipeline.png binary

@@ -16,6 +16,10 @@ import pandas as pd
 
 from build_moex_banks_dataset import calculate_ml_features
 from dataset_io import atomic_json, atomic_parquet, closed_candles, normalize_msk
+if __package__:
+    from .key_rate_availability import correct_key_rate_prefix
+else:
+    from key_rate_availability import correct_key_rate_prefix
 
 DATASET_DIR = Path(__file__).resolve().parents[1] / "DatasetLocal"
 MACRO_DIR = DATASET_DIR / "macro"
@@ -172,6 +176,10 @@ def merge_daily_macro(df, path, columns, prefix, publication_lag):
     source[available] = pd.to_datetime(source["available_from"]).fillna(fallback) if "available_from" in source else fallback
     if prefix == "zcyc":
         source = _point_in_time_curve(source, available)
+    if prefix == "key_rate" and "revision_observed_at" in source:
+        revised = pd.to_datetime(source["revision_observed_at"])
+        source[available] = source[available].where(revised.isna() | source[available].ge(revised), revised)
+        source["key_rate_revision_observed_at"] = revised
     # A later revision of an OLD date cannot replace a newer day's known level.
     source = source.sort_values([available, "date"])
     source = source[source.date.eq(source.date.cummax())]
@@ -179,7 +187,8 @@ def merge_daily_macro(df, path, columns, prefix, publication_lag):
         if col not in source:
             source[col] = np.nan
     source = source.drop_duplicates(available, keep="last").rename(columns={"date": f"{prefix}_source_date"})
-    df = pd.merge_asof(df.sort_values("observation_time"), source[[available, f"{prefix}_source_date"] + columns],
+    extra = ["key_rate_revision_observed_at"] if prefix == "key_rate" and "key_rate_revision_observed_at" in source else []
+    df = pd.merge_asof(df.sort_values("observation_time"), source[[available, f"{prefix}_source_date"] + columns + extra],
                        left_on="observation_time", right_on=available, direction="backward")
     df[f"{prefix}_age_hours"] = (df.observation_time - df[f"{prefix}_source_date"]).dt.total_seconds() / 3600
     df[f"{prefix}_is_missing"] = df[columns].isna().all(axis=1)
@@ -321,6 +330,13 @@ def build_features(hourly, macro_dir, fundamentals_path, as_of=None):
     macro_dir = Path(macro_dir)
     df = merge_daily_macro(df, macro_dir / "cbr_ofz_zcyc_daily.parquet", ZCYC_COLS, "zcyc", 1)
     df = merge_daily_macro(df, macro_dir / "cbr_key_rate_daily.parquet", ["key_rate_pct"], "key_rate", 0)
+    df, key_rate_audit = correct_key_rate_prefix(df)
+    # Real late source versions must remain auditable after serialization and a
+    # subsequent load_source correction. Do not add a wholly empty field to the
+    # legacy schema when no revision was observed in this build.
+    if "key_rate_revision_observed_at" in df and not df["key_rate_revision_observed_at"].notna().any():
+        df = df.drop(columns="key_rate_revision_observed_at")
+    df.attrs["key_rate_correction"] = key_rate_audit
     df = merge_daily_macro(df, macro_dir / "cbr_banking_liquidity_daily.parquet", ["liquidity_deficit_surplus_bln_rub"], "liquidity", 1)
     for asset, prefix in [("RGBI", "rgbi"), ("CNYRUB_TOM", "cny"), ("GLDRUB_TOM", "gold")]:
         df = merge_hourly_macro(df, macro_dir / f"{asset}_hourly.parquet", prefix)
@@ -334,6 +350,7 @@ def build_features(hourly, macro_dir, fundamentals_path, as_of=None):
     df["bar_gap_hours"] = (df.hours_since_prev_bar - 1).clip(lower=0)
     df = df.sort_values(["ticker", "begin"]).reset_index(drop=True)
     validate_feature_store(df)
+    df.attrs["key_rate_correction"] = key_rate_audit
     return df
 
 
@@ -378,6 +395,7 @@ def build_v2_feature_store(dataset_dir=None, output_dir=None, as_of=None):
                "macro_missing": {p: int(df[f"{p}_is_missing"].sum()) for p in ["gold", "cny", "rgbi"]},
                "checks": "passed: unique observations, backward availability, consistent macro, valid temporal bounds, finite prices, no targets",
                "fundamental_vintage_verified": False,
+               "key_rate_correction": df.attrs.get("key_rate_correction"),
                "removed_fields": ["target_*", "session_minute_now", "minutes_left_today", "minutes_to_target_1d"] + FUNDAMENTAL_COLS,
                "limitations": ["Observed calendar is not a complete official session/admission calendar.",
                                "No-trade hours are not synthesized. High/low source inconsistencies remain in raw data and are missing in derived data.",

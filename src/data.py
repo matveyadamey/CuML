@@ -43,17 +43,53 @@ def normalize_datetimes(values: pd.Series) -> pd.Series:
     return pd.to_datetime(values.map(normalize_timestamp))
 
 
-def load_dataset(split: Literal["train", "val", "test", "full"] = "train", data_path: str | Path | None = None) -> pd.DataFrame:
+def load_source(path: str | Path, *, until: str | pd.Timestamp | None = None, inclusive_until: bool = False) -> pd.DataFrame:
+    """Read and repair a complete source prefix before feature generation.
+
+    ``prepare`` remains a pure candle-normalization operation for arbitrary
+    slices. Published expanded artifacts must be rebuilt from their raw prefix
+    when key-rate repair would invalidate their precomputed derivatives.
+    """
+    from Data.Parser.key_rate_availability import correct_key_rate_prefix
+
+    path = Path(path)
+    end = None if until is None else normalize_timestamp(until)
+    if path.suffixes[-2:] == [".csv", ".gz"]:
+        frame = prepare(pd.read_csv(path))
+        if end is not None:
+            mask = frame.observation_time.le(end) if inclusive_until else frame.observation_time.lt(end)
+            frame = frame.loc[mask].reset_index(drop=True)
+    else:
+        filters = None
+        if end is not None:
+            import pyarrow.parquet as pq
+            columns = pq.ParquetFile(path).schema_arrow.names
+            operator = "<=" if inclusive_until else "<"
+            filters = [("observation_time", operator, end)] if "observation_time" in columns else [("begin", operator, end - CANDLE)]
+        frame = prepare(pd.read_parquet(path, filters=filters))
+    # Generic feature-table inputs may contain an economic rate but not the
+    # published raw source metadata. They are not reinterpreted as raw inputs.
+    if "key_rate_pct" not in frame:
+        return frame
+    if "key_rate_source_date" not in frame:
+        if any(name.startswith(("mx_", "mix_")) for name in frame):
+            raise ValueError("precomputed key-rate derivatives lack raw publication context; rebuild from the complete raw source")
+        return frame
+    corrected, _ = correct_key_rate_prefix(frame)
+    return corrected
+
+
+def load_dataset(split: Literal["train", "val", "test", "full"] = "train", data_path: str | Path | None = None, *, until: str | pd.Timestamp | None = None, inclusive_until: bool = False) -> pd.DataFrame:
     """
     Вход: split - train | val | test | full, data_path - Parquet-файл или папка (иначе DATA_DIR)
-    Выход: датасет после prepare()
+    Выход: исправленный полный источник; until задаёт явный исключительный конец префикса
     """
     location = DATA_DIR if data_path is None else Path(data_path)
     path = location if location.is_file() else location / f"{'moex_banks_v2_feature_store' if split == 'full' else split}.parquet"
 
     if not path.exists() and split == "full" and path.with_suffix(".csv.gz").exists():
-        return prepare(pd.read_csv(path.with_suffix(".csv.gz")))
-    return prepare(pd.read_parquet(path))
+        path = path.with_suffix(".csv.gz")
+    return load_source(path, until=until, inclusive_until=inclusive_until)
 
 
 def prepare(df: pd.DataFrame) -> pd.DataFrame:

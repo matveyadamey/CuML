@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="796" viewBox="0 0 1560 796" role="img" aria-labelledby="title desc">
+  <title id="title">CuML. От часовой свечи до прогноза роста</title>
+  <desc id="desc">MOEX, макроданные и Polymarket формируют признаки. CatBoost и логистическая регрессия учатся на истории. По их пошаговым прогнозам обучаются 16 метамоделей. На тесте по расписанию обновляются только 102 базовые модели. После получения ответа считаются ROC-AUC и CEM.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M2 1 L10 6 2 11" fill="none" stroke="#233538" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <marker id="loop" viewBox="0 0 12 12" refX="10" refY="6" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M2 1 L10 6 2 11" fill="none" stroke="#13704d" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></marker>
+    <style>
+      text{font-family:'Segoe UI',Arial,sans-serif;fill:#182b2e;text-anchor:middle}
+      .pen{font-family:'Segoe Print','Comic Sans MS',cursive;font-weight:700;font-size:33px}
+      .head{font-size:41px;text-anchor:start}.meta{font-size:22px;fill:#526769}.name{font-size:26px;font-weight:650}.note{font-size:21px;fill:#394e51}
+      .ink,.wire,.flow,.line{stroke-linecap:round;stroke-linejoin:round;fill:none}
+      .ink{stroke:#253739;stroke-width:2.5;fill:white}.wire{stroke:#233538;stroke-width:2.6;marker-end:url(#arrow)}
+      .flow{stroke:#13704d;stroke-width:3;marker-end:url(#loop)}.line{stroke:#233538;stroke-width:2.6}
+      .green{fill:#116746}.red{fill:#af372e}.tag{font-size:20px;font-weight:650;letter-spacing:1px}
+    </style>
+  </defs>
+  <rect width="1560" height="796" rx="24" fill="#fffefa"/>
+  <text class="pen head" x="46" y="66">Как прогнозируем рост акций</text>
+  <text class="meta" x="1514" y="57" style="text-anchor:end">CuML  /  Горизонты: день и неделя</text>
+  <path d="M44 86 Q358 81 721 84" fill="none" stroke="#75c69d" stroke-width="5" stroke-linecap="round"/>
+  <path class="ink" style="fill:#f4f7f5;stroke:#9bada8" d="M54 113 Q32 112 32 136 L33 370 Q32 393 56 393 L1503 393 Q1528 394 1528 370 L1527 137 Q1527 113 1504 113Z"/>
+  <text class="pen" x="206" y="162">1. Данные</text>
+  <text class="pen" x="644" y="162">2. Обучение</text>
+  <text class="pen" x="1207" y="162">3. Валидация</text>
+  <rect class="ink" x="57" y="186" width="300" height="172" rx="18"/>
+  <text class="name" x="207" y="227">Часовые свечи</text>
+  <text class="note" x="207" y="264">MOEX и макроданные</text>
+  <path d="M89 282 Q204 280 326 282" stroke="#a4b7ae" stroke-width="2" stroke-dasharray="6 7" fill="none"/>
+  <text class="note" x="207" y="315">С Polymarket</text><text class="note" x="207" y="342">и без него</text>
+  <path class="wire" d="M359 270 Q376 269 394 270"/>
+  <rect class="ink" x="400" y="186" width="232" height="172" rx="18"/>
+  <text class="name" x="516" y="227">Признаки</text><text class="note" x="516" y="265">История цен</text><text class="note" x="516" y="298">и индикаторы</text><text class="note" x="516" y="331">+ вклады SHAP</text>
+  <path class="wire" d="M635 270 Q652 271 669 270"/>
+  <rect class="ink" x="675" y="186" width="264" height="172" rx="18"/>
+  <text class="name" x="807" y="227">CatBoost / LR</text><text class="note" x="807" y="265">Начальное обучение</text><text class="note" x="807" y="298">и прогнозы вперёд</text><text class="note" x="807" y="331">по времени</text>
+  <path class="wire" d="M942 270 Q957 269 975 270"/>
+  <rect class="ink" x="981" y="186" width="274" height="172" rx="18"/>
+  <text class="name" x="1118" y="227">16 ансамблей</text><text class="note" x="1118" y="265">Стэкинг Elastic Net</text><text class="note" x="1118" y="298">4 временных блока</text><text class="note" x="1118" y="331">Средний ROC-AUC</text>
+  <path class="wire" d="M1257 270 Q1273 271 1289 270"/>
+  <rect class="ink" style="fill:#fff0d6;stroke:#93682c" x="1295" y="186" width="209" height="172" rx="18"/>
+  <text class="name" x="1399" y="227">Фиксация</text><text class="note" x="1399" y="265">Состав, веса</text><text class="note" x="1399" y="298">метамоделей</text><text class="note" x="1399" y="331">и пороги</text>
+  <path class="line" d="M1399 359 L1399 417 Q1399 429 1386 429 L620 429 Q604 429 604 446 L604 499"/>
+  <rect x="854" y="409" width="397" height="38" rx="15" fill="#fffefa"/>
+  <text class="tag red" x="1052" y="436">ГРАНИЦА ТЕСТА  ·  28.11.2025</text>
+  <text class="pen green" x="278" y="480">4. Онлайн-обучение</text>
+  <text class="pen red" x="1083" y="480">5. Прогноз и оценка</text>
+  <path d="M55 501 Q31 501 31 526 L33 739 Q32 765 57 765 L698 765 Q722 765 722 742 L721 525 Q721 501 698 501Z" fill="#daf6e2" stroke="#559e72" stroke-width="2.4"/>
+  <path class="wire" d="M604 499 L604 528"/>
+  <rect class="ink" x="56" y="533" width="258" height="111" rx="17"/>
+  <text class="name" x="185" y="576">Новая свеча</text><text class="note" x="185" y="614">Доступные признаки</text>
+  <path class="wire" d="M317 588 Q344 586 373 588"/>
+  <rect class="ink" x="379" y="533" width="318" height="111" rx="17"/>
+  <text class="name" x="538" y="576">102 базовые модели</text><text class="note" x="538" y="614">Разные частоты обновлений</text>
+  <path class="flow" d="M185 646 L185 699 Q185 716 200 716 L520 716 Q538 716 538 699 L538 650"/>
+  <rect x="205" y="676" width="309" height="69" rx="12" fill="#daf6e2"/>
+  <text class="note green" x="361" y="700">Когда известен ответ:</text><text class="note green" x="361" y="734">обновление по календарю</text>
+  <path class="wire" d="M699 589 Q729 588 757 589"/>
+  <rect class="ink" x="763" y="533" width="301" height="111" rx="17"/>
+  <text class="name" x="913" y="576">Метамодель</text><text class="note" x="913" y="614">Веса не меняются</text>
+  <path class="wire" d="M1067 588 Q1085 587 1101 588"/>
+  <rect class="ink" style="fill:#fff0ec;stroke:#b96554" x="1107" y="533" width="398" height="111" rx="17"/>
+  <text class="name red" x="1306" y="576">Вероятность роста</text><text class="note" x="1306" y="614">Класс от 0,5  ·  сделка от 0,6*</text>
+  <path class="wire" d="M1306 647 Q1305 659 1306 673"/>
+  <rect class="ink" x="1107" y="679" width="398" height="76" rx="17"/>
+  <text class="name" x="1306" y="726">ROC-AUC  ·  F1  ·  CEM</text>
+  <path class="wire" d="M1104 718 Q1087 717 1070 718"/>
+  <rect class="ink" x="763" y="679" width="301" height="76" rx="17"/>
+  <text class="name" x="913" y="726">Colab и таблицы</text>
+  <text x="1512" y="784" style="font-size:18px;text-anchor:end;fill:#455a5c">* Уверенность в выбранном направлении: max(p, 1 − p).</text>
+</svg>

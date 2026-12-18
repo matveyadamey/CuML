@@ -1,0 +1,32 @@
+{
+  "version": "stage4-v2", "seed": 42,
+  "data": {
+    "sha256": "72cab430f29f84957faeec038c6138891a07eb30b11443437608cc7c74269534",
+    "pm_sha256": "528cfc0e65ae03ddb9667d25b2191b52c51c44e93528b60222afc127b7c6817b",
+    "pm_archive_sha256": "cabf658dd45bb2ec34d80d4e8c350cc096b00bc19cdf61ada54c05d0636d58b3",
+    "feature_groups": ["expanded"], "forecast_options": null, "rl_options": null,
+    "cache_dir": "artifacts/stage4/cache"
+  },
+  "protocol": {
+    "timezone": "Europe/Moscow", "B": "2025-11-28T15:00:00", "E": "2026-11-28T15:00:00",
+    "spec_version": 2, "seed": 42, "known_at_rule": "<", "observation_rule": "<", "test_opened": false,
+    "evaluation": {
+      "name": "ensemble-only-102",
+      "excluded": ["1w_cb__64mo", "1w_cb_ts__64mo"],
+      "classification_threshold": 0.5,
+      "trade_confidence": 0.6
+    },
+    "nominal_macro_policy": {"ofz": "next_calendar_day_00:00_MSK", "liquidity": "next_calendar_day_00:00_MSK", "disclosure": "Owner-approved nominal availability; archived historical vintages unavailable, not independently verified PIT."}
+  },
+  "groups": {
+    "plain": {"teacher_start": null, "T0": "2015-01-01", "S": "2020-01-01", "frequencies": {"1d": [1,2,4,8,16,32,64], "1w": [1,2,4,8,16,32,64]}, "meta_folds": [{"train_end":"2025-01-01","validation_end":"2025-04-01"},{"train_end":"2025-04-01","validation_end":"2025-07-01"},{"train_end":"2025-07-01","validation_end":"2025-10-01"},{"train_end":"2025-10-01","validation_end":"2025-11-28T15:00:00"}]},
+    "pm": {"teacher_start": "2022-12-22T18:00:00", "T0": "2023-10-01", "S": "2024-04-01", "frequencies": {"1d": [1,2,4,8,16,32,64], "1w": [1,2,4,8,16]}, "meta_folds": [{"train_end":"2025-01-01","validation_end":"2025-04-01"},{"train_end":"2025-04-01","validation_end":"2025-07-01"},{"train_end":"2025-07-01","validation_end":"2025-10-01"},{"train_end":"2025-10-01","validation_end":"2025-11-28T15:00:00"}]}
+  },
+  "teacher": {"cb": {"iterations": 100, "depth": 4, "learning_rate": 0.05, "random_seed": 42}, "lr": {"alpha": 0.00105, "rho": 0.5, "eta_start": 0.1, "pretrain_steps": 500, "gamma": 0.0, "lambda": 1.0}, "min_rows": 256, "min_days": 60},
+  "member_defaults": {"alpha":0.00105,"rho":0.5,"gamma":0.1,"lambda":1.0,"eta_start":0.05,"eta_online":0.03,"pretrain_steps":500,"update_steps":30,"pretrain_trees":100,"update_trees":3,"depth":4,"l2_leaf_reg":10.0,"tol":1e-6,"seed":42,"anchor_size":2000},
+  "meta_defaults": {"degree":1,"C":1.0,"rho":0.5,"max_iter":2000,"tol":1e-7,"min_rows":200},
+  "hpo": {"member_trials":1,"meta_trials":3,"authorization_file":"hpo_authorization.json","member_objective":"pooled_oof_roc_auc","meta_objective":"mean_fold_roc_auc","polynomial_degrees":[1,2,3]},
+  "trading_policy": {"threshold":0.6,"max_shares":100,"sizing":"confidence","allow_short":true,"costs_bps":[[0,0],[5,5],[10,10]]},
+  "decision_policy": {"criterion":"mean_meta_cv_roc_auc","tie_rule":"lexicographic_arm_id","test_selection_forbidden":true},
+  "arms": ["1d_cb","1d_cb_ts","1d_lr","1d_lr_ts","1w_cb","1w_cb_ts","1w_lr","1w_lr_ts","1d_cb__short","1d_cb_ts__short","1d_lr__short","1d_lr_ts__short","1w_cb__short","1w_cb_ts__short","1w_lr__short","1w_lr_ts__short"]
+}

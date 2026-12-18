@@ -100,7 +100,9 @@ def load(path: Path, horizons: list[str], end: pd.Timestamp) -> tuple[pd.DataFra
     Выход: (акции с таргетами на срез min(end, конец данных), были ли в файле свои таргеты - они пересчитываются);
            свеча, закрытая ровно в end, нужна только для созревания прошлых таргетов
     """
-    data = load_dataset("full", data_path=path)
+    # Keep the close exactly at end for label maturation; Stage4's separately
+    # gated readers enforce their own strictly exclusive pretest boundary.
+    data = load_dataset("full", data_path=path, until=end, inclusive_until=True)
     stored = [c for c in data if c.startswith("target_")]
     cutoff = min(end, data["observation_time"].max())
 

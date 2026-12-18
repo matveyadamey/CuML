@@ -1,0 +1,93 @@
+{
+  "selection_scores": {
+    "1d": {
+      "1d_cb": {
+        "roc_auc": 0.5684673653103254,
+        "cohort_hash": "1951741fa519eeb34f21d083524dda75ef46bdc67f7b47c4167149da9a6deb6b",
+        "aggregation": "mean_common_fold_roc_auc"
+      },
+      "1d_cb__short": {
+        "roc_auc": 0.5105917263490338,
+        "cohort_hash": "1951741fa519eeb34f21d083524dda75ef46bdc67f7b47c4167149da9a6deb6b",
+        "aggregation": "mean_common_fold_roc_auc"
+      },
+      "1d_cb_ts": {
+        "roc_auc": 0.5469853614052684,
+        "cohort_hash": "1951741fa519eeb34f21d083524dda75ef46bdc67f7b47c4167149da9a6deb6b",
+        "aggregation": "mean_common_fold_roc_auc"
+      },
+      "1d_cb_ts__short": {
+        "roc_auc": 0.49778679510092566,
+        "cohort_hash": "1951741fa519eeb34f21d083524dda75ef46bdc67f7b47c4167149da9a6deb6b",
+        "aggregation": "mean_common_fold_roc_auc"
+      },
+      "1d_lr": {
+        "roc_auc": 0.46341997904224397,
+        "cohort_hash": "1951741fa519eeb34f21d083524dda75ef46bdc67f7b47c4167149da9a6deb6b",
+        "aggregation": "mean_common_fold_roc_auc"
+      },
+      "1d_lr__short": {
+        "roc_auc": 0.5539460868102355,
+        "cohort_hash": "1951741fa519eeb34f21d083524dda75ef46bdc67f7b47c4167149da9a6deb6b",
+        "aggregation": "mean_common_fold_roc_auc"
+      },
+      "1d_lr_ts": {
+        "roc_auc": 0.5,
+        "cohort_hash": "1951741fa519eeb34f21d083524dda75ef46bdc67f7b47c4167149da9a6deb6b",
+        "aggregation": "mean_common_fold_roc_auc"
+      },
+      "1d_lr_ts__short": {
+        "roc_auc": 0.5433306734578403,
+        "cohort_hash": "1951741fa519eeb34f21d083524dda75ef46bdc67f7b47c4167149da9a6deb6b",
+        "aggregation": "mean_common_fold_roc_auc"
+      }
+    },
+    "1w": {
+      "1w_cb": {
+        "roc_auc": 0.46595754311959425,
+        "cohort_hash": "d19284b69d34d836051fc47f5ed0949a63f3b44a9f8be2477206d89fca4df582",
+        "aggregation": "mean_common_fold_roc_auc"
+      },
+      "1w_cb__short": {
+        "roc_auc": 0.45341272669561233,
+        "cohort_hash": "d19284b69d34d836051fc47f5ed0949a63f3b44a9f8be2477206d89fca4df582",
+        "aggregation": "mean_common_fold_roc_auc"
+      },
+      "1w_cb_ts": {
+        "roc_auc": 0.5,
+        "cohort_hash": "d19284b69d34d836051fc47f5ed0949a63f3b44a9f8be2477206d89fca4df582",
+        "aggregation": "mean_common_fold_roc_auc"
+      },
+      "1w_cb_ts__short": {
+        "roc_auc": 0.530583479456144,
+        "cohort_hash": "d19284b69d34d836051fc47f5ed0949a63f3b44a9f8be2477206d89fca4df582",
+        "aggregation": "mean_common_fold_roc_auc"
+      },
+      "1w_lr": {
+        "roc_auc": 0.5222910227633633,
+        "cohort_hash": "d19284b69d34d836051fc47f5ed0949a63f3b44a9f8be2477206d89fca4df582",
+        "aggregation": "mean_common_fold_roc_auc"
+      },
+      "1w_lr__short": {
+        "roc_auc": 0.4895346177839929,
+        "cohort_hash": "d19284b69d34d836051fc47f5ed0949a63f3b44a9f8be2477206d89fca4df582",
+        "aggregation": "mean_common_fold_roc_auc"
+      },
+      "1w_lr_ts": {
+        "roc_auc": 0.5317186234761221,
+        "cohort_hash": "d19284b69d34d836051fc47f5ed0949a63f3b44a9f8be2477206d89fca4df582",
+        "aggregation": "mean_common_fold_roc_auc"
+      },
+      "1w_lr_ts__short": {
+        "roc_auc": 0.5,
+        "cohort_hash": "d19284b69d34d836051fc47f5ed0949a63f3b44a9f8be2477206d89fca4df582",
+        "aggregation": "mean_common_fold_roc_auc"
+      }
+    }
+  },
+  "winners_by_horizon": {
+    "1d": "1d_cb",
+    "1w": "1w_lr_ts"
+  },
+  "winner_tie_rule": "lexicographic_arm_id"
+}

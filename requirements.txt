@@ -16,3 +16,7 @@ requests>=2.32
 lxml>=5
 beautifulsoup4>=4.12
 Markdown>=3.7
+optuna>=4.2,<5
+threadpoolctl>=3.5,<4
+psutil>=6,<8
+shap>=0.48,<1

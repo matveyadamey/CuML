@@ -11,7 +11,7 @@ from zipfile import ZipFile
 import numpy as np
 import pandas as pd
 
-from src.data import feature_columns, prepare, trainable_mask
+from src.data import feature_columns, load_source, trainable_mask
 from src.labels import build_labels, sha256
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -336,7 +336,9 @@ def main(argv: list[str] | None = None) -> int:
         output = temp / "dataset"
         output.mkdir()
         extract_inputs(snapshot, output)
-        base = prepare(pd.read_parquet(moex))
+        # Repair once on the complete historical source, before PM
+        # interactions or expanded output_start narrows the emitted rows.
+        base = load_source(moex)
         sidecar, first_signal = build_features(base, output)
         report = write_final_dataset(base, sidecar, output, first_signal, pm_only=args.pm_only)
         write_json(output, "build_summary.json", report)

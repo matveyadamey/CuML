@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from src.data import feature_columns, prepare
+from src.data import feature_columns, load_source
 from src.features import prepare_features
 from src.feature_descriptions import LABELS
 from src.labels import sha256
@@ -17,9 +17,8 @@ from src.labels import sha256
 def build(path, output, groups="expanded"):
     if output.exists():
         raise FileExistsError(f"Choose a new output directory: {output}")
-    df = pd.read_parquet(path, filters=[("year","<",2023)])
-    df = prepare(df.loc[~df.ticker.isin(["IMOEX","MOEXFN"])])
-    df = df.loc[df.observation_time < pd.Timestamp("2023-01-01")].reset_index(drop=True)
+    df = load_source(path, until="2023-01-01")
+    df = df.loc[~df.ticker.isin(["IMOEX","MOEXFN"])].reset_index(drop=True)
     df = df.drop(columns=[c for c in df if c.startswith("target_")])
     base = feature_columns(df)
     if not len(df):

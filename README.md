@@ -2,6 +2,45 @@
 
 Проект по ML. Центральный университет, 3-й семестр.
 
+## Финальный эксперимент · 16 ансамблей
+
+[Открыть в Colab](https://colab.research.google.com/github/matveyadamey/CuML/blob/release/stage4-ensembles/notebooks/stepan/CuML_Stage4_Ensembles_Final.ipynb) · [Ноутбук с выводами](notebooks/stepan/CuML_Stage4_Ensembles_Final.ipynb) · [Метрики CSV](notebooks/stepan/CuML_Stage4_Ensembles_Metrics.csv) · [Сравнение версий](experiments/stage4/implementation_comparison.csv) · [Карта кода](docs/STAGE4.md)
+
+Для каждой закрытой часовой свечи прогнозируем вероятность роста акции на **день** и **неделю**. На каждом горизонте сравниваем четыре варианта без Polymarket и четыре с ним. В тесте обновляются только базовые модели. Веса метамоделей, пороги и выбор двух основных ансамблей зафиксированы заранее.
+
+[![Схема: данные и признаки, обучение и валидация, замороженный стэкинг, годовая симуляция с дообучением и расчёт метрик](docs/stage4-pipeline.png)](docs/stage4-pipeline.svg)
+
+**Результаты на отложенном году** с 28.11.2025 15:00 до 28.11.2026 15:00 МСК. В таблице приведены два ансамбля, выбранных на валидации, и один результат для сравнения.
+
+| Ансамбль | Роль | AUC по кварталам, среднее | AUC валидации, общий | AUC теста | CEM теста, 5+5 | Сделки |
+|---|---|---:|---:|---:|---:|---:|
+| `1d_cb` | Выбор на день | 0,5685 | 0,5668 | 0,5048 | -3,54 | 3 298 |
+| `1w_lr_ts` | Выбор на неделю | 0,5317 | 0,4472 | 0,4661 | -117,91 | 30 095 |
+| `1w_cb_ts__short` | Максимум на тесте, не новый выбор | 0,5306 | 0,4854 | 0,5420 | +16,00 | 12 800 |
+
+У всех 16 ансамблей 95%-й интервал ROC-AUC включает 0,5. У недельного CatBoost со сглаживанием и Polymarket единственный положительный CEM после издержек. Это средняя прибыль на сделку в симуляции, не доходность портфеля.
+
+## Сравнение с предыдущими реализациями
+
+| Реализация | Период оценки | AUC день / неделя | CEM день / неделя, 5+5 |
+|---|---|---:|---:|
+| Первый CatBoost | Валидация 2023-2024 | 0,5223 / 0,5530 | -13,49 / +77,14 |
+| Контрольный CatBoost Stage 3 | Валидация 2023-2024, общие строки Stage 3 | 0,5172 / 0,5032 | -8,30 / +73,78 |
+| Stage 3: LR с SGD / CatBoost | Те же строки Stage 3 | 0,5598 / 0,5479 | +17,11 / +94,27 |
+| Stage 4: выбранные ансамбли | Валидация 2025, до 28 ноября | 0,5668 / 0,4472 | +33,41 / -44,74 |
+| Stage 4: те же ансамбли | Годовой тест 2025-2026 | 0,5048 / 0,4661 | -3,54 / -117,91 |
+
+Внутри Stage 3 на общей выборке ROC-AUC вырос относительно контрольного CatBoost на 0,0426 за день и 0,0447 за неделю. Дневной ансамбль Stage 4 не сохранил результат валидации на тесте. У недельного выбранного ансамбля общий AUC остался ниже 0,5. В разные годы и на разных строках это не прямое сравнение архитектур.
+
+[Все 22 строки, включая ранний walk-forward](experiments/stage4/implementation_comparison.csv) · [Ограничения сравнения и исходные отчёты](docs/STAGE4.md) · [Значения полей и срезы](experiments/stage4/INDEX.md)
+
+**Для проверки отчёта** откройте Colab и выберите «Среда выполнения → Выполнить все». Данные отчёта и веса стэкинга встроены. [Скачать комплект с таблицами и весами метамоделей](notebooks/stepan/CuML_Stage4_Ensembles_Final.zip).
+
+<details>
+<summary><strong>Первый этап проекта: постановка задачи, сбор данных, исходный baseline и роли команды</strong></summary>
+
+Ниже приведён отдельный ранний эксперимент. Его разбиение, схема с двухмесячным переобучением и параметры не относятся к финальным ансамблям. Для финальной версии см. [Stage 4](docs/STAGE4.md).
+
 ## Идея
 
 Банки на Московской бирже зависят от одних и тех же факторов: ключевой ставки ЦБ, кривой ОФЗ, ликвидности банковской системы и общего настроения рынка. Поэтому их удобно моделировать вместе: движение одного банка несёт информацию о других, а макроданные ЦБ влияют на весь сектор сразу.
@@ -37,13 +76,11 @@
 
 ## Запуск baseline
 
-```powershell
-py -3.13 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe scripts/run_baseline.py --data Data/DatasetLocal/feature_store_v2/moex_banks_v2_feature_store.parquet --output artifacts/preflight
+```bash
+python scripts/run_baseline.py --data Data/DatasetLocal/feature_store_v2/moex_banks_v2_feature_store.parquet --output artifacts/preflight
 ```
 
-Без `--train` скрипт только проверяет конфигурацию и данные. Обучение (`--train`, на GPU `--task-type GPU`) запускается на удалённом ноутбуке - см. [`docs/BASELINE_RUN.md`](docs/BASELINE_RUN.md).
+Без `--train` скрипт только проверяет конфигурацию и данные.
 
 Test запускается один раз после выбора модели на val: `split: "test"`, даты с 2025 года и `--allow-test`. Отчёт по результатам - ноутбук [`notebooks/stepan/baseline_report.ipynb`](notebooks/stepan/baseline_report.ipynb).
 
@@ -118,7 +155,7 @@ train_for_eda = data.loc[data["year"] < 2023].copy()
 В выполненном baseline параметры фиксированы: walk-forward-подбор и adaptive-обновления не выполнялись. Все строки train с ещё неизвестным к границе ответом исключены. Для отдельного размеченного экспорта без обучения:
 
 ```powershell
-.\.venv\Scripts\python.exe scripts/prepare_dataset.py --data "Data/DatasetLocal/CuML_hourly_2026-11-28_prefixfix_72cab430.parquet" --output artifacts/dataset-prefixfix
+python scripts/prepare_dataset.py --data "Data/DatasetLocal/CuML_hourly_2026-11-28_prefixfix_72cab430.parquet" --output artifacts/dataset-prefixfix
 ```
 
 Полный master сохраняет исходные строки; `train_1d.parquet`, `val_1d.parquet` и аналогичные файлы содержат только акции с доступными метками. Предикторы выбираются через `feature_columns`, никогда не через "все числовые поля".
@@ -126,8 +163,8 @@ train_for_eda = data.loc[data["year"] < 2023].copy()
 ## Сбор и обновление
 
 ```powershell
-.\.venv\Scripts\python.exe Data/Parser/update_dataset.py --dataset-dir Data/DatasetLocal
-.\.venv\Scripts\python.exe Data/Parser/generate_coverage_audit.py --dataset-dir Data/DatasetLocal
+python Data/Parser/update_dataset.py --dataset-dir Data/DatasetLocal
+python Data/Parser/generate_coverage_audit.py --dataset-dir Data/DatasetLocal
 ```
 
 Для продолжения собранной истории нужны сырьё `raw/`, `macro/`, `smartlab/` и состояние сборщика, не только модельный Parquet. Без них сборщик обращается к источникам.
@@ -203,3 +240,5 @@ experiments/
 ```
 
 Как логировать эксперименты и собирать сводную таблицу - в [`experiments/README.md`](experiments/README.md).
+
+</details>
