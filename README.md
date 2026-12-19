@@ -36,21 +36,11 @@
 
 [Все 22 строки, включая ранний walk-forward](experiments/stage4/implementation_comparison.csv) · [Ограничения сравнения и исходные отчёты](docs/STAGE4.md) · [Значения полей и срезы](experiments/stage4/INDEX.md)
 
+**Для проверки отчёта** откройте Colab и выберите «Среда выполнения → Выполнить все». Данные отчёта и веса стэкинга встроены. [Скачать комплект с таблицами и весами метамоделей](notebooks/stepan/CuML_Stage4_Ensembles_Final.zip).
+
 ## Запуск Stage 4
 
-### Проверка опубликованных результатов без обучения
-
-Откройте [финальный Colab](https://colab.research.google.com/github/matveyadamey/CuML/blob/release/stage4-ensembles/notebooks/stepan/CuML_Stage4_Ensembles_Final.ipynb) и выберите «Среда выполнения → Выполнить все». Ноутбук пересчитает метрики из сохранённых агрегатов и проверит веса стэкинга. Скачивать свечи и заново открывать тест не нужно.
-
-Чтобы восстановить шесть CSV из [архива отчёта](notebooks/stepan/CuML_Stage4_Ensembles_Final.zip), выполните из корня ветки `release/stage4-ensembles`. Каталог вывода должен быть новым:
-
-```powershell
-py -3.13 scripts/export_stage4_metrics.py --output artifacts/stage4-tables
-```
-
-### Полный запуск из исходных данных
-
-Эта последовательность предназначена для машины и виртуальной среды, авторизованных для обучения Stage 4. Для просмотра и проверки опубликованных результатов используйте способ выше.
+Эта последовательность предназначена для машины и виртуальной среды, авторизованных для обучения Stage 4.
 
 1. В ветке `release/stage4-ensembles` скачайте [снимок MOEX](https://drive.google.com/file/d/1fe0y-_rO9INamcEAKvGpjKrx1K7sKdfD/view?usp=sharing) и [архив Polymarket v1.1](https://github.com/matveyadamey/CuML/releases/download/polymarket-v1.1/CuML_PM_1_1_verified.zip). В примере они сохранены как `Data/DatasetLocal/stage4/moex.parquet` и `Data/DatasetLocal/stage4/CuML_PM_1_1_verified.zip`. Контрольные суммы указаны в [`configs/stage4.json`](configs/stage4.json).
 2. Установите [зависимости](requirements.txt) в авторизованной среде. Команда подготовки проверяет контрольные суммы обоих входов и извлекает `pm_bank_features.parquet` без таргетов. Передавать `moex_pm_labeled.parquet` вместо него не нужно. `artifacts/stage4-inputs` должен быть новым каталогом.
