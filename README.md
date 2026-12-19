@@ -4,7 +4,7 @@
 
 ## Финальный эксперимент · 16 ансамблей
 
-[Открыть в Colab](https://colab.research.google.com/github/matveyadamey/CuML/blob/release/stage4-ensembles/notebooks/stepan/CuML_Stage4_Ensembles_Final.ipynb) · [Ноутбук с выводами](notebooks/stepan/CuML_Stage4_Ensembles_Final.ipynb) · [Метрики CSV](notebooks/stepan/CuML_Stage4_Ensembles_Metrics.csv) · [Сравнение версий](experiments/stage4/implementation_comparison.csv) · [Карта кода](docs/STAGE4.md)
+[Презентация к защите (PPTX)](presentation.pptx) · [Открыть в Colab](https://colab.research.google.com/github/matveyadamey/CuML/blob/release/stage4-ensembles/notebooks/stepan/CuML_Stage4_Ensembles_Final.ipynb) · [Ноутбук с выводами](notebooks/stepan/CuML_Stage4_Ensembles_Final.ipynb) · [Метрики CSV](notebooks/stepan/CuML_Stage4_Ensembles_Metrics.csv) · [Сравнение версий](experiments/stage4/implementation_comparison.csv) · [Карта кода](docs/STAGE4.md)
 
 Для каждой закрытой часовой свечи прогнозируем вероятность роста акции на **день** и **неделю**. На каждом горизонте сравниваем четыре варианта без Polymarket и четыре с ним. В тесте обновляются только базовые модели. Веса метамоделей, пороги и выбор двух основных ансамблей зафиксированы заранее.
 
