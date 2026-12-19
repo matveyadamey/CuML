@@ -1,14 +1,16 @@
 # Stage3 Model Selection Implementation Plan
 
+Сравнение одиночных моделей на общей временной выборке. Ниже разделены исходный план и объём экспериментов, завершённых к сроку сдачи.
+
 ## Спека
 
 ### Problem Statement
 
-Цель — сравнить модели разных классов, обработку/признаки/отбор/HPO, выбрать сильнейшую по validation, сохранить веса и получить выполненный notebook с таблицей метрик относительно воспроизведённого baseline и выводами, что помогло/не помогло. Старый IDEAS в original checkout имеет6 пунктов, актуальный main44; scope не равен буквальному выполнению44.
+Сравнить классы моделей, способы обработки данных, наборы признаков и гиперпараметры. Выбрать модель по валидации, сохранить веса и показать в ноутбуке изменения метрик относительно воспроизведённого baseline. В актуальном `IDEAS.md` 44 гипотезы, из них для эксперимента отобрана часть.
 
-### Solution и зафиксированное согласие
+### Исходный план
 
-6 декабря 2026 года определили **core checkpoint**, ROC-AUC как primary и несколько метрик на одних predictions/строках, постоянно включённый ноутбук без общего time limit. Core: линейные/time-series regression, GBDT, статистические модели, **настоящий RP-GCN и embedding hybrid**; причинные feature generation+MI/mRMR/SHAP+ablation, anomalies/regularization/calibration; refit/append/temporal ensembles. Каждый согласованный класс/вариант получает реальный результат или явный failed run; невозможность не заменяется fake fallback и не считается отрицательным результатом.
+6 декабря 2026 года основной метрикой выбрали ROC-AUC. Остальные метрики считаются по тем же прогнозам и строкам. Исходный план включал линейные модели, регрессию по временным рядам, бустинги, статистические модели, RP-GCN и модель с графовыми эмбеддингами. Отдельные эксперименты: отбор признаков по MI, mRMR и SHAP, абляция, обработка аномалий, регуляризация, калибровка, переобучение, добавление деревьев и временные ансамбли. Ошибки запуска и отложенные эксперименты учитываются отдельно от измеренных результатов.
 
 Исключены: новые исторические корпуса Polymarket/news/numericIFRS, RL, capital/portfolio/dynamic-exit simulator, новые forecasting tasks/hour/multitask/distribution. Эти идеи остаются out-of-scope, не заявляются tested. Экономическая оценка здесь только фиксированные независимые сделки, не портфель.
 
@@ -29,7 +31,7 @@ Baseline reference is `experiments/baseline-val/manifest.json:173-191`:300trees/
 
 ### Implementation Decisions
 
-- Высокий пользовательский seam: один study runner сохраняет **единую prediction table** каждого case и manifest; metrics/selection/report/replay читают её без повторного predict для каждой метрики. Согласие пользователя «одно и то же тестирование, разные метрики» принимается как одобрение этого seam.
+- Для каждой конфигурации сохраняется одна таблица прогнозов. Подбор, расчёт метрик и отчёт читают её, не запуская модель заново для каждого показателя.
 - Новый isolated branch основан на fetched main 37f3465255f291792ddb141a4fe0a3f6f3e3205c. Предыдущие опубликованные commits17d8315/52c5306 deliberately replayed без конфликтов в8c91af2/ef790ab. Original и prior worktrees не меняются. Baseline APIs сохраняются, новый stage3 runner не превращает baseline в универсальный framework.
 - Pinned frozen input72cab430f29f84957faeec038c6138891a07eb30b11443437608cc7c74269534, исходные402297x122. Alias filename не доказывает SHA.1d/1w, все11stocks, индексы только context; существующий ticker/label contract и label_weights сохраняются для всех сопоставимых fits.
 - Train до2023; inner shared **3 expanding folds [2017,2019),[2019,2021),[2021,2023)**. Начальное обучение использует mature history с2011 до начала fold. Каждый boundary общий по timestamps всех тикеров; target_known_at<=cutoff и observation_time<cutoff. Selection val[2023,2025), уже reused и не untouched. Test observation_time>=2025 не читается для обучения/отбора/EDA/выбора.
@@ -49,7 +51,7 @@ Baseline reference is `experiments/baseline-val/manifest.json:173-191`:300trees/
 
 ### Testing Decisions
 
-Highest seam is study CLI -> immutable prediction artifact -> replay metrics/report. Tests compare real saved outputs, cohort IDs, timestamp behavior and reloads, not implementation strings or mocked scores. Existing walkforward/search/logging tests are prior art. No tests run in this preparation: upstream suite contains fits; all fit/integration tests run remote after plan approval. No-fit tests only explicit selected functions in asserted local venv.
+Проверяем сохранённые прогнозы, совпадение идентификаторов наблюдений, временные границы и повторную загрузку моделей. Тесты с обучением выполняются только на выделенной машине. При подготовке плана тесты не запускались.
 
 ### Out of Scope
 
@@ -57,7 +59,7 @@ New Polymarket/news/numericIFRS corpora; actual RL agent; capital/multi-open-pos
 
 ## Global Constraints
 
-- Scope: implementation of phases 1–3 and tests that do not train models. Verify the remote environment before installing dependencies or running fits.
+- При подготовке первых трёх этапов локально разрешались только работа с исходниками и проверки без обучения. Установка зависимостей, удалённое обучение и публикация требовали отдельного согласования.
 - Training only authorized SSH laptop, exact assertedvenv/hostname; primary never fit. No secrets read or data writes.
 - Every core arm actual evaluation; failed run != measured didn'thelp. No narrowed scope without owner decision.
 - Pinned72cab SHA, mature labels, train-only selection/calibration/meta, untouched-by-selection test2025+, same val cohort/predictions.
@@ -135,9 +137,9 @@ Consumes all real family/feature/temporal arms, produces fulltrial ledger+winner
 
 ## Фаза6: Full agreed study and model choice
 
-- [ ] Runtime prerequisitefastworker restoresSSH; independentlyverifyphysicalhost/absolutevenv/source paths+dataSHA/hardware;installapproved deps onlyisolatedvenv. New snapshots/roots only. Run fits only after verifying the remote environment.
+- [ ] Перед обучением проверить SSH, имя машины, абсолютный путь к интерпретатору, исходники, SHA-256 данных и доступные ресурсы. Зависимости устанавливать в отдельное виртуальное окружение. Для каждого запуска использовать новый каталог.
 - [ ] Run data/protocolpreflight and fail-fast causal/reload integration suite; actual CPU/GPU smoke on supported builds plus measured pilot memory/latency/resource caps before HPO. Then full research baseline+all agreed family fits+20trialstage1/selectedstage2/temporal12configs+featureablation;validate convergence/effectiveiterations and finalist seeds, never promote tiny smoke/pilot scores as quality results.
-- [ ] Fill armledger eachcorevariant withactualmetrics+trial/foldprovenance;failedarm repaired or explicitlydocumented blocker, never unobserved "didn'thelp".
+- [ ] Для каждого варианта записать метрики, параметры и разбиения. Если запуск завершился ошибкой, устранить причину или указать её в журнале. Отсутствие результата нельзя трактовать как отсутствие улучшения.
 - [ ] Choose overallchampion peragreedROC-AUC tie rule oncommonval;report everyfamily and seedstability, sharedsavedprediction secondarymetrics/CEMcostscenarios. Save finalist and per-family representativeweights+state, reloadpredictionequality onactualdata.
 - [ ] Produce paired day-block uncertainty/regime/liquidity/sharetypeslices/SHAPconfidence diagnostics. Test2025+ remainsunreadforselection.
 
@@ -146,7 +148,7 @@ Consumes all real family/feature/temporal arms, produces fulltrial ledger+winner
 - [ ] RED `test_report_metrics_match_saved_predictions`, `test_no_fake_missing_arm_metric`, `test_winner_and_config_match_artifact`, `test_saved_family_model_replays_without_refit`.
 - [ ] Implement report+executednotebook withmodelcomparisonmetric table, chosenmodel/settings/features, baselineΔ, helped/didn'thelp evidence, runtime/coverage/calibration/anomaly/SHAP/MI summaries andexcluded44ledger. Notebookreadsartifacts ratherthantraining hiddenin cells.
 - [ ] GREEN replaytests and execute notebookremote withactual artifacts; saved outputs/no exceptions, fullremotepytests. Allchangedcallsites/tests/docsupdated, no copiedfullpredictiondata/dataset/secrets.
-- [ ] Fresh staticcode/spec review. Fiximportantfindings RED/GREEN;maincontroller checks observedresults then authorizesnamedcommits/push NEWfeatureonly; current preparation doesnotauthorize publication.
+- [ ] Сверить код с протоколом, исправить найденные ошибки и проверить результаты перед публикацией в отдельной ветке.
 
 ## 44-idea traceability and approved checkpoint boundary
 
@@ -201,13 +203,13 @@ Consumes all real family/feature/temporal arms, produces fulltrial ledger+winner
 
 ## Preparation outcome / unresolved operational gates
 
-Source implementation for phases 1–5, tests without model fitting, and the filtered preflight are ready. Native acceptance and the remaining experiments require a verified remote runtime.
+Этапы 1–5 подготовлены в отдельной ветке на основе `b44b9d3`, `8c91af2` и `ef790ab`. На эту дату готовы исходники, тесты без обучения и проверка входных данных. Обучение и проверка сохранённых моделей на удалённой машине на этом этапе ещё не проводились. Команды для конкретного окружения и журналы хранятся вне репозитория.
 
 ### Approved causal corrections and execution rulings
 
 - Ruling: graph windows are partition-local, including each scored inner fold; common max256 warm-up is locked for ALL families before fitting — IDEAS2:22 forbids cross-partition windows even if chronological — cost is reduced explicitly reported common coverage; full baseline coverage stays separate.
 - Ruling: hybrid representation is a single earlier-train fitted, frozen encoder — fold-specific latent coordinates are not aligned and cannot be pooled as tabular columns — cost is less boosting/representation training data; persist cutoff/hash/schema and verify actual reload.
-- Phases1-3 source/no-fit execution authorized on 2026-12-06; operational fit/dependency/publication gates unchanged. XGBoost is an additional measured arm after CatBoost/LightGBM when official dependencies are available. Idea32 remains mature-profit drift diagnostic only.
+- На 06.12.2026 для этапов 1–3 согласованы правки кода и проверки без обучения. XGBoost включается после CatBoost и LightGBM при наличии зависимостей. Идея 32 используется только для диагностики сдвига по завершённым сделкам.
 
 ### Offline execution status (2026-12-06)
 
@@ -225,12 +227,12 @@ Source implementation for phases 1–5, tests without model fitting, and the fil
 - Старый remote HPO `search3-s_linear` использовал snapshot `memlight2`: L1/liblinear, `max_iter=5000`, полный fold 117322 × 1236, одно CPU-ядро при простаивающем GPU. Остановлена только старая задача; её artifacts сохранены. Новый запуск использует существующий `memlight4`/SGD source и явный вариант `logistic-regularized-sgd`, не смешивая optimizer/source identity со старым поиском.
 - Измеренный full-fold SGD benchmark: **59.032 s, 86 итераций**. Первые полные трёхфолдовые trials отдельных `search4-s_linear-1d`/`search4-s_linear-1w`: **154.282 s / 133.141 s**, без ошибок. Это свидетельства исполнения, не завершённый HPO или новая quality/champion оценка.
 - Lightstat завершён: **24/24 кейса, 8478 внутренних fit-операций, 0 ошибок**. Tree HPO stage1 завершён: **360 fit-операций, 0 ошибок**; stage2 и outer validation выбранных конфигураций ещё не завершены.
-- Replay/source notebook обязаны показывать validation CEM, CEM baseline и **абсолютную** Δ CEM по тому же горизонту и exact policy/издержкам; inner folds не сравниваются с validation baseline. Неопределённый CEM/отсутствующий baseline не заменяется нулём. Процентная Δ не применяется, включая отрицательный baseline. CEM означает среднюю денежную прибыль на независимую сделку, не портфельную доходность. ROC-AUC остаётся основным критерием отбора.
+- В отчёте показывать CEM модели и baseline на одной валидации, при одинаковом горизонте, правилах торговли и издержках. Разность считать в денежных единицах, не в процентах. Если у одного из вариантов нет CEM, разность не определена. Прибыль на сделку не равна доходности портфеля. Основной критерий выбора — ROC-AUC.
 - Полный исходно согласованный Stage3 scope **не завершён**: продолжение HPO/outer validation, temporal variants, seed stability и остальные исследовательские gates остаются открытыми; они не являются deferred items. Исторический executed notebook `linear5` не подтверждает новые CEM baseline/Δ колонки; source notebook обновляется без фабрикации outputs.
 
 ## Short finish (2026-12-07)
 
-The deadline limited the experiment to the checks below. Deferred work is neither complete nor classified as unsuccessful.
+Из-за срока сдачи объём заключительного эксперимента ограничен перечисленными ниже вариантами. Эксперименты, которые не успели провести, отмечены как отложенные.
 
 ### Four separately required acceptance gates
 
@@ -242,14 +244,14 @@ The deadline limited the experiment to the checks below. Deferred work is neithe
 ### Delivery and execution constraints
 
 - Consolidate existing saved baseline/incumbent/L2/stat-feature evidence with selected HPO final validation; execute the consolidated notebook/report against actual final artifacts, not historical linear-only outputs. No notebook training loop or fabricated output.
-- Freeze/process control is owned by the fast worker. Consume its `short-finish-selection.json` and freeze report without stopping or relaunching processes here.
+- Use the saved `short-finish-selection.json` and freeze report. Do not stop or restart the original runs.
 - Use an immutable fresh source snapshot, existing shared data and verified physical remote host/absolute venv guards; no local training, dependency installs or secrets. Inspect existing finalization before execution: do not blindly run a command that retrains all folds/seeds/classes.
 - Record architecture, exact candidate/trial provenance, concrete fit count and all four acceptance results in external `short-finish-implementation-report.md`. Add TDD coverage only for new behavior, preserving existing production APIs/patterns.
-- Changes are reviewed before publishing to the feature branch. A bounded finish is not completion of the original full research matrix.
+- Review the selected results before publication on the feature branch. The original research matrix is broader than this comparison.
 
 ### Deferred experiments
 
-Deferred from this finish: stage2; additional graph/stat/smooth/ridge HPO; SARIMA/SARIMAX statistical features; refit/append/recency/dyadic/stack/odd-even/reset/corrector trajectories; and full sequential ablation. Preserve existing artifacts and report these as **deferred from this experiment**, not as failed experiments, negative evidence, or silently completed work.
+- Deferred: stage 2, additional graph/stat/smooth/ridge HPO, SARIMA/SARIMAX features, refit/append/recency/dyadic/stack/odd-even/reset/corrector trajectories and full sequential ablation. These variants have no final result in this comparison.
 
 ### Accepted bounded design refinements
 
@@ -266,4 +268,4 @@ Deferred from this finish: stage2; additional graph/stat/smooth/ridge HPO; SARIM
 - An explicit separate **post-run** audit verified80 raw seed-provenance records with no unknown/mismatched stochastic seeds; it is bound to summary/portable weights. One daily-smooth isotonic composed reload differed1.8205437157803317e-12 from CSV-based replay; actual copied native model→unchanged map validation predictions and dependent metrics were recomputed without refit, changing neither train-audit choice nor raw model selection. Final composed checks all meet1e-12 (maximum3.0175861809311755e-13).
 - `experiments/stage3/results/short-finish/` contains final report/summary, all-cost CEM deltas, cached period/ticker diagnostics with **200** paired bootstrap replicates, per-case provenance, native/composed reload proof and portable11-model ZIP/manifest. The 200 replicates are bounded descriptive uncertainty, not the original1000-replicate procedure or significance proof.
 - Actual consolidated notebook executed12 cells/6 code cells/0 errors in7.17s. All six cached source cells also ran under the asserted local no-fit interpreter using the repository-relative artifacts, with all100 original remote CSV paths absent. No prediction CSV or dataset was copied into Git.
-- This completes only the explicitly short finish. The listed original-scope deferrals remain deferred; no new results are published for the deferred experiments.
+- Завершено сокращённое сравнение. Перечисленные выше отложенные эксперименты в его результаты не входят.
