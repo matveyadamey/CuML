@@ -1,12 +1,14 @@
 # Experiment pipelines Implementation Plan
 
+Работа велась в ветке `feat/baseline-pipeline`. Результаты относятся к раннему эксперименту, а не к финальному тесту.
+
 **Goal:** Сохранить исторические эксперименты и воспроизводимые исправленные training pipelines без повторного полного обучения.
 
 **Architecture:** `src/walkforward.py` реализует общий calendar-block engine и native checkpoints. `src/experiment_search.py` использует тот же engine для AUC/Optuna и импортирует только явно помеченные historical evidence. Один CLI сохраняет lifecycle до чтения config и включает fit только с `--train`.
 
 **Tech Stack:** Python, pandas, CatBoost, Optuna SQLite, существующий schema-v1 tracking.
 
-**Spec:** См. описание структуры ниже.
+Схема экспериментов и требования к запуску приведены ниже.
 
 ## Global Constraints
 
@@ -19,7 +21,7 @@
 - AUC: шесть complexity configs, tolerance .001, min(iterations,depth,order). Optuna: AP, 20 trials/horizon, TPE seed42, persisted complete/failed trial details; одинаковые selection/final blocks.
 - Unique output без overwrite; lifecycle failed до fit/config/data; team logging effective params, SHA, features, cutoffs, trajectory, provenance.
 - Historical four sources и four aggregate JSON byte-exact, sources .py.txt; hashes/limitations, unknown execution provenance, никакого восстановления отсутствующих trials.
-- Main не изменяется и не публикуется; controller authorized named commits и normal push только feat/baseline-pipeline после review, без force/PR.
+- Изменения относятся только к `feat/baseline-pipeline`. В `main` этот эксперимент не включали на этапе подготовки.
 
 ## Review Focus
 
@@ -61,7 +63,7 @@ Compare предоставляет frozen, refit_6, continue_6, refit_12, contin
 - [x] Test CLI config-read failure lifecycle and no-fit default before implementation.
 - [x] Implement lifecycle before config/data, unique output reservation, explicit train and parameterized paths.
 - [x] Document corrected protocol versus historical evidence, common log default, two separate 16-thread horizon processes and no full rerun in this commit.
-- [x] Controller read final reports and authorized two named commits plus normal push of feat/baseline-pipeline only; no main merge/push, force or PR.
+- [x] Проверены итоговые отчёты. Для публикации в `feat/baseline-pipeline` согласованы два коммита.
 
 ## Verification result
 
