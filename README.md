@@ -6,6 +6,8 @@
 
 [Презентация к защите (PPTX)](presentation.pptx) · [Открыть в Colab](https://colab.research.google.com/github/matveyadamey/CuML/blob/release/stage4-ensembles/notebooks/stepan/CuML_Stage4_Ensembles_Final.ipynb) · [Ноутбук с выводами](notebooks/stepan/CuML_Stage4_Ensembles_Final.ipynb) · [Метрики CSV](notebooks/stepan/CuML_Stage4_Ensembles_Metrics.csv) · [Сравнение версий](experiments/stage4/implementation_comparison.csv) · [Карта кода](docs/STAGE4.md)
 
+[SHAP, LIME и ошибки дневных Elastic Net и LightGBM](https://github.com/matveyadamey/CuML/blob/feat/stage3-model-selection/notebooks/stepan/stage3_shap_lime_1d.ipynb) — разбор одиночных моделей на общей валидации Stage 3. Модели загружены из сохранённых весов.
+
 Для каждой закрытой часовой свечи прогнозируем вероятность роста акции на **день** и **неделю**. На каждом горизонте сравниваем четыре варианта без Polymarket и четыре с ним. В тесте обновляются только базовые модели. Веса метамоделей, пороги и выбор двух основных ансамблей зафиксированы заранее.
 
 [![Схема: данные и признаки, обучение и валидация, замороженный стэкинг, годовая симуляция с дообучением и расчёт метрик](docs/stage4-pipeline.png)](docs/stage4-pipeline.svg)
