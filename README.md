@@ -36,7 +36,68 @@
 
 [Все 22 строки, включая ранний walk-forward](experiments/stage4/implementation_comparison.csv) · [Ограничения сравнения и исходные отчёты](docs/STAGE4.md) · [Значения полей и срезы](experiments/stage4/INDEX.md)
 
-**Для проверки отчёта** откройте Colab и выберите «Среда выполнения → Выполнить все». Данные отчёта и веса стэкинга встроены. [Скачать комплект с таблицами и весами метамоделей](notebooks/stepan/CuML_Stage4_Ensembles_Final.zip).
+## Запуск Stage 4
+
+### Проверка опубликованных результатов без обучения
+
+Откройте [финальный Colab](https://colab.research.google.com/github/matveyadamey/CuML/blob/release/stage4-ensembles/notebooks/stepan/CuML_Stage4_Ensembles_Final.ipynb) и выберите «Среда выполнения → Выполнить все». Ноутбук пересчитает метрики из сохранённых агрегатов и проверит веса стэкинга. Скачивать свечи и заново открывать тест не нужно.
+
+Чтобы восстановить шесть CSV из [архива отчёта](notebooks/stepan/CuML_Stage4_Ensembles_Final.zip), выполните из корня ветки `release/stage4-ensembles`. Каталог вывода должен быть новым:
+
+```powershell
+py -3.13 scripts/export_stage4_metrics.py --output artifacts/stage4-tables
+```
+
+### Полный запуск из исходных данных
+
+Эта последовательность предназначена для машины и виртуальной среды, авторизованных для обучения Stage 4. Для просмотра и проверки опубликованных результатов используйте способ выше.
+
+1. В ветке `release/stage4-ensembles` скачайте [снимок MOEX](https://drive.google.com/file/d/1fe0y-_rO9INamcEAKvGpjKrx1K7sKdfD/view?usp=sharing) и [архив Polymarket v1.1](https://github.com/matveyadamey/CuML/releases/download/polymarket-v1.1/CuML_PM_1_1_verified.zip). В примере они сохранены как `Data/DatasetLocal/stage4/moex.parquet` и `Data/DatasetLocal/stage4/CuML_PM_1_1_verified.zip`. Контрольные суммы указаны в [`configs/stage4.json`](configs/stage4.json).
+2. Установите [зависимости](requirements.txt) в авторизованной среде. Команда подготовки проверяет контрольные суммы обоих входов и извлекает `pm_bank_features.parquet` без таргетов. Передавать `moex_pm_labeled.parquet` вместо него не нужно. `artifacts/stage4-inputs` должен быть новым каталогом.
+
+   ```powershell
+   $Python = (Get-Command python -CommandType Application).Source  # активированная среда
+   & $Python -m pip install -r requirements.txt
+   $Moex = 'Data/DatasetLocal/stage4/moex.parquet'
+   $PmZip = 'Data/DatasetLocal/stage4/CuML_PM_1_1_verified.zip'
+   $Inputs = 'artifacts/stage4-inputs'
+   & $Python -c "import sys; from src.stage4.inputs import prepare_release_inputs; print(prepare_release_inputs(*sys.argv[1:]))" $Moex $PmZip $Inputs
+   ```
+
+3. Подготовьте JUnit-отчёт проверок и запустите `audit`, `smoke`, затем `profile`. Запускайте следующую стадию после успешного завершения предыдущей. Используйте один новый `run-id` и не меняйте конфигурацию или входы между стадиями.
+
+   ```powershell
+   $RunId = 'stage4-repro'
+   $Out = 'artifacts/stage4-runs'
+   $JUnit = 'artifacts/stage4-junit.xml'
+   $Stage4 = @('scripts/run_stage4.py', '--config', 'configs/stage4.json',
+               '--data', $Moex, '--pm', "$Inputs/pm_bank_features.parquet",
+               '--output', $Out, '--run-id', $RunId, '--junit', $JUnit)
+
+   & $Python -m pytest tests -k "stage4 or expanded_features or labels or profit or metrics" --junitxml $JUnit
+   & $Python @Stage4 audit
+   & $Python @Stage4 smoke
+   & $Python @Stage4 profile
+   ```
+
+4. После профиля подтвердите бюджет поиска. Авторизация `hpo_authorization.json` в `$Out/$RunId` должна содержать `full_hpo: true`, SHA-256 полученного `profile_manifest.json` в `profile_sha256` и значения `member_trials` / `meta_trials` из конфигурации. Затем подберите базовые модели, сохраните их прогнозы для стэкинга, подберите метамодели по валидации и зафиксируйте выбор:
+
+   ```powershell
+   & $Python @Stage4 hpo-members --authorize-hpo
+   & $Python @Stage4 replay-members --authorize-hpo
+   & $Python @Stage4 hpo-meta --authorize-hpo
+   & $Python @Stage4 lock --authorize-hpo
+   ```
+
+   Результат валидации — `$Out/$RunId/selection_scores.json`; зафиксированный выбор — `locked_manifest.json` в том же каталоге.
+
+5. Для **нового полного прогона** откройте годовой тест только после фиксации выбора:
+
+   ```powershell
+   & $Python @Stage4 test --allow-test
+   ```
+
+   Метрики записываются в `test_manifest.json`, прогнозы и метрики каждого ансамбля — в `test/<ансамбль>/`. Код продолжает обновлять базовые модели по зафиксированному расписанию, не меняя веса стэкинга. `--resume` предназначен для прерванного запуска с тем же `run-id`, а не для повторного открытия уже завершённого теста.
 
 <details>
 <summary><strong>Первый этап проекта: постановка задачи, сбор данных, исходный baseline и роли команды</strong></summary>
